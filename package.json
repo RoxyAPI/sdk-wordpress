@@ -61,7 +61,7 @@
 		"check-outdated": "npx npm-check-updates",
 		"i18n:pot": "docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-pot . languages/roxyapi.pot --slug=roxyapi --skip-audit --exclude=build,builder,assets/js/roxy-ui.js,assets/js/locales",
 		"i18n:po": "docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" --entrypoint sh wordpress:cli -c \"wp i18n update-po languages/roxyapi.pot languages/ && wp i18n make-mo languages/ languages/ && wp i18n make-php languages/ languages/\"",
-		"i18n:json": "node bin/build-i18n-map.mjs && docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-json languages languages --no-purge --use-map=build/i18n-map.json"
+		"i18n:json": "node bin/build-i18n-map.mjs && docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-json languages languages --use-map=build/i18n-map.json"
 	},
 	"devDependencies": {
 		"@wordpress/api-fetch": "^7.57.0",
