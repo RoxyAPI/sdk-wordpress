@@ -3,6 +3,12 @@
 The full release history for the RoxyAPI plugin. The most recent releases are
 also listed in readme.txt, which wordpress.org displays on the plugin page.
 
+= 1.33.0 =
+* New: synastry opens on a written reading of the relationship, the current dasha leads with a reading of the periods in effect, and the moon phase card carries the reading of the day with the Moon degree.
+* Improved: on a translated site, tarot card art, the dasha card, and the signs and planet dignities on horoscopes, the planets table and the moon card read in the site language.
+* Improved: Vedic and KP readings show each planet degree within its sign, divisional charts show the degree in that chart, and KP and Vedic tables name the ayanamsa they use.
+* Fixed: forecast highlights keep their spacing, so each strength bar sits beside its own date.
+
 = 1.32.1 =
 * Improved: tested against WordPress 7.2 and PHP 8.6.
 * Fixed: a deprecation notice on PHP 8.6.

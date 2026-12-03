@@ -5626,7 +5626,7 @@ class Client {
 	}
 
 	/**
-	 * Get crystal by id - Crystal healing properties API
+	 * Get crystal by id - Crystal meanings API
 	 *
 	 * @return array|\WP_Error
 	 */

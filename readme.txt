@@ -275,6 +275,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.33.0 =
+* New: synastry opens on a written reading of the relationship, the current dasha leads with a reading of the periods in effect, and the moon phase card carries the reading of the day with the Moon degree.
+* Improved: on a translated site, tarot card art, the dasha card, and the signs and planet dignities on horoscopes, the planets table and the moon card read in the site language.
+* Improved: Vedic and KP readings show each planet degree within its sign, divisional charts show the degree in that chart, and KP and Vedic tables name the ayanamsa they use.
+* Fixed: forecast highlights keep their spacing, so each strength bar sits beside its own date.
+
 = 1.32.1 =
 * Improved: tested against WordPress 7.2 and PHP 8.6.
 * Fixed: a deprecation notice on PHP 8.6.
@@ -323,14 +329,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 * Improved: on a translated site, planet and sign names in the positions and transits tables, the astrocartography map, the local space compass, fixed stars, Human Design variables and the Kua card read in the site language.
 * Fixed: long planet names in the transits table wrap on a phone instead of running off the card.
 
-= 1.23.2 =
-* New: karmic debt takes a visitor form. Place [roxy_check_karmic_debt] with nothing inside the brackets and visitors enter their birth date and name.
-* Fixed: transit and forecast forms show the transit date up front, labelled Transit date.
-* Improved: on a translated site, zodiac sign, Chinese zodiac and dasha choices read in the site language.
-
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.33.0 =
+Written readings on synastry, the current dasha and the moon phase, tarot art and Vedic cards in your site language, and planet degrees in every Vedic chart.
 
 = 1.32.1 =
 Tested against WordPress 7.2 and PHP 8.6.
@@ -364,7 +368,4 @@ A refreshed look for every reading, a fifth palette named Celeste, and a smaller
 
 = 1.23.3 =
 Forms follow the clock of each visitor, and seven more charts show planet names in your site language.
-
-= 1.23.2 =
-Karmic debt takes a visitor form, transit forms show the transit date up front, and more choices read in your site language.
 

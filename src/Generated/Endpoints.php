@@ -3987,7 +3987,7 @@ class Endpoints {
 			'path'          => '/crystals/{id}',
 			'method'        => 'GET',
 			'tag'           => 'Crystals and Healing Stones',
-			'summary'       => 'Get crystal by id - Crystal healing properties API',
+			'summary'       => 'Get crystal by id - Crystal meanings API',
 			'display_name'  => 'Crystal by ID',
 			'ttl'           => 2592000,
 			'hero'          => false,
