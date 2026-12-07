@@ -40,6 +40,7 @@ class CalculateTransit {
 		'longitude' => '',
 		'timezone' => '',
 		'coordinate_system' => '',
+		'lang' => '',
 		'mode' => 'auto',
 		'hide_readings' => 'inherit',
 		'hide_sections' => 'inherit',
@@ -80,7 +81,15 @@ class CalculateTransit {
 				return $v !== '';
 			}
 		);
-		$data = \RoxyAPI\Generated\Client::calculateTransit( $body );
+		$query = array_filter(
+			array(
+				'lang' => $atts['lang'],
+			),
+			static function ( $v ) {
+				return $v !== '';
+			}
+		);
+		$data = \RoxyAPI\Generated\Client::calculateTransit( $body, $query );
 
 		if ( is_wp_error( $data ) ) {
 			return \RoxyAPI\Support\Templates::api_error( $data );

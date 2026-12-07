@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const ROXYAPI_VERSION     = '1.33.0';
-const ROXYAPI_UI_VERSION  = '1.13.0';
+const ROXYAPI_UI_VERSION  = '1.14.1';
 const ROXYAPI_PHP_MIN     = '7.4.0';
 const ROXYAPI_PLUGIN_FILE = __FILE__;
 

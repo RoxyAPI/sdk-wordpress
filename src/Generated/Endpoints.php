@@ -4206,6 +4206,7 @@ class Endpoints {
 				'house_system' => 'placidus',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateSynastryReport' => array(
@@ -4240,6 +4241,7 @@ class Endpoints {
 				'ayanamsa_value' => '24',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateMatchmakingReport' => array(
@@ -4274,6 +4276,7 @@ class Endpoints {
 				'house_system' => 'placidus',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateHumanDesignReport' => array(
@@ -4295,6 +4298,7 @@ class Endpoints {
 				'node_type' => 'true',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateBaziReport' => array(
@@ -4320,6 +4324,7 @@ class Endpoints {
 				'year' => '2027',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateNumerologyReport' => array(
@@ -4340,6 +4345,7 @@ class Endpoints {
 				'current_year' => '2025',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'generateTarotReport' => array(
@@ -4358,6 +4364,7 @@ class Endpoints {
 				'seed' => 'reading-2f9c1a',
 				'format' => 'pdf',
 				'readings' => '1',
+				'save_token' => '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
 			),
 		),
 		'listLanguages' => array(

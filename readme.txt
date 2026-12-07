@@ -275,6 +275,11 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.34.0 =
+* New: the detailed panchang closes on a reading of the day, and Vedic transits (gochara) carry a written reading in your site language.
+* Improved: the kundli birth chart reading sits right under the chart, ahead of the planet table.
+* Improved: hide readings also hides the description of each panchang limb.
+
 = 1.33.0 =
 * New: synastry opens on a written reading of the relationship, the current dasha leads with a reading of the periods in effect, and the moon phase card carries the reading of the day with the Moon degree.
 * Improved: on a translated site, tarot card art, the dasha card, and the signs and planet dignities on horoscopes, the planets table and the moon card read in the site language.
@@ -332,6 +337,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.34.0 =
+Written readings on the panchang and Vedic transits, and the kundli reading right under the chart.
 
 = 1.33.0 =
 Written readings on synastry, the current dasha and the moon phase, tarot art and Vedic cards in your site language, and planet degrees in every Vedic chart.

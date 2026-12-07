@@ -1744,18 +1744,19 @@ class Client {
 	 * Transit Analysis - Compare current planets to natal chart (Gochar)
 	 *
 	 * @param array $body Request body.
+	 * @param array $query Query parameters.
 	 * @return array|\WP_Error
 	 */
-	public static function calculateTransit( $body = array() ) {
+	public static function calculateTransit( $body = array(), $query = array() ) {
 		if ( ! \RoxyAPI\Api\Client::body_has_all( $body, array( 'birthDate', 'birthTime', 'transitDate', 'latitude', 'longitude' ) ) ) {
 			return \RoxyAPI\Api\Client::not_configured();
 		}
 		return \RoxyAPI\Api\Cache::remember(
 			'vedic-astrology/transit',
-			$body,
+			array_merge( $body, $query ),
 			3600,
-			static function () use ( $body ) {
-				return \RoxyAPI\Api\Client::post( 'vedic-astrology/transit', $body );
+			static function () use ( $body, $query ) {
+				return \RoxyAPI\Api\Client::post( 'vedic-astrology/transit', $body, $query );
 			}
 		);
 	}

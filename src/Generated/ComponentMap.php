@@ -1076,6 +1076,7 @@ class ComponentMap {
 			'results',
 			'retrogrades',
 			'ruling-planets',
+			'save',
 			'section',
 			'sectors',
 			'significators',
