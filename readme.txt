@@ -1,6 +1,6 @@
-=== RoxyAPI: Astrology, Vedic, Forecast, Human Design, Numerology ===
+=== RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli ===
 Contributors: roxyapi
-Tags: astrology, horoscope, tarot, vedic, human design
+Tags: astrology, horoscope, tarot, zodiac, numerology
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,9 +8,11 @@ Stable tag: 1.34.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Birth charts, horoscopes, kundli, Human Design, BaZi and Feng Shui as blocks and shortcodes. 18+ domains on one key. Free to start.
+Daily horoscope, tarot, birth chart, natal chart, zodiac compatibility, Chinese zodiac, numerology, kundli, panchang and moon phase widgets.
 
 == Description ==
+
+RoxyAPI is an astrology plugin for WordPress: a daily horoscope widget, tarot readings, a birth chart and natal chart calculator, zodiac sign compatibility, the Chinese zodiac, numerology and life path numbers, a Vedic kundli and panchang, and the moon phase, for any post, page or sidebar.
 
 RoxyAPI adds Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng Shui readings to any WordPress post, page or widget, as Gutenberg blocks and shortcodes. Drop one on a page and it renders a real reading, server side, the moment you activate the plugin. No account, no setup, no calculation code to write. Start free, then add an API key when you go live.
 
@@ -275,6 +277,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.34.1 =
+* Improved: tarot readings, the daily card message and every card meaning keep their paragraphs, and every reading shows in full.
+
 = 1.34.0 =
 * New: the detailed panchang closes on a reading of the day, and Vedic transits (gochara) carry a written reading in your site language.
 * Improved: the kundli birth chart reading sits right under the chart, ahead of the planet table.
@@ -337,6 +342,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.34.1 =
+Tarot readings in full, with their paragraphs.
 
 = 1.34.0 =
 Written readings on the panchang and Vedic transits, and the kundli reading right under the chart.

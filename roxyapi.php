@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       RoxyAPI: Astrology, Vedic, Forecast, Human Design, Numerology
+ * Plugin Name:       RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli
  * Plugin URI:        https://roxyapi.com/docs/integrations/wordpress
  * Description:       Add Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng Shui readings to any WordPress post, page or widget, as Gutenberg blocks and shortcodes. 18 or more domains on one key, readings in your site language, and charts verified against the NASA JPL Horizons ephemeris.
  * Version:           1.34.0
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const ROXYAPI_VERSION     = '1.34.0';
-const ROXYAPI_UI_VERSION  = '1.14.1';
+const ROXYAPI_UI_VERSION  = '1.14.2';
 const ROXYAPI_PHP_MIN     = '7.4.0';
 const ROXYAPI_PLUGIN_FILE = __FILE__;
 

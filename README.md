@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# RoxyAPI: Astrology, Vedic, Forecast, Human Design, Numerology
+# RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli
 
 [![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/roxyapi.svg)](https://wordpress.org/plugins/roxyapi/)
 [![WordPress Tested](https://img.shields.io/wordpress/plugin/tested/roxyapi.svg)](https://wordpress.org/plugins/roxyapi/)
