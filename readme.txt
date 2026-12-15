@@ -8,15 +8,15 @@ Stable tag: 1.34.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Daily horoscope, tarot, birth chart, natal chart, zodiac compatibility, Chinese zodiac, numerology, kundli, panchang and moon phase widgets.
+Daily horoscope, tarot, birth chart, natal chart, compatibility, kundli, panchang and numerology widgets. A free daily allowance, no account needed.
 
 == Description ==
 
 RoxyAPI is an astrology plugin for WordPress: a daily horoscope widget, tarot readings, a birth chart and natal chart calculator, zodiac sign compatibility, the Chinese zodiac, numerology and life path numbers, a Vedic kundli and panchang, and the moon phase, for any post, page or sidebar.
 
-RoxyAPI adds Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng Shui readings to any WordPress post, page or widget, as Gutenberg blocks and shortcodes. Drop one on a page and it renders a real reading, server side, the moment you activate the plugin. No account, no setup, no calculation code to write. Start free, then add an API key when you go live.
+RoxyAPI adds Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng Shui readings to any WordPress post, page or widget, as Gutenberg blocks and shortcodes. Drop one on a page and it renders a real reading, server side, the moment you activate the plugin. No account, no setup, no calculation code to write. Start on the free daily allowance, then add a key from a plan (from $39 a month, every domain) when you go live.
 
-**One API key. 18+ domains. 258+ endpoints.** Most astrology plugins cover one system. RoxyAPI covers the whole stack, so you build the entire experience without stitching services together:
+**One API key. 18+ domains. 261+ endpoints.** Most astrology plugins cover one system. RoxyAPI covers the whole stack, so you build the entire experience without stitching services together:
 
 * **Western astrology:** natal and birth charts, daily, weekly, monthly, and yearly horoscopes, synastry with a house overlay, compatibility, transits, and moon phases
 * **Vedic astrology:** kundli, KP charts, panchang, Vimshottari dasha, divisional charts, nakshatras, yogas, gochara transits, and the Bhava Bala and Bhav Chalit house readings
@@ -51,7 +51,7 @@ Every reading works the moment you activate the plugin, with no account. A free 
 
 * Gutenberg blocks and shortcodes for every reading, plus a visitor form mode for interactive inputs like birth details
 * Branded reports: a visitor fills in their details and downloads a finished PDF under your name, logo, colours and typeface
-* Pythagorean numerology, full 78 card tarot, and a 2,000+ entry dream symbol dictionary
+* Pythagorean numerology, full 78 card tarot, and a 2,200+ entry dream symbol dictionary
 * Interactive SVG charts and cards that follow your light or dark theme automatically
 * Readings in English, German, Hindi, Spanish, Turkish, Portuguese, French, and Russian, following the site language or one setting
 * Parent Astrology Section wrapper block that sets the zodiac sign for the Horoscope blocks placed inside it

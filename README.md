@@ -13,7 +13,9 @@
 
 ## Ship a complete Astrology, Vedic, or Human Design site this weekend. Not this quarter.
 
-The only multi domain spiritual intelligence plugin for WordPress. Drop natal charts, daily horoscopes, kundli, forecast timelines, Human Design bodygraphs, BaZi Four Pillars charts, and feng shui Flying Star charts onto any page. One API key, 18+ spiritual data domains, 258+ endpoints. Verified against NASA JPL Horizons.
+A multi domain insight plugin for WordPress. Drop natal charts, daily horoscopes, kundli, forecast timelines, Human Design bodygraphs, BaZi Four Pillars charts, and feng shui Flying Star charts onto any page. One API key, 18+ insight domains, 261+ endpoints. 231 of 231 planet positions verified against NASA JPL Horizons ([benchmark](https://roxyapi.github.io/astrology-api-benchmark/)).
+
+A free daily allowance, no account needed; plans from $39 a month for every domain.
 
 Interactive forms for your visitors. Gutenberg blocks for your editor. Shortcodes for anywhere else. Server side rendering keeps your API key out of the browser. Transient caching keeps your quota intact.
 
@@ -25,7 +27,7 @@ Interactive forms for your visitors. Gutenberg blocks for your editor. Shortcode
 
 ## Ship this weekend
 
-Three pages any spiritual practitioner can launch in an afternoon:
+Three pages any practitioner can launch in an afternoon:
 
 - **Daily horoscope page.** One shortcode, twelve sign picker, cached for one hour per sign. `[roxy_horoscope]`
 - **Numerology reading page.** A form that asks for name and birth date, returns Life Path, Expression, Soul Urge, Personality numbers, and a narrative interpretation. `[roxy_numerology]`
@@ -131,7 +133,7 @@ define( 'ROXYAPI_ENCRYPTION_SALT', getenv( 'ROXYAPI_ENCRYPTION_SALT' ) );
 
 When `ROXYAPI_KEY` is defined, the settings field is read only and the constant takes priority. Your key never enters the database.
 
-## 18+ domains, 258+ endpoints, one key
+## 18+ domains, 261+ endpoints, one key
 
 | Domain                 | What you get                                                                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -150,7 +152,7 @@ When `ROXYAPI_KEY` is defined, the settings field is read only and the constant 
 | Ayurveda               | Constitution from the birth chart, dinacharya, ritucharya, daily reading, dosha, rasa and guna catalogues                                               |
 | I Ching                | Hexagrams, trigrams, coin casting, daily readings                                                                                                       |
 | Crystals               | Healing properties, zodiac and chakra pairings, birthstones                                                                                             |
-| Dreams                 | Symbol dictionary with 2,000+ entries, pattern analysis                                                                                                 |
+| Dreams                 | Symbol dictionary with 2,200+ entries, pattern analysis                                                                                                 |
 | Angel numbers          | Meanings, daily guidance, repetition analysis                                                                                                           |
 | Location               | City geocoding for birth chart coordinates                                                                                                              |
 
