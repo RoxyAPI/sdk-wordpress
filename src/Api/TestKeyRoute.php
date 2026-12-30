@@ -2,8 +2,9 @@
 /**
  * REST route backing the Settings → Test Connection button.
  *
- * Hits a cheap cached endpoint with the saved API key and reports back
- * whether RoxyAPI accepted it. The key itself never appears in the response.
+ * Calls a cheap endpoint with the saved API key, live and past the cache so a
+ * revoked or mistyped key fails at once, and reports whether RoxyAPI accepted
+ * it. The key itself never appears in the response.
  *
  * @package RoxyAPI
  */
@@ -40,7 +41,7 @@ class TestKeyRoute {
 	}
 
 	/**
-	 * Verify the configured API key against a cheap cached endpoint.
+	 * Verify the configured API key against a cheap endpoint, uncached.
 	 *
 	 * @return WP_REST_Response
 	 */

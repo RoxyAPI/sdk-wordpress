@@ -235,9 +235,8 @@ class Plugin {
 	 * enqueued) here so `FormRenderer::render()` can opt-in only on pages
 	 * that actually render a city search or a searched field.
 	 *
-	 * Localised data carries the REST URL and a `wp_rest` nonce. The route
-	 * itself is public, but the nonce keeps logged-in visitor traffic on the
-	 * normal rate-limit bucket and lets caches identify "fresh" requests.
+	 * Localised data carries the REST URL and the status messages. The route
+	 * is public and bounded by the per-IP rate limit, so no nonce is shipped.
 	 *
 	 * @return void
 	 */

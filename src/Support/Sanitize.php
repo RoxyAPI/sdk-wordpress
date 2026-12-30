@@ -141,10 +141,9 @@ class Sanitize {
 	 *   - a decimal offset float in [-14, 14] (e.g. -5.0, 5.5).
 	 *
 	 * Both forms are accepted by the SaaS via `anyOf` per the OpenAPI spec.
-	 * Invalid inputs fall back to 0.0 (UTC) — the safest default for a v1.0
-	 * natal chart hero. Users who need accurate charts can pass
-	 * `tz="America/New_York"` or `tz="-5"`. v1.1 will add city geocoding to
-	 * resolve birth-location timezones automatically.
+	 * Invalid inputs fall back to 0.0 (UTC). A visitor form fills the zone
+	 * from its city search; a placed reading passes `tz="America/New_York"`
+	 * or `tz="-5"`.
 	 *
 	 * @param mixed $value Raw input. Accepts IANA strings, offset strings
 	 *                     ("+05:30"), or numeric strings ("-5", "5.5").

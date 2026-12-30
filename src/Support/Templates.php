@@ -43,7 +43,7 @@ class Templates {
 	 *
 	 * Visitors see the friendly category message attached to the WP_Error.
 	 * Logged-in admins additionally see the raw upstream status and message
-	 * inside an HTML comment, surfaced as a small italic note. Visitors never
+	 * in a small note under it. Visitors never
 	 * see implementation details (HTTP codes, machine codes, upstream text).
 	 *
 	 * @param \WP_Error $error Error from the RoxyAPI client.
