@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T20:07:18+00:00\n"
+"POT-Creation-Date: 2026-12-30T21:03:08+00:00\n"
 "Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.35.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/roxyapi\n"
 "X-Domain: roxyapi\n"
@@ -31,9 +31,9 @@ msgstr ""
 
 #. Author of the plugin
 #: roxyapi.php:11
-#: src/Admin/SettingsPage.php:79
-#: src/Admin/SettingsPage.php:80
-#: src/Blocks/Category.php:36
+#: src/Admin/SettingsPage.php:61
+#: src/Admin/SettingsPage.php:62
+#: src/Blocks/Category.php:32
 #: templates/admin-connected.php:129
 msgid "RoxyAPI"
 msgstr ""
@@ -81,21 +81,21 @@ msgstr ""
 msgid "The year ahead for a zodiac sign."
 msgstr ""
 
-#: src/Admin/ActionLinks.php:34
-#: src/Admin/SettingsPage.php:92
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/ActionLinks.php:26
+#: src/Admin/SettingsPage.php:74
+#: src/Admin/SettingsPage.php:75
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/ActionLinks.php:59
+#: src/Admin/ActionLinks.php:51
 msgid "Sign up"
 msgstr ""
 
-#: src/Admin/ActionLinks.php:64
+#: src/Admin/ActionLinks.php:56
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/ActionLinks.php:69
+#: src/Admin/ActionLinks.php:61
 #: templates/admin-connected.php:499
 msgid "Support"
 msgstr ""
@@ -105,7 +105,7 @@ msgid "Testing..."
 msgstr ""
 
 #: src/Admin/Assets.php:57
-#: src/Api/TestKeyRoute.php:85
+#: src/Api/TestKeyRoute.php:81
 msgid "Connected."
 msgstr ""
 
@@ -126,93 +126,93 @@ msgid "Connection test failed. Try again in a moment."
 msgstr ""
 
 #: src/Admin/Assets.php:62
-#: src/Admin/ShortcodesPage.php:106
+#: src/Admin/ShortcodesPage.php:95
 msgid "Copied"
 msgstr ""
 
 #: src/Admin/Assets.php:63
-#: src/Admin/ShortcodesPage.php:107
+#: src/Admin/ShortcodesPage.php:96
 msgid "Copy failed"
 msgstr ""
 
 #: src/Admin/Assets.php:64
-#: src/Admin/DashboardWidget.php:132
-#: src/Admin/ShortcodesPage.php:108
+#: src/Admin/DashboardWidget.php:121
+#: src/Admin/ShortcodesPage.php:97
 #: templates/admin-quick-start.php:37
 #: templates/admin-shortcodes.php:143
 msgid "Copy"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:43
+#: src/Admin/DashboardWidget.php:32
 msgid "RoxyAPI connection"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:97
+#: src/Admin/DashboardWidget.php:86
 msgid "RoxyAPI is not connected yet. Add your key to start rendering natal charts, horoscopes, kundli and Human Design readings."
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:101
+#: src/Admin/DashboardWidget.php:90
 msgid "Connect RoxyAPI"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:120
+#: src/Admin/DashboardWidget.php:109
 msgid "Connected to RoxyAPI"
 msgstr ""
 
 #. translators: %s: shortcode label
 #. translators: %s: shortcode title
-#: src/Admin/DashboardWidget.php:130
+#: src/Admin/DashboardWidget.php:119
 #: templates/admin-quick-start.php:35
 #: templates/admin-shortcodes.php:141
 #, php-format
 msgid "Copy %s shortcode"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:137
+#: src/Admin/DashboardWidget.php:126
 msgid "RoxyAPI widget links"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:138
+#: src/Admin/DashboardWidget.php:127
 msgid "Open settings"
 msgstr ""
 
-#: src/Admin/DashboardWidget.php:139
+#: src/Admin/DashboardWidget.php:128
 msgid "Open RoxyAPI dashboard"
 msgstr ""
 
-#: src/Admin/DemoPage.php:82
+#: src/Admin/DemoPage.php:69
 msgid "RoxyAPI Demo"
 msgstr ""
 
-#: src/Admin/DemoPage.php:83
+#: src/Admin/DemoPage.php:70
 msgid "Live preview of every shortcode the plugin ships. Click \"Run\" on a row to render that one reading. Each run is a live call against your plan, so rows render one at a time and never in bulk. Results are cached server-side for an hour by default."
 msgstr ""
 
-#: src/Admin/DemoPage.php:114
+#: src/Admin/DemoPage.php:101
 msgid "Clear renders"
 msgstr ""
 
-#: src/Admin/DemoPage.php:141
+#: src/Admin/DemoPage.php:128
 msgid "hero"
 msgstr ""
 
-#: src/Admin/DemoPage.php:144
+#: src/Admin/DemoPage.php:131
 msgid "form"
 msgstr ""
 
-#: src/Admin/DemoPage.php:148
+#: src/Admin/DemoPage.php:135
 msgid "Run"
 msgstr ""
 
-#: src/Admin/DemoPage.php:156
+#: src/Admin/DemoPage.php:143
 msgid "Click Run above to render this shortcode live."
 msgstr ""
 
-#: src/Admin/Notice.php:56
+#: src/Admin/Notice.php:47
 msgid "RoxyAPI has used up its free daily allowance for now, so readings will return shortly. To keep every reading live without interruption,"
 msgstr ""
 
-#: src/Admin/Notice.php:61
+#: src/Admin/Notice.php:52
 msgid "add your API key"
 msgstr ""
 
@@ -230,28 +230,28 @@ msgstr ""
 msgid "Human Design bodygraph with a visitor form"
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:45
+#: src/Admin/PrivacyPolicy.php:41
 msgid "When a visitor submits a RoxyAPI reading form on this site (for example a synastry or compatibility chart), the form data is sent to the third-party RoxyAPI service at https://roxyapi.com to compute the reading. The site owner controls when these forms appear by placing the matching shortcode or block on a page."
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:47
+#: src/Admin/PrivacyPolicy.php:43
 msgid "What is sent: name (optional), birth date, birth time, latitude, longitude, and timezone. Birth time and location together qualify as special-category data under EU GDPR Art. 9, so a consent checkbox is required before each submission."
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:49
+#: src/Admin/PrivacyPolicy.php:45
 msgid "A city or symbol search in a reading form sends the text the visitor types to RoxyAPI to find matches, while they type and before the form is submitted."
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:52
+#: src/Admin/PrivacyPolicy.php:48
 #, php-format
 msgid "How long it is stored on this site: each reading is cached server-side for up to %1$s, depending on the reading, keyed by a hash of the details entered, and the cached reading can include those details. After a submission, the details entered are kept for %2$s so the form can show them again."
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:54
+#: src/Admin/PrivacyPolicy.php:50
 msgid "How long RoxyAPI stores the data: see the RoxyAPI privacy policy at https://roxyapi.com/policy/privacy."
 msgstr ""
 
-#: src/Admin/PrivacyPolicy.php:56
+#: src/Admin/PrivacyPolicy.php:52
 msgid "No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Visitor input reaches the third party only through a reading form and its searches."
 msgstr ""
 
@@ -631,134 +631,134 @@ msgstr ""
 msgid "Hide sections does not recognise %s, so nothing is hidden for it. These are internal names and stay the same whatever language your site is in. Click the field to see every name this version supports."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:101
-#: src/Admin/SettingsPage.php:102
+#: src/Admin/SettingsPage.php:83
+#: src/Admin/SettingsPage.php:84
 #: templates/admin-help.php:25
 #: templates/admin-help.php:69
 #: templates/admin-quick-start.php:23
 msgid "Create a reading"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:110
-#: src/Admin/SettingsPage.php:111
+#: src/Admin/SettingsPage.php:92
+#: src/Admin/SettingsPage.php:93
 #: templates/admin-help.php:68
 msgid "Shortcodes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:125
-#: src/Admin/SettingsPage.php:126
+#: src/Admin/SettingsPage.php:107
+#: src/Admin/SettingsPage.php:108
 msgid "Demo"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:135
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:117
+#: src/Admin/SettingsPage.php:118
 msgid "Help"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:174
+#: src/Admin/SettingsPage.php:156
 msgid "Connect"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:175
+#: src/Admin/SettingsPage.php:157
 #: templates/admin-help.php:62
 msgid "Branding"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:176
+#: src/Admin/SettingsPage.php:158
 #: assets/js/builder.js:28
 msgid "Display"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:177
+#: src/Admin/SettingsPage.php:159
 #: templates/admin-help.php:46
 msgid "Reports"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:178
+#: src/Admin/SettingsPage.php:160
 #: templates/admin-help.php:36
 msgid "Sell readings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:179
+#: src/Admin/SettingsPage.php:161
 msgid "Privacy"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:180
+#: src/Admin/SettingsPage.php:162
 #: src/Support/FormRenderer.php:236
 msgid "Advanced"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:202
+#: src/Admin/SettingsPage.php:184
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/ShortcodesPage.php:109
+#: src/Admin/ShortcodesPage.php:98
 #: templates/admin-shortcodes.php:166
 msgid "No shortcodes match. Try a different domain or clear the search."
 msgstr ""
 
-#: src/Admin/ShortcodesPage.php:110
+#: src/Admin/ShortcodesPage.php:99
 #: templates/admin-shortcodes.php:53
 #: templates/admin-shortcodes.php:60
 msgid "Search shortcodes"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:59
+#: src/Admin/SiteHealth.php:55
 msgid "Site language"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:63
+#: src/Admin/SiteHealth.php:59
 msgid "Language used for the interface"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:67
+#: src/Admin/SiteHealth.php:63
 #, php-format
 msgid "%s (does not match the site language, so something on this site is overriding it)"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:70
+#: src/Admin/SiteHealth.php:66
 msgid "Translation file"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:72
+#: src/Admin/SiteHealth.php:68
 msgid "None. This plugin ships no translation for that language."
 msgstr ""
 
-#: src/Admin/SiteHealth.php:76
+#: src/Admin/SiteHealth.php:72
 msgid "Translation file loaded"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:77
-#: src/Admin/SiteHealth.php:119
+#: src/Admin/SiteHealth.php:73
+#: src/Admin/SiteHealth.php:115
 #: src/Support/GenericRenderer.php:908
 #: src/Support/GenericRenderer.php:911
 #: assets/js/builder.js:71
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:77
+#: src/Admin/SiteHealth.php:73
 #: src/Support/GenericRenderer.php:911
 #: assets/js/builder.js:72
 msgid "No"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:80
+#: src/Admin/SiteHealth.php:76
 msgid "Sample string translates"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:84
+#: src/Admin/SiteHealth.php:80
 msgid "Languages included with the plugin"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:90
+#: src/Admin/SiteHealth.php:86
 msgid "RoxyAPI translations"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:91
+#: src/Admin/SiteHealth.php:87
 msgid "How this plugin is resolving the site language. Copy this section into any report about wording appearing in the wrong language."
 msgstr ""
 
-#: src/Admin/SiteHealth.php:118
+#: src/Admin/SiteHealth.php:114
 #: src/Generated/Forms/BiorhythmForm.php:40
 #: src/Generated/Forms/BodygraphForm.php:42
 #: src/Generated/Forms/KpChartForm.php:42
@@ -788,11 +788,11 @@ msgstr ""
 msgid "Birth date"
 msgstr ""
 
-#: src/Admin/SiteHealth.php:122
+#: src/Admin/SiteHealth.php:118
 msgid "No. The interface will render in English."
 msgstr ""
 
-#: src/Admin/SiteHealth.php:133
+#: src/Admin/SiteHealth.php:129
 msgid "None found."
 msgstr ""
 
@@ -825,45 +825,45 @@ msgid "The reading service is temporarily unavailable. Please try again in a few
 msgstr ""
 
 #: src/Api/Client.php:275
-#: src/Api/ReportRoute.php:250
+#: src/Api/ReportRoute.php:244
 msgid "This reading could not be loaded right now. Please try again."
 msgstr ""
 
-#: src/Api/GeocodeRoute.php:92
+#: src/Api/GeocodeRoute.php:88
 msgid "Query is too short."
 msgstr ""
 
-#: src/Api/GeocodeRoute.php:95
+#: src/Api/GeocodeRoute.php:91
 msgid "Query is too long."
 msgstr ""
 
-#: src/Api/GeocodeRoute.php:124
+#: src/Api/GeocodeRoute.php:120
 msgid "Too many city lookups. Try again shortly."
 msgstr ""
 
-#: src/Api/GeocodeRoute.php:132
-#: src/Api/SearchRoute.php:101
-#: src/Api/SearchRoute.php:107
+#: src/Api/GeocodeRoute.php:128
+#: src/Api/SearchRoute.php:97
+#: src/Api/SearchRoute.php:103
 msgid "Search is temporarily unavailable."
 msgstr ""
 
-#: src/Api/SearchRoute.php:95
+#: src/Api/SearchRoute.php:91
 msgid "Too many searches. Try again shortly."
 msgstr ""
 
-#: src/Api/TestKeyRoute.php:54
+#: src/Api/TestKeyRoute.php:50
 msgid "No API key configured."
 msgstr ""
 
-#: src/Api/TestKeyRoute.php:66
+#: src/Api/TestKeyRoute.php:62
 msgid "Too many connection tests. Try again in an hour."
 msgstr ""
 
-#: src/Blocks/Bindings.php:41
+#: src/Blocks/Bindings.php:32
 msgid "RoxyAPI Daily Horoscope"
 msgstr ""
 
-#: src/Blocks/Category.php:44
+#: src/Blocks/Category.php:40
 msgid "RoxyAPI: every reading"
 msgstr ""
 
@@ -2240,7 +2240,7 @@ msgid "Branded report"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:18012
-#: src/WooCommerce/ReportProduct.php:69
+#: src/WooCommerce/ReportProduct.php:63
 #: blocks/generated/report/index.js:11
 msgid "Report"
 msgstr ""
@@ -2309,7 +2309,7 @@ msgid "Tarot Reading Report"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:18035
-#: src/WooCommerce/ReportProduct.php:77
+#: src/WooCommerce/ReportProduct.php:71
 #: blocks/generated/report/index.js:19
 msgid "Delivery"
 msgstr ""
@@ -3352,19 +3352,19 @@ msgstr ""
 msgid "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr ""
 
-#: src/Plugin.php:266
+#: src/Plugin.php:359
 msgid "Searching cities…"
 msgstr ""
 
-#: src/Plugin.php:267
+#: src/Plugin.php:360
 msgid "No matching cities. Try a different spelling."
 msgstr ""
 
-#: src/Plugin.php:268
+#: src/Plugin.php:361
 msgid "City selected."
 msgstr ""
 
-#: src/Plugin.php:269
+#: src/Plugin.php:362
 msgid "City search is unavailable right now. Please try again in a moment."
 msgstr ""
 
@@ -3376,7 +3376,7 @@ msgstr ""
 msgid "Too many requests. Please try again in an hour."
 msgstr ""
 
-#: src/Shortcodes/Registrar.php:106
+#: src/Shortcodes/Registrar.php:101
 msgid "This reading is missing from the plugin files. Update or reinstall RoxyAPI to restore it."
 msgstr ""
 
@@ -3487,8 +3487,8 @@ msgstr ""
 
 #. translators: %s: field label
 #: src/Support/FormRenderer.php:406
-#: src/Support/FormRouter.php:455
-#: src/Support/FormRouter.php:469
+#: src/Support/FormRouter.php:451
+#: src/Support/FormRouter.php:465
 #, php-format
 msgid "%s is required."
 msgstr ""
@@ -3518,20 +3518,20 @@ msgstr ""
 msgid "I consent to sending my inputs to generate this reading. See the Privacy Policy for details."
 msgstr ""
 
-#: src/Support/FormRouter.php:238
+#: src/Support/FormRouter.php:234
 msgid "Could not verify the form. Reload the page and try again."
 msgstr ""
 
-#: src/Support/FormRouter.php:240
+#: src/Support/FormRouter.php:236
 msgid "Too many submissions. Please wait a minute and try again."
 msgstr ""
 
-#: src/Support/FormRouter.php:242
+#: src/Support/FormRouter.php:238
 msgid "Please confirm consent before submitting."
 msgstr ""
 
-#: src/Support/FormRouter.php:244
-#: src/WooCommerce/Redemption.php:210
+#: src/Support/FormRouter.php:240
+#: src/WooCommerce/Redemption.php:194
 msgid "All reports for this purchase have been created."
 msgstr ""
 
@@ -3555,41 +3555,41 @@ msgstr ""
 msgid "Did you mean: %1$s%2$s"
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:178
+#: src/WooCommerce/Redemption.php:162
 msgid "Your report link appears here once your payment is confirmed."
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:188
+#: src/WooCommerce/Redemption.php:172
 msgid "This report link has expired. Use the button below for a fresh one."
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:195
+#: src/WooCommerce/Redemption.php:179
 msgid "Your reports"
 msgstr ""
 
 #. translators: %d: number of reports the buyer can still create
-#: src/WooCommerce/Redemption.php:215
+#: src/WooCommerce/Redemption.php:199
 #, php-format
 msgid "You can create %d report."
 msgid_plural "You can create %d reports."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/WooCommerce/Redemption.php:228
-#: src/WooCommerce/Redemption.php:246
-#: src/WooCommerce/Redemption.php:271
+#: src/WooCommerce/Redemption.php:212
+#: src/WooCommerce/Redemption.php:230
+#: src/WooCommerce/Redemption.php:255
 msgid "Get your report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:44
+#: src/WooCommerce/ReportProduct.php:38
 msgid "RoxyAPI report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:61
+#: src/WooCommerce/ReportProduct.php:55
 msgid "Sell a report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:62
+#: src/WooCommerce/ReportProduct.php:56
 msgid "After paying, the buyer enters their birth details and downloads the report. Tick Virtual too, since nothing ships."
 msgstr ""
 
