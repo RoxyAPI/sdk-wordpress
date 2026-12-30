@@ -138,6 +138,12 @@ jobs:
                   unzip -q /tmp/woocommerce.zip -d /tmp/wordpress/wp-content/plugins
             - run: vendor/bin/phpunit
               working-directory: /tmp/wordpress/wp-content/plugins/roxyapi
+            # Uninstall must clean every subsite, which only a network shows.
+            - name: Uninstall on a network
+              run: vendor/bin/phpunit --filter Test_Uninstall
+              working-directory: /tmp/wordpress/wp-content/plugins/roxyapi
+              env:
+                  WP_MULTISITE: '1'
             # The plugin compiles before PHPUnit installs its error handler, so
             # a compile-time deprecation passes the suite.
             - name: Shipped PHP compiles without a notice
