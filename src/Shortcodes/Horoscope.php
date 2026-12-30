@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use RoxyAPI\Generated\Client as GeneratedClient;
 use RoxyAPI\Support\ComponentRenderer;
+use RoxyAPI\Support\FormRenderer;
 use RoxyAPI\Support\RateLimit;
 use RoxyAPI\Support\Sanitize;
 use RoxyAPI\Support\Templates;
@@ -195,6 +196,7 @@ class Horoscope {
 				'nonce'    => wp_create_nonce( self::ACTION ),
 				'selected' => $selected,
 				'signs'    => Sanitize::ZODIAC_SIGNS,
+				'form_url' => FormRenderer::current_url(),
 			)
 		);
 	}

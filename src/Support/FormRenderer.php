@@ -466,19 +466,13 @@ class FormRenderer {
 	}
 
 	/**
-	 * The current request URL minus any prior `roxyapi_r` query var. The form
-	 * always submits back to the same page so caching plugins can serve the
-	 * GET unchanged.
+	 * This page, path and query as requested, minus any prior `roxyapi_r`: a
+	 * visitor form posts back to the page that holds it. Core reads the request
+	 * URI verbatim, so a percent-encoded slug survives; escape at output.
 	 *
 	 * @return string
 	 */
-	private static function current_url(): string {
-		$host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
-		if ( $host === '' ) {
-			return remove_query_arg( 'roxyapi_r', home_url( $uri ) );
-		}
-		$scheme = is_ssl() ? 'https' : 'http';
-		return remove_query_arg( 'roxyapi_r', $scheme . '://' . $host . $uri );
+	public static function current_url(): string {
+		return remove_query_arg( 'roxyapi_r' );
 	}
 }

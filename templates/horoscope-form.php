@@ -7,10 +7,7 @@
  *   string   $nonce     CSRF nonce
  *   string   $selected  Currently selected sign (empty on first render)
  *   string[] $signs     List of zodiac sign slugs
- *
- * Posts back to the current URL. Progressive enhancement via JavaScript
- * can replace the page reload with a fetch call to the preview REST route
- * in a future version.
+ *   string   $form_url  This page, which handles the post
  *
  * @package RoxyAPI
  */
@@ -28,17 +25,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // cannot see the extract or the block-API contract; suppress here to
 // keep Plugin Check's plugin_repo report clean without per-line ignores.
 ?>
-<?php
-// Post back to the same URL. Empty `action=""` works in browsers but
-// trips Plugin Check and confuses some caching plugins (they sometimes
-// serve cached HTML on POST when action is empty). Computing it from
-// REQUEST_URI keeps the form portable and explicit.
-$roxyapi_form_action = isset( $_SERVER['REQUEST_URI'] )
-	? esc_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) )
-	: '';
-?>
 <div class="roxyapi-form-wrap">
-<form class="roxyapi-form roxyapi-form--horoscope" method="post" action="<?php echo esc_url( $roxyapi_form_action ); ?>">
+<form class="roxyapi-form roxyapi-form--horoscope" method="post" action="<?php echo esc_url( $form_url ); ?>">
 	<input type="hidden" name="roxyapi_action" value="<?php echo esc_attr( $action ); ?>" />
 	<input type="hidden" name="roxyapi_nonce" value="<?php echo esc_attr( $nonce ); ?>" />
 

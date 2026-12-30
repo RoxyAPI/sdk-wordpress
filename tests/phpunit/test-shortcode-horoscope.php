@@ -76,6 +76,26 @@ class Test_Shortcode_Horoscope extends Mock_Http_TestCase {
 		);
 	}
 
+	/**
+	 * Both visitor forms post back to the page as it was addressed: a German,
+	 * Hindi or searched address keeps its percent-encoded bytes, which landed
+	 * the post on a 404 when they were stripped.
+	 */
+	public function test_a_form_posts_back_to_a_percent_encoded_page(): void {
+		$uris = array(
+			'/horoskop-f%C3%BCr-heute/'                   => '/horoskop-f%C3%BCr-heute/',
+			'/%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF/'      => '/%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BF/',
+			'/blog/?s=a%20b&roxyapi_r=getNumber.abc'      => '/blog/?s=a+b',
+		);
+		$saved = $_SERVER['REQUEST_URI'] ?? null;
+		foreach ( $uris as $uri => $action ) {
+			$_SERVER['REQUEST_URI'] = $uri;
+			$this->assertStringContainsString( 'action="' . $action . '"', do_shortcode( '[roxy_horoscope]' ), $uri );
+			$this->assertStringContainsString( 'action="' . $action . '"', do_shortcode( '[roxy_life_path]' ), $uri );
+		}
+		$_SERVER['REQUEST_URI'] = $saved;
+	}
+
 	public function test_renders_horoscope_card(): void {
 		$out = do_shortcode( '[roxy_horoscope sign="aries"]' );
 		$this->assertStringContainsString( 'roxy-horoscope-card', $out );
