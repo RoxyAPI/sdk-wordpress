@@ -674,7 +674,7 @@ class SettingsFields {
 
 				case 'multiline':
 					if ( isset( $input[ $input_key ] ) ) {
-						$out[ $option_key ] = sanitize_textarea_field( wp_unslash( $input[ $input_key ] ) );
+						$out[ $option_key ] = sanitize_textarea_field( $input[ $input_key ] );
 					} else {
 						$out[ $option_key ] = (string) ( $existing[ $option_key ] ?? $field['default'] ?? '' );
 					}
@@ -682,7 +682,7 @@ class SettingsFields {
 
 				case 'enum':
 					if ( isset( $input[ $input_key ] ) ) {
-						$value              = sanitize_text_field( wp_unslash( $input[ $input_key ] ) );
+						$value              = sanitize_text_field( $input[ $input_key ] );
 						$enum               = isset( $field['enum'] ) && is_array( $field['enum'] ) ? $field['enum'] : array();
 						$out[ $option_key ] = in_array( $value, $enum, true ) ? $value : (string) ( $field['default'] ?? '' );
 					} else {
@@ -692,7 +692,7 @@ class SettingsFields {
 
 				case 'color':
 					if ( isset( $input[ $input_key ] ) ) {
-						$value              = sanitize_hex_color( (string) wp_unslash( $input[ $input_key ] ) );
+						$value              = sanitize_hex_color( (string) $input[ $input_key ] );
 						$out[ $option_key ] = is_string( $value ) ? $value : '';
 					} else {
 						$out[ $option_key ] = (string) ( $existing[ $option_key ] ?? $field['default'] ?? '' );
@@ -705,7 +705,7 @@ class SettingsFields {
 
 				case 'section_names':
 					if ( isset( $input[ $input_key ] ) ) {
-						$value              = sanitize_text_field( wp_unslash( $input[ $input_key ] ) );
+						$value              = sanitize_text_field( $input[ $input_key ] );
 						$out[ $option_key ] = $value;
 						self::report_unknown_sections( $value );
 					} else {
@@ -716,7 +716,7 @@ class SettingsFields {
 				case 'string':
 				default:
 					if ( isset( $input[ $input_key ] ) ) {
-						$value              = sanitize_text_field( wp_unslash( $input[ $input_key ] ) );
+						$value              = sanitize_text_field( $input[ $input_key ] );
 						$out[ $option_key ] = isset( $field['max_length'] ) ? mb_substr( $value, 0, (int) $field['max_length'] ) : $value;
 					} else {
 						$out[ $option_key ] = (string) ( $existing[ $option_key ] ?? $field['default'] ?? '' );
@@ -785,7 +785,7 @@ class SettingsFields {
 	 * @return string
 	 */
 	private static function sanitize_encrypted_key( array $input, array $existing, string $option_key, string $input_key ): string {
-		$raw = isset( $input[ $input_key ] ) ? sanitize_text_field( wp_unslash( $input[ $input_key ] ) ) : '';
+		$raw = isset( $input[ $input_key ] ) ? sanitize_text_field( $input[ $input_key ] ) : '';
 
 		if ( $raw === '' ) {
 			// On the second sanitise pass the input carries the already-

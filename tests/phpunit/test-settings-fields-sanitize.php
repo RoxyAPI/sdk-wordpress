@@ -66,6 +66,25 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 	}
 
 	/**
+	 * options.php has already unslashed the post, so a backslash the owner
+	 * typed must reach the stored option through both sanitize passes.
+	 */
+	public function test_a_typed_backslash_survives_the_save(): void {
+		$typed = array(
+			'consent_label'   => 'I agree to C:\\Readings',
+			'disclaimer_text' => "For fun \\ only",
+			'form_title'      => 'Back\\slash',
+			'report_footer'   => 'A \\ B',
+		);
+		update_option( SettingsPage::OPTION_NAME, sanitize_option( SettingsPage::OPTION_NAME, $typed ) );
+
+		$stored = get_option( SettingsPage::OPTION_NAME );
+		foreach ( $typed as $key => $value ) {
+			$this->assertSame( $value, $stored[ $key ], $key );
+		}
+	}
+
+	/**
 	 * Direct re-entrant call: sanitize() called with the encrypted shape (no
 	 * api_key, only api_key_encrypted) must return that same encrypted value
 	 * rather than silently falling back to a stale DB read.
