@@ -16,12 +16,46 @@ if ( ! defined( 'ABSPATH' ) ) {
 class BlockOutput {
 
 	/**
-	 * Echo trusted, self-escaped reading markup.
+	 * Echo trusted, self-escaped reading markup, carrying the block's own
+	 * colour, spacing, alignment, font size, class and anchor.
 	 *
 	 * @param string $html Markup from ComponentRenderer or a hero shortcode.
 	 */
 	public static function render( string $html ): void {
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted self-escaped renderer output.
+		echo self::with_wrapper_attributes( $html, get_block_wrapper_attributes() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted self-escaped renderer output; the merged attributes are core's, re-escaped by the tag processor.
+	}
+
+	/**
+	 * Merge block wrapper attributes into the first element of the markup,
+	 * the reading or form surface, rather than wrapping it in a new element,
+	 * so a block nobody styled renders as before plus its core block class.
+	 * Classes add, a style appends, any other attribute (the anchor `id`) is
+	 * set only where the element has none. Empty markup stays empty.
+	 *
+	 * @param string $html    Markup to carry the attributes.
+	 * @param string $wrapper Attributes as `get_block_wrapper_attributes()` returns them.
+	 * @return string
+	 */
+	public static function with_wrapper_attributes( string $html, string $wrapper ): string {
+		$source = new \WP_HTML_Tag_Processor( '<div ' . $wrapper . '>' );
+		$target = new \WP_HTML_Tag_Processor( $html );
+		if ( $wrapper === '' || ! $source->next_tag() || ! $target->next_tag() ) {
+			return $html;
+		}
+		foreach ( (array) $source->get_attribute_names_with_prefix( '' ) as $name ) {
+			$value = (string) $source->get_attribute( $name );
+			if ( $name === 'class' ) {
+				foreach ( explode( ' ', $value ) as $class ) {
+					$target->add_class( $class );
+				}
+			} elseif ( $name === 'style' ) {
+				$own = $target->get_attribute( 'style' );
+				$target->set_attribute( 'style', is_string( $own ) && trim( $own ) !== '' ? rtrim( trim( $own ), ';' ) . ';' . $value : $value );
+			} elseif ( $target->get_attribute( $name ) === null ) {
+				$target->set_attribute( $name, $value );
+			}
+		}
+		return $target->get_updated_html();
 	}
 
 	/**
