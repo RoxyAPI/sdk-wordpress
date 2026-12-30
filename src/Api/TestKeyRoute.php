@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use RoxyAPI\Plugin;
 use RoxyAPI\Support\ApiKey;
 use RoxyAPI\Support\RateLimit;
 use WP_Error;
@@ -28,7 +29,7 @@ class TestKeyRoute {
 
 	public static function register_routes(): void {
 		register_rest_route(
-			'roxyapi/v1',
+			Plugin::REST_NAMESPACE,
 			'/test-key',
 			array(
 				'methods'             => 'GET',

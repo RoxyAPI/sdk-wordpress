@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use RoxyAPI\Plugin;
 use RoxyAPI\Generated\Client as GeneratedClient;
 use RoxyAPI\Support\RateLimit;
 use WP_Error;
@@ -30,20 +31,16 @@ use WP_REST_Response;
 
 class GeocodeRoute {
 
-	public const REST_NAMESPACE = 'roxyapi/v1';
-	public const ROUTE          = '/geocode';
+	public const ROUTE = '/geocode';
 
-	/** Minimum query length before the route accepts a request. */
-	private const MIN_LENGTH = 2;
+	/** Shortest query, in characters, either search route answers; the combobox waits for as many. */
+	public const MIN_LENGTH = 2;
 
-	/** Maximum query length the SaaS will accept. */
-	private const MAX_LENGTH = 100;
+	/** Longest query, in characters, the API accepts. */
+	public const MAX_LENGTH = 100;
 
 	/** Default page size for the upstream call. Stripped to top N for the UI. */
 	private const UPSTREAM_LIMIT = 8;
-
-	/** Cache TTL for a given query string. City coordinates do not move. */
-	private const CACHE_TTL = DAY_IN_SECONDS;
 
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
@@ -51,7 +48,7 @@ class GeocodeRoute {
 
 	public static function register_route(): void {
 		register_rest_route(
-			self::REST_NAMESPACE,
+			Plugin::REST_NAMESPACE,
 			self::ROUTE,
 			array(
 				array(
@@ -59,17 +56,52 @@ class GeocodeRoute {
 					'callback'            => array( self::class, 'handle' ),
 					'permission_callback' => '__return_true',
 					'args'                => array(
-						'q' => array(
-							'type'              => 'string',
-							'required'          => true,
-							'minLength'         => self::MIN_LENGTH,
-							'maxLength'         => self::MAX_LENGTH,
-							'sanitize_callback' => 'sanitize_text_field',
-						),
+						'q' => self::query_arg(),
 					),
 				),
 			)
 		);
+	}
+
+	/**
+	 * The `q` argument both search routes take. Its length is checked by
+	 * `length_refusal()`, not the schema: core skips schema validation for an
+	 * argument with its own `sanitize_callback`.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function query_arg(): array {
+		return array(
+			'type'              => 'string',
+			'required'          => true,
+			'sanitize_callback' => 'sanitize_text_field',
+		);
+	}
+
+	/**
+	 * The refusal for a query too short or too long, counted in characters so
+	 * a Devanagari or Cyrillic query counts the same as Latin; null when it fits.
+	 *
+	 * @param string $q     Trimmed query.
+	 * @param string $key   Envelope list key, `cities` or `results`.
+	 * @param string $scope Error code scope, `geocode` or `search`.
+	 */
+	public static function length_refusal( string $q, string $key, string $scope ): ?WP_REST_Response {
+		$length = mb_strlen( $q, 'UTF-8' );
+		if ( $length < self::MIN_LENGTH ) {
+			return self::refusal( $key, 'roxyapi_' . $scope . '_q_short', 400, __( 'Query is too short.', 'roxyapi' ) );
+		}
+		if ( $length > self::MAX_LENGTH ) {
+			return self::refusal( $key, 'roxyapi_' . $scope . '_q_long', 400, __( 'Query is too long.', 'roxyapi' ) );
+		}
+		return null;
+	}
+
+	/**
+	 * The URL the city search queries.
+	 */
+	public static function url(): string {
+		return rest_url( Plugin::REST_NAMESPACE . self::ROUTE );
 	}
 
 	/**
@@ -82,29 +114,19 @@ class GeocodeRoute {
 	 * @return WP_REST_Response
 	 */
 	public static function handle( WP_REST_Request $request ): WP_REST_Response {
-		$q = trim( (string) $request->get_param( 'q' ) );
-		if ( strlen( $q ) < self::MIN_LENGTH ) {
-			return self::refusal( 'cities', 'roxyapi_geocode_q_short', 400, __( 'Query is too short.', 'roxyapi' ) );
-		}
-		if ( strlen( $q ) > self::MAX_LENGTH ) {
-			return self::refusal( 'cities', 'roxyapi_geocode_q_long', 400, __( 'Query is too long.', 'roxyapi' ) );
+		$q       = trim( (string) $request->get_param( 'q' ) );
+		$refusal = self::length_refusal( $q, 'cities', 'geocode' );
+		if ( $refusal !== null ) {
+			return $refusal;
 		}
 
 		if ( ! RateLimit::check( 'geocode' ) ) {
 			return self::refusal( 'cities', 'roxyapi_geocode_rate_limit', 429, __( 'Too many city lookups. Try again shortly.', 'roxyapi' ) );
 		}
 
-		$result = Cache::remember(
-			'location/search',
-			array(
-				'q'     => strtolower( $q ),
-				'limit' => self::UPSTREAM_LIMIT,
-			),
-			self::CACHE_TTL,
-			static function () use ( $q ) {
-				return GeneratedClient::searchCities( $q, self::UPSTREAM_LIMIT );
-			}
-		);
+		// The generated client caches it, for as long as `ttl-map.json` says;
+		// folding case keeps Mumbai and mumbai one entry and one call.
+		$result = GeneratedClient::searchCities( mb_strtolower( $q, 'UTF-8' ), self::UPSTREAM_LIMIT );
 
 		if ( is_wp_error( $result ) ) {
 			return self::refusal( 'cities', 'roxyapi_geocode_upstream', 502, __( 'Search is temporarily unavailable.', 'roxyapi' ) );

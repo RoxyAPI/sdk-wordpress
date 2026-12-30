@@ -38,6 +38,9 @@ use RoxyAPI\WooCommerce\ReportProduct;
 
 class Plugin {
 
+	/** The namespace every plugin REST route registers under. */
+	public const REST_NAMESPACE = 'roxyapi/v1';
+
 	private static string $plugin_file = '';
 
 	public static function load( string $file ): void {
@@ -258,7 +261,7 @@ class Plugin {
 				// Public route (`permission_callback => __return_true`). No nonce
 				// is shipped because attaching one would imply a check the route
 				// does not perform. Abuse is bounded by the per-IP rate-limit.
-				'restUrl' => esc_url_raw( rest_url( 'roxyapi/v1/geocode' ) ),
+				'restUrl' => esc_url_raw( GeocodeRoute::url() ),
 				'i18n'    => array(
 					'searching' => __( 'Searching cities…', 'roxyapi' ),
 					'noResults' => __( 'No matching cities. Try a different spelling.', 'roxyapi' ),

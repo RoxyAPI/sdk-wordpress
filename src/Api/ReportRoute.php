@@ -22,6 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use RoxyAPI\Plugin;
 use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Generated\Reports;
 use RoxyAPI\Support\ComponentRenderer;
@@ -39,6 +40,9 @@ use WP_REST_Response;
 class ReportRoute {
 
 	public const ROUTE = '/report/(?P<report>[a-z][a-z0-9-]*)';
+
+	/** What every report URL starts with, below the REST root. */
+	private const PREFIX = Plugin::REST_NAMESPACE . '/report/';
 
 	/** How long a placement token holds: as long as the REST nonce beside it. */
 	private const PLACEMENT_TTL = DAY_IN_SECONDS;
@@ -60,12 +64,21 @@ class ReportRoute {
 	 */
 	public static function stale_nonce( $result ) {
 		$route = (string) ( $GLOBALS['wp']->query_vars['rest_route'] ?? '' );
-		return is_wp_error( $result ) && $result->get_error_code() === 'rest_cookie_invalid_nonce' && strpos( $route, '/' . GeocodeRoute::REST_NAMESPACE . '/report/' ) === 0 ? null : $result;
+		return is_wp_error( $result ) && $result->get_error_code() === 'rest_cookie_invalid_nonce' && self::is_report_route( $route ) ? null : $result;
+	}
+
+	/**
+	 * Whether a REST route is a report download.
+	 *
+	 * @param string $route Route as REST reports it, with its leading slash.
+	 */
+	private static function is_report_route( string $route ): bool {
+		return strpos( $route, '/' . self::PREFIX ) === 0;
 	}
 
 	public static function register_route(): void {
 		register_rest_route(
-			GeocodeRoute::REST_NAMESPACE,
+			Plugin::REST_NAMESPACE,
 			self::ROUTE,
 			array(
 				array(
@@ -102,7 +115,7 @@ class ReportRoute {
 		$query = array( 'format' => $format ) + ( $readings ? array() : array( 'readings' => '0' ) ) + array(
 			'placement' => $binding . '.' . $expires . '.' . self::sign( $report, $format, $readings, $binding, $expires ),
 		);
-		return FormRenderer::render( $form, $atts, add_query_arg( $query, rest_url( GeocodeRoute::REST_NAMESPACE . '/report/' . $report ) ) );
+		return FormRenderer::render( $form, $atts, add_query_arg( $query, rest_url( self::PREFIX . $report ) ) );
 	}
 
 	/**
@@ -318,7 +331,7 @@ class ReportRoute {
 	 * @return bool
 	 */
 	public static function serve( $served, $result, $request ): bool {
-		if ( $served || ! $result instanceof WP_REST_Response || ! is_string( $result->get_data() ) || strpos( $request->get_route(), '/' . GeocodeRoute::REST_NAMESPACE . '/report/' ) !== 0 ) {
+		if ( $served || ! $result instanceof WP_REST_Response || ! is_string( $result->get_data() ) || ! self::is_report_route( $request->get_route() ) ) {
 			return (bool) $served;
 		}
 		echo $result->get_data(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The document itself, sent with its own Content-Type; HTML is sandboxed by its Content-Security-Policy.

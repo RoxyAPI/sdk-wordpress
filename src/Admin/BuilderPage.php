@@ -52,7 +52,7 @@ class BuilderPage {
 		// Data, not strings, so not wp_localize_script (developer.wordpress.org/reference/functions/wp_localize_script).
 		$settings = array(
 			'manifest'  => $manifest,
-			'restUrl'   => esc_url_raw( rest_url( 'roxyapi/v1/geocode' ) ),
+			'restUrl'   => esc_url_raw( \RoxyAPI\Api\GeocodeRoute::url() ),
 			'newPage'   => admin_url( 'post-new.php?post_type=page' ),
 			'reading'   => $reading,
 			'timezones' => timezone_identifiers_list( \DateTimeZone::ALL_WITH_BC ),

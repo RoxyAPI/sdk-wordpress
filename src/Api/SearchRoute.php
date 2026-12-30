@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use RoxyAPI\Plugin;
 use RoxyAPI\Support\FormRouter;
 use RoxyAPI\Support\OptionSource;
 use RoxyAPI\Support\RateLimit;
@@ -28,19 +29,13 @@ class SearchRoute {
 
 	public const ROUTE = '/search';
 
-	/** Shortest word worth a search; the combobox waits for as many characters. */
-	private const MIN_LENGTH = 2;
-
-	/** Longest word the API accepts. */
-	private const MAX_LENGTH = 100;
-
 	public static function register(): void {
 		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
 	}
 
 	public static function register_route(): void {
 		register_rest_route(
-			GeocodeRoute::REST_NAMESPACE,
+			Plugin::REST_NAMESPACE,
 			self::ROUTE,
 			array(
 				array(
@@ -56,14 +51,10 @@ class SearchRoute {
 						'field' => array(
 							'type'      => 'string',
 							'required'  => true,
-							'maxLength' => self::MAX_LENGTH,
+							'maxLength' => GeocodeRoute::MAX_LENGTH,
 							'pattern'   => '^[a-zA-Z0-9_\[\]]+$',
 						),
-						'q'     => array(
-							'type'              => 'string',
-							'required'          => true,
-							'sanitize_callback' => 'sanitize_text_field',
-						),
+						'q'     => GeocodeRoute::query_arg(),
 					),
 				),
 			)
@@ -83,7 +74,7 @@ class SearchRoute {
 				'form'  => $form,
 				'field' => $field,
 			),
-			rest_url( GeocodeRoute::REST_NAMESPACE . self::ROUTE )
+			rest_url( Plugin::REST_NAMESPACE . self::ROUTE )
 		);
 	}
 
@@ -95,13 +86,10 @@ class SearchRoute {
 	 * @return WP_REST_Response
 	 */
 	public static function handle( WP_REST_Request $request ): WP_REST_Response {
-		$q      = trim( (string) $request->get_param( 'q' ) );
-		$length = mb_strlen( $q, 'UTF-8' );
-		if ( $length < self::MIN_LENGTH ) {
-			return GeocodeRoute::refusal( 'results', 'roxyapi_search_q_short', 400, __( 'Query is too short.', 'roxyapi' ) );
-		}
-		if ( $length > self::MAX_LENGTH ) {
-			return GeocodeRoute::refusal( 'results', 'roxyapi_search_q_long', 400, __( 'Query is too long.', 'roxyapi' ) );
+		$q       = trim( (string) $request->get_param( 'q' ) );
+		$refusal = GeocodeRoute::length_refusal( $q, 'results', 'search' );
+		if ( $refusal !== null ) {
+			return $refusal;
 		}
 		if ( ! RateLimit::check( 'search' ) ) {
 			return GeocodeRoute::refusal( 'results', 'roxyapi_search_rate_limit', 429, __( 'Too many searches. Try again shortly.', 'roxyapi' ) );

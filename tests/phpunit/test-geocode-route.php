@@ -55,7 +55,7 @@ class Test_Geocode_Route extends \WP_UnitTestCase {
 	}
 
 	private function dispatch( string $q ) {
-		$request = new WP_REST_Request( 'GET', '/' . GeocodeRoute::REST_NAMESPACE . GeocodeRoute::ROUTE );
+		$request = new WP_REST_Request( 'GET', '/' . \RoxyAPI\Plugin::REST_NAMESPACE . GeocodeRoute::ROUTE );
 		$request->set_query_params( array( 'q' => $q ) );
 		return rest_do_request( $request );
 	}
@@ -124,6 +124,14 @@ class Test_Geocode_Route extends \WP_UnitTestCase {
 		$this->assertSame( 400, $response->get_status() );
 		$data = $response->get_data();
 		$this->assertSame( array(), $data['cities'] );
+	}
+
+	public function test_length_counts_characters_not_bytes(): void {
+		$this->mock_upstream( array() );
+		// 60 Cyrillic letters are 120 bytes: a byte count refused a query the API takes.
+		$this->assertSame( 200, $this->dispatch( str_repeat( 'Ж', 60 ) )->get_status() );
+		$this->assertSame( 400, $this->dispatch( str_repeat( 'Ж', 101 ) )->get_status() );
+		$this->assertSame( 400, $this->dispatch( 'Ж' )->get_status() );
 	}
 
 	public function test_rate_limit_returns_429(): void {
