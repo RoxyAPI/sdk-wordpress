@@ -18,6 +18,7 @@ use RoxyAPI\Api\ReportRoute;
 use RoxyAPI\Generated\Endpoints;
 use RoxyAPI\Generated\Palettes;
 use RoxyAPI\Generated\Reports;
+use RoxyAPI\Support\FormRouter;
 use RoxyAPI\Support\Theming;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -136,6 +137,20 @@ class Test_Reports extends \WP_UnitTestCase {
 			),
 			$extra
 		);
+	}
+
+	/**
+	 * What the form shows on the page a 303 sends the visitor back to.
+	 *
+	 * @param WP_REST_Response $response The route's answer.
+	 * @return array<string, mixed>
+	 */
+	private function outcome( WP_REST_Response $response ): array {
+		parse_str( (string) wp_parse_url( $response->get_headers()['Location'], PHP_URL_QUERY ), $query );
+		$_GET['roxyapi_r'] = (string) $query['roxyapi_r'];
+		$outcome           = FormRouter::consume_result( strtok( $_GET['roxyapi_r'], '.' ) );
+		unset( $_GET['roxyapi_r'] );
+		return (array) $outcome;
 	}
 
 	/** Every transient a visitor result is stored under. */
@@ -388,16 +403,17 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	/**
 	 * Every refusal goes back to the page the visitor submitted from, with a
-	 * message the form renders and none of what they typed.
+	 * message the form renders and none of what they typed. A refusal before
+	 * the input is read stores nothing at all, so a flood of them writes no row.
 	 *
-	 * @return array<string, array{0: string[], 1: array<string, string>, 2: string}>
+	 * @return array<string, array{0: string[], 1: array<string, string>, 2: string, 3: int}>
 	 */
 	public function refusals(): array {
 		return array(
-			'no nonce'      => array( array( '_wpnonce' ), array(), 'error' ),
-			'stale nonce'   => array( array(), array( '_wpnonce' => 'stale' ), 'error' ),
-			'no consent'    => array( array( 'roxyapi_consent' ), array(), 'validation_errors' ),
-			'missing input' => array( array(), array( 'date' => '' ), 'validation_errors' ),
+			'no nonce'      => array( array( '_wpnonce' ), array(), 'error', 0 ),
+			'stale nonce'   => array( array(), array( '_wpnonce' => 'stale' ), 'error', 0 ),
+			'no consent'    => array( array( 'roxyapi_consent' ), array(), 'validation_errors', 0 ),
+			'missing input' => array( array(), array( 'date' => '' ), 'validation_errors', 1 ),
 		);
 	}
 
@@ -407,18 +423,19 @@ class Test_Reports extends \WP_UnitTestCase {
 	 * @param string[]              $drop    Fields left out of a good post.
 	 * @param array<string, string> $changed Fields that differ from a good post.
 	 * @param string                $key     Payload key the form reads.
+	 * @param int                   $rows    Rows the refusal stores.
 	 */
-	public function test_a_refused_post_goes_back_to_the_form_without_the_input( array $drop, array $changed, string $key ): void {
+	public function test_a_refused_post_goes_back_to_the_form_without_the_input( array $drop, array $changed, string $key, int $rows ): void {
 		$response = $this->post( array_diff_key( $this->visitor_post( $changed ), array_flip( $drop ) ) );
 
 		$this->assertSame( 303, $response->get_status() );
 		$this->assertStringStartsWith( home_url( '/reading/?roxyapi_r=generateNatalReport.' ), $response->get_headers()['Location'] );
 		$stored = $this->stored_results();
-		$this->assertCount( 1, $stored );
-		$payload = maybe_unserialize( $stored[0] );
+		$this->assertCount( $rows, $stored );
+		$this->assertStringNotContainsString( '1990-07-15', implode( '', $stored ) );
+		$payload = $this->outcome( $response );
 		$this->assertArrayHasKey( $key, $payload );
 		$this->assertArrayNotHasKey( 'previous_input', $payload, 'A visitor detail is never stored.' );
-		$this->assertStringNotContainsString( '1990-07-15', $stored[0] );
 		$this->assertSame( array(), $this->sent, 'A refused post calls nothing.' );
 	}
 
@@ -589,7 +606,8 @@ class Test_Reports extends \WP_UnitTestCase {
 		$response     = $this->post( $this->visitor_post(), 'natal', $change( $this->action_query( $shortcode ) ) );
 
 		$this->assertSame( 303, $response->get_status() );
-		$this->assertArrayHasKey( 'error', maybe_unserialize( $this->stored_results()[0] ) );
+		$this->assertArrayHasKey( 'error', $this->outcome( $response ) );
+		$this->assertSame( array(), $this->stored_results() );
 		$this->assertSame( array(), $this->sent, 'A foreign placement calls nothing.' );
 	}
 

@@ -192,19 +192,19 @@ class ReportRoute {
 		$readings = $request->get_param( 'readings' ) !== '0';
 		$binding  = wp_verify_nonce( (string) $request->get_param( '_wpnonce' ), 'wp_rest' ) ? self::placement_binding( (string) $request->get_param( 'placement' ), $report, $format, $readings ) : null;
 		if ( $binding === null ) {
-			return self::back( $form_id, array( 'error' => __( 'Could not verify the form. Reload the page and try again.', 'roxyapi' ) ) );
+			return self::refuse( $form_id, FormRouter::REFUSED_NONCE );
 		}
 		if ( ! RateLimit::check( 'form_' . $form_id ) ) {
-			return self::back( $form_id, array( 'error' => __( 'Too many submissions. Please wait a minute and try again.', 'roxyapi' ) ) );
+			return self::refuse( $form_id, FormRouter::REFUSED_LIMIT );
 		}
 		if ( empty( $request->get_param( 'roxyapi_consent' ) ) ) {
-			return self::back( $form_id, array( 'validation_errors' => array( '_consent' => __( 'Please confirm consent before submitting.', 'roxyapi' ) ) ) );
+			return self::refuse( $form_id, FormRouter::REFUSED_CONSENT );
 		}
 
 		// A paid order item is counted before the API call and given back when no document came.
 		$sold = strpos( $binding, 'order.' ) === 0;
 		if ( $sold && ! Redemption::reserve( $binding, $report, $format ) ) {
-			return self::back( $form_id, array( 'error' => __( 'All reports for this purchase have been created.', 'roxyapi' ) ) );
+			return self::refuse( $form_id, FormRouter::REFUSED_SPENT );
 		}
 		$outcome = self::deliver( $report, $format, $request->get_body_params(), $readings );
 		if ( isset( $outcome['document'] ) ) {
@@ -369,5 +369,16 @@ class ReportRoute {
 	 */
 	private static function back( string $form_id, array $payload ): WP_REST_Response {
 		return new WP_REST_Response( '', 303, array( 'Location' => FormRouter::result_url( $form_id, $payload ) ) );
+	}
+
+	/**
+	 * Send the visitor back with a refusal that stores nothing.
+	 *
+	 * @param string $form_id Form id of the report.
+	 * @param string $code    One of `FormRouter::REFUSED_*`.
+	 * @return WP_REST_Response
+	 */
+	private static function refuse( string $form_id, string $code ): WP_REST_Response {
+		return new WP_REST_Response( '', 303, array( 'Location' => FormRouter::refusal_url( $form_id, $code ) ) );
 	}
 }

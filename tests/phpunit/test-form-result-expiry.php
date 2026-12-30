@@ -25,9 +25,21 @@ class Test_Form_Result_Expiry extends \WP_UnitTestCase {
 	private const FORM_ID = 'generateNatalChart';
 	private const TOKEN   = 'abcdefghijklmnopqrstuvwxyz012345';
 
+	public function setUp(): void {
+		parent::setUp();
+		$this->new_request();
+	}
+
 	public function tearDown(): void {
 		unset( $_GET['roxyapi_r'] );
 		parent::tearDown();
+	}
+
+	/** Forget what this process has read, as the next page load would. */
+	private function new_request(): void {
+		$consumed = new \ReflectionProperty( FormRouter::class, 'consumed' );
+		$consumed->setAccessible( true );
+		$consumed->setValue( null, array() );
 	}
 
 	/** Store a result the way the POST handler does, via the router's own key derivation. */
@@ -54,17 +66,40 @@ class Test_Form_Result_Expiry extends \WP_UnitTestCase {
 		$_GET['roxyapi_r'] = self::FORM_ID . '.' . self::TOKEN;
 
 		FormRouter::consume_result( self::FORM_ID );
+		$this->new_request();
 		$second = FormRouter::consume_result( self::FORM_ID );
 
 		$this->assertNotSame( array( 'sign' => 'Aries' ), $second['result'] ?? null, 'A delivered reading must not be re-servable.' );
 	}
 
-	/** The fix: a second read is reported as expired, not as silence. */
-	public function test_a_second_read_reports_expiry_rather_than_nothing(): void {
+	/** One page holding the same form twice shows the one answer in both. */
+	public function test_every_placement_in_one_request_reads_the_same_answer(): void {
+		$this->store( array( 'result' => array( 'sign' => 'Aries' ) ) );
+		$_GET['roxyapi_r'] = self::FORM_ID . '.' . self::TOKEN;
+
+		$first  = FormRouter::consume_result( self::FORM_ID );
+		$second = FormRouter::consume_result( self::FORM_ID );
+
+		$this->assertSame( $first, $second );
+		$this->assertArrayNotHasKey( 'expired', $second );
+	}
+
+	/** A refusal is a word in the URL: it reads back without any stored row. */
+	public function test_a_refusal_word_reads_back_as_its_message(): void {
+		$_GET['roxyapi_r'] = self::FORM_ID . '.' . FormRouter::REFUSED_CONSENT;
+		$this->assertArrayHasKey( '_consent', FormRouter::consume_result( self::FORM_ID )['validation_errors'] ?? array() );
+
+		$_GET['roxyapi_r'] = self::FORM_ID . '.unknown';
+		$this->assertNull( FormRouter::consume_result( self::FORM_ID ), 'A word that names no refusal is no request.' );
+	}
+
+	/** The fix: a refresh is reported as expired, not as silence. */
+	public function test_a_refresh_reports_expiry_rather_than_nothing(): void {
 		$this->store( array( 'result' => array( 'sign' => 'Aries' ) ) );
 		$_GET['roxyapi_r'] = self::FORM_ID . '.' . self::TOKEN;
 
 		FormRouter::consume_result( self::FORM_ID );
+		$this->new_request();
 		$second = FormRouter::consume_result( self::FORM_ID );
 
 		$this->assertIsArray( $second, 'A consumed token must not return null; the renderer cannot tell that apart from no request.' );

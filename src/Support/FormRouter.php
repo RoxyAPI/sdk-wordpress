@@ -42,6 +42,20 @@ class FormRouter {
 	/** How long a submission's result, errors and typed details are kept for the page to show. */
 	public const TTL = 5 * MINUTE_IN_SECONDS;
 
+	/** A refusal the GET carries as a word in place of a stored key: a refused post writes nothing. */
+	public const REFUSED_NONCE   = 'nonce';
+	public const REFUSED_LIMIT   = 'limit';
+	public const REFUSED_CONSENT = 'consent';
+	public const REFUSED_SPENT   = 'spent';
+
+	/**
+	 * Outcomes already read in this request, by token, so a form placed twice
+	 * on one page shows the same answer in both places.
+	 *
+	 * @var array<string, array<string, mixed>>
+	 */
+	private static array $consumed = array();
+
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'maybe_handle' ), 5 );
 	}
@@ -69,18 +83,12 @@ class FormRouter {
 		$nonce_action = self::PREFIX . $form_id;
 		$nonce        = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 		if ( ! wp_verify_nonce( $nonce, $nonce_action ) ) {
-			self::redirect_with(
-				$form_id,
-				array( 'error' => __( 'Could not verify the form. Reload the page and try again.', 'roxyapi' ) )
-			);
+			self::redirect( $form_id . '.' . self::REFUSED_NONCE );
 			return;
 		}
 
 		if ( ! RateLimit::check( 'form_' . $form_id ) ) {
-			self::redirect_with(
-				$form_id,
-				array( 'error' => __( 'Too many submissions. Please wait a minute and try again.', 'roxyapi' ) )
-			);
+			self::redirect( $form_id . '.' . self::REFUSED_LIMIT );
 			return;
 		}
 
@@ -89,19 +97,12 @@ class FormRouter {
 		// without explicit visitor consent. Browser-side `required` is a
 		// belt-and-braces UX hint; this server check is the actual contract.
 		if ( empty( $_POST['roxyapi_consent'] ) ) {
-			self::redirect_with(
-				$form_id,
-				array(
-					'validation_errors' => array(
-						'_consent' => __( 'Please confirm consent before submitting.', 'roxyapi' ),
-					),
-				)
-			);
+			self::redirect( $form_id . '.' . self::REFUSED_CONSENT );
 			return;
 		}
 
 		$post = wp_unslash( $_POST );
-		self::redirect_with( $form_id, self::submit( $form_class, is_array( $post ) ? $post : array() ) );
+		self::redirect( self::store( $form_id, self::submit( $form_class, is_array( $post ) ? $post : array() ) ) );
 	}
 
 	/**
@@ -112,7 +113,7 @@ class FormRouter {
 	 *
 	 * @param class-string        $form_class Generated form class.
 	 * @param array<string,mixed> $post       Posted values, already unslashed.
-	 * @return array<string,mixed> The payload `redirect_with()` stores: `validation_errors`, `wp_error` or `result`, plus `previous_input`.
+	 * @return array<string,mixed> The payload `store()` keeps: `validation_errors`, `wp_error` or `result`, plus `previous_input`.
 	 */
 	public static function submit( string $form_class, array $post ): array {
 		$prepared = self::prepare( $form_class, $post );
@@ -208,19 +209,41 @@ class FormRouter {
 		$value = sanitize_text_field( wp_unslash( $_GET['roxyapi_r'] ) );
 		// The token names the form it was issued to, so every other form on the
 		// page renders as a plain form rather than as an expired reading.
-		if ( preg_match( '/^([A-Za-z][A-Za-z0-9]+)\.([A-Za-z0-9]{32})$/', $value, $match ) !== 1 || $match[1] !== $form_id ) {
+		if ( preg_match( '/^([A-Za-z][A-Za-z0-9]+)\.([A-Za-z0-9]{32}|[a-z]+)$/', $value, $match ) !== 1 || $match[1] !== $form_id ) {
 			return null;
 		}
-		$transient_key = self::transient_key( $form_id, $match[2] );
-		$data          = get_transient( $transient_key );
-		delete_transient( $transient_key );
-		if ( is_array( $data ) ) {
-			return $data;
+		if ( strlen( $match[2] ) !== 32 ) {
+			return self::refusal( $match[2] );
 		}
+		if ( ! isset( self::$consumed[ $value ] ) ) {
+			$transient_key = self::transient_key( $form_id, $match[2] );
+			$data          = get_transient( $transient_key );
+			delete_transient( $transient_key );
+			// Well formed but resolving to nothing: already delivered in an
+			// earlier request, or expired. Distinct from "no result asked for".
+			self::$consumed[ $value ] = is_array( $data ) ? $data : array( 'expired' => true );
+		}
+		return self::$consumed[ $value ];
+	}
 
-		// The token was well formed but resolves to nothing: it has already been
-		// consumed, or the transient expired. Distinct from "no result asked for".
-		return array( 'expired' => true );
+	/**
+	 * The outcome a refusal word stands for, worded in the reader's language.
+	 *
+	 * @param string $code One of the `REFUSED_*` words.
+	 * @return array<string,mixed>|null Null for a word that names no refusal.
+	 */
+	private static function refusal( string $code ): ?array {
+		switch ( $code ) {
+			case self::REFUSED_NONCE:
+				return array( 'error' => __( 'Could not verify the form. Reload the page and try again.', 'roxyapi' ) );
+			case self::REFUSED_LIMIT:
+				return array( 'error' => __( 'Too many submissions. Please wait a minute and try again.', 'roxyapi' ) );
+			case self::REFUSED_CONSENT:
+				return array( 'validation_errors' => array( '_consent' => __( 'Please confirm consent before submitting.', 'roxyapi' ) ) );
+			case self::REFUSED_SPENT:
+				return array( 'error' => __( 'All reports for this purchase have been created.', 'roxyapi' ) );
+		}
+		return null;
 	}
 
 	/**
@@ -486,16 +509,12 @@ class FormRouter {
 	}
 
 	/**
-	 * Store a transient and redirect (PRG) with `?roxyapi_r=<form id>.<key>`. Append to
-	 * the page the visitor came from so a post-cache page reload still picks
-	 * the right URL.
+	 * Redirect (PRG) to the page the visitor came from with `?roxyapi_r=<token>`.
 	 *
-	 * @param string               $form_id Form id (used to namespace the transient key).
-	 * @param array<string, mixed> $payload Result, error, or validation_errors map.
+	 * @param string $token `<form id>.<key>` from `store()`, or `<form id>.<REFUSED_* word>`.
 	 * @return void
 	 */
-	private static function redirect_with( string $form_id, array $payload ): void {
-		$token  = self::store( $form_id, $payload );
+	private static function redirect( string $token ): void {
 		$target = self::return_url( $token );
 
 		/**
@@ -528,6 +547,17 @@ class FormRouter {
 	 */
 	public static function result_url( string $form_id, array $payload ): string {
 		return self::return_url( self::store( $form_id, $payload ) );
+	}
+
+	/**
+	 * The same return URL for a refusal, which stores nothing.
+	 *
+	 * @param string $form_id Form id.
+	 * @param string $code    One of the `REFUSED_*` words.
+	 * @return string
+	 */
+	public static function refusal_url( string $form_id, string $code ): string {
+		return self::return_url( $form_id . '.' . $code );
 	}
 
 	/**
