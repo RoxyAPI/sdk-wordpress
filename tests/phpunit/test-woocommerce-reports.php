@@ -384,6 +384,30 @@ class Test_WooCommerce_Reports extends \WP_UnitTestCase {
 		$this->assertSame( 0, $this->created( $item_id ) );
 	}
 
+	public function test_a_partly_refunded_item_redeems_only_what_was_kept(): void {
+		list( $order, $item_id ) = $this->order( 2 );
+		$query                   = $this->form_query( $order, $item_id );
+		wc_create_refund(
+			array(
+				'order_id'   => $order->get_id(),
+				'amount'     => 20,
+				'line_items' => array(
+					$item_id => array(
+						'qty'          => 1,
+						'refund_total' => 20,
+					),
+				),
+			)
+		);
+		$this->assertSame( 'processing', wc_get_order( $order->get_id() )->get_status() );
+
+		$this->assertSame( 200, $this->redeem( $query )->get_status() );
+		$refused = $this->redeem( $query );
+		$this->assertSame( 303, $refused->get_status() );
+		$this->assertSame( 1, $this->sent, 'The refunded unit calls the API no more.' );
+		$this->assertSame( 1, $this->created( $item_id ) );
+	}
+
 	public function test_a_tampered_placement_is_refused_through_the_form(): void {
 		list( $order, $item_id ) = $this->order();
 		list( $other, $other_id ) = $this->order();

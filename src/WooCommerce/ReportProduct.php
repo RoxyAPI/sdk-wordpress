@@ -4,7 +4,8 @@
  * sells one branded report, which report, and how the buyer receives it.
  *
  * Loaded only while WooCommerce is active. The choice lives in product meta;
- * an order item reads it back from its product when the buyer redeems.
+ * checkout copies it onto the line item, and only an order made without
+ * checkout reads it back from the product.
  *
  * @package RoxyAPI
  */
