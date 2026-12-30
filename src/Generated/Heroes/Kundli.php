@@ -58,14 +58,15 @@ class Kundli {
 			return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\KundliForm::class, $atts );
 		}
 
-		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' ) === '' || $atts['birth_time'] === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
+		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
+
+		if ( $birth_date_clean === '' || $atts['birth_time'] === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
 			if ( $atts['mode'] !== 'static' ) {
 				return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\KundliForm::class, $atts );
 			}
 			return \RoxyAPI\Support\Templates::error( sprintf( /* translators: %s is the canonical example shortcode. */ __( "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST; pass an IANA name like Asia/Kolkata for DST-correct results). Example: %s", 'roxyapi' ), "[roxy_kundli birth_date=\"1990-05-15\" birth_time=\"14:30\" lat=\"28.6139\" lon=\"77.2090\" tz=\"Asia/Kolkata\"]" ) );
 		}
 
-		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
 		$birth_time_clean = \RoxyAPI\Support\Sanitize::time_string( $atts['birth_time'] );
 		$lat_clean = \RoxyAPI\Support\Sanitize::latitude( $atts['lat'] );
 		$lon_clean = \RoxyAPI\Support\Sanitize::longitude( $atts['lon'] );
@@ -98,11 +99,12 @@ class Kundli {
 	public static function fetch_for_form( array $atts ) {
 		$atts = array_merge( self::DEFAULTS, $atts );
 
-		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' ) === '' || $atts['birth_time'] === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
+		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
+
+		if ( $birth_date_clean === '' || $atts['birth_time'] === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
 			return new \WP_Error( 'roxyapi_missing_attrs', sprintf( /* translators: %s is the canonical example shortcode. */ __( "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST; pass an IANA name like Asia/Kolkata for DST-correct results). Example: %s", 'roxyapi' ), "[roxy_kundli birth_date=\"1990-05-15\" birth_time=\"14:30\" lat=\"28.6139\" lon=\"77.2090\" tz=\"Asia/Kolkata\"]" ) );
 		}
 
-		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
 		$birth_time_clean = \RoxyAPI\Support\Sanitize::time_string( $atts['birth_time'] );
 		$lat_clean = \RoxyAPI\Support\Sanitize::latitude( $atts['lat'] );
 		$lon_clean = \RoxyAPI\Support\Sanitize::longitude( $atts['lon'] );

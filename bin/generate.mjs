@@ -3499,6 +3499,7 @@ function transformPhpCall( transformName, valueExpr ) {
  */
 function renderAttrSanitisation( attributes ) {
 	const lines = [];
+	const dateLines = []; // required dates, parsed before the required check reads them
 	const sanitisedExpr = {}; // attr name -> PHP expression
 	const transformedFields = {}; // attr name -> { fields: [string], errorTag: string }
 
@@ -3514,10 +3515,13 @@ function renderAttrSanitisation( attributes ) {
 			transformedFields[ name ] = info.transform;
 			continue;
 		}
-		if ( info.sanitize ) {
-			const expr = isRequiredDate( info )
-				? requiredValue( name, info )
-				: renderSanitizeCall( info.sanitize, raw );
+		if ( isRequiredDate( info ) ) {
+			dateLines.push(
+				`\t\t$${ name }_clean = \\RoxyAPI\\Support\\Sanitize::date_string( ${ raw }, '' );`
+			);
+			sanitisedExpr[ name ] = `$${ name }_clean`;
+		} else if ( info.sanitize ) {
+			const expr = renderSanitizeCall( info.sanitize, raw );
 			lines.push( `\t\t$${ name }_clean = ${ expr };` );
 			sanitisedExpr[ name ] = `$${ name }_clean`;
 		} else {
@@ -3525,7 +3529,12 @@ function renderAttrSanitisation( attributes ) {
 		}
 	}
 
-	return { lines: lines.join( '\n' ), sanitisedExpr, transformedFields };
+	return {
+		lines: lines.join( '\n' ),
+		dateLines: dateLines.join( '\n' ),
+		sanitisedExpr,
+		transformedFields,
+	};
 }
 
 /**
@@ -3537,14 +3546,13 @@ function isRequiredDate( info ) {
 }
 
 /**
- * The PHP value a required attribute is checked and sent as.
+ * The PHP value a required attribute is checked as: a required date as it is
+ * sent, parsed once by `renderAttrSanitisation()` above the check.
  * @param name
  * @param info
  */
 function requiredValue( name, info ) {
-	return isRequiredDate( info )
-		? `\\RoxyAPI\\Support\\Sanitize::date_string( $atts['${ name }'], '' )`
-		: `$atts['${ name }']`;
+	return isRequiredDate( info ) ? `$${ name }_clean` : `$atts['${ name }']`;
 }
 
 /**
@@ -4138,6 +4146,7 @@ ${ withReservedAtts( [], '\t\t' ).join( '\n' ) }
 	const defaultsArray = renderDefaultsArray( cfg.attributes, hasFormMode );
 	const {
 		lines: sanitiseLines,
+		dateLines,
 		sanitisedExpr,
 		transformedFields,
 	} = renderAttrSanitisation( cfg.attributes );
@@ -4189,6 +4198,9 @@ ${ withReservedAtts( [], '\t\t' ).join( '\n' ) }
 	if ( formModeShortCircuit ) {
 		sections.push( formModeShortCircuit );
 	}
+	if ( dateLines ) {
+		sections.push( dateLines );
+	}
 	if ( requiredCheck ) {
 		sections.push( requiredCheck );
 	}
@@ -4214,6 +4226,9 @@ ${ withReservedAtts( [], '\t\t' ).join( '\n' ) }
 			cfg.missing_message,
 			cfg.example
 		);
+		if ( dateLines ) {
+			fetchSections.push( dateLines );
+		}
 		if ( reqFetch ) {
 			fetchSections.push( reqFetch );
 		}

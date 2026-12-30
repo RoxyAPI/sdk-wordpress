@@ -57,14 +57,15 @@ class Panchang {
 			return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\PanchangForm::class, $atts );
 		}
 
-		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' ) === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
+		$date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' );
+
+		if ( $date_clean === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
 			if ( $atts['mode'] !== 'static' ) {
 				return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\PanchangForm::class, $atts );
 			}
 			return \RoxyAPI\Support\Templates::error( sprintf( /* translators: %s is the canonical example shortcode. */ __( "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s", 'roxyapi' ), "[roxy_panchang date=\"2026-04-28\" lat=\"28.6139\" lon=\"77.2090\" tz=\"Asia/Kolkata\"]" ) );
 		}
 
-		$date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' );
 		$lat_clean = \RoxyAPI\Support\Sanitize::latitude( $atts['lat'] );
 		$lon_clean = \RoxyAPI\Support\Sanitize::longitude( $atts['lon'] );
 		$tz_clean = \RoxyAPI\Support\Sanitize::timezone( $atts['tz'] );
@@ -95,11 +96,12 @@ class Panchang {
 	public static function fetch_for_form( array $atts ) {
 		$atts = array_merge( self::DEFAULTS, $atts );
 
-		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' ) === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
+		$date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' );
+
+		if ( $date_clean === '' || $atts['lat'] === '' || $atts['lon'] === '' ) {
 			return new \WP_Error( 'roxyapi_missing_attrs', sprintf( /* translators: %s is the canonical example shortcode. */ __( "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s", 'roxyapi' ), "[roxy_panchang date=\"2026-04-28\" lat=\"28.6139\" lon=\"77.2090\" tz=\"Asia/Kolkata\"]" ) );
 		}
 
-		$date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['date'], '' );
 		$lat_clean = \RoxyAPI\Support\Sanitize::latitude( $atts['lat'] );
 		$lon_clean = \RoxyAPI\Support\Sanitize::longitude( $atts['lon'] );
 		$tz_clean = \RoxyAPI\Support\Sanitize::timezone( $atts['tz'] );
