@@ -26,6 +26,9 @@
  *      real reason, so it is the one that was verified against the bug: with the
  *      fix reverted it fails on background, border and padding at both widths.
  *
+ * The same browser also drives the real script once, answering an older query
+ * last, and fails unless the list shows what the visitor typed last.
+ *
  * Skipping layer 2 mirrors check-component-map.mjs skipping on a network
  * failure: a missing browser should not block a merge, a real regression should.
  */
@@ -464,6 +467,47 @@ for ( const vp of VIEWPORTS ) {
 		);
 	}
 }
+// Out of order answers. A cached query answers fast and a fresh one slowly, so
+// the answer to "Mumb" can land after the answer to "Mumbai"; the list must
+// still show what the visitor typed last.
+{
+	const page = await browser.newPage();
+	await page.route( 'https://combo.test/**', ( route ) => {
+		const url = new URL( route.request().url() );
+		if ( url.pathname === '/' ) {
+			return route.fulfill( {
+				contentType: 'text/html',
+				body: `<!doctype html><form id="f"><input type="text" id="geo" data-roxyapi-geocode="#f" data-roxyapi-geocode-fields='{"latitude":"lat","longitude":"lon","timezone":"tz"}'><input type="hidden" name="lat"><input type="hidden" name="lon"><input type="hidden" name="tz"></form><script>window.RoxyAPIGeocode = { restUrl: 'https://combo.test/geocode', i18n: {} };</script><script src="/combobox.js"></script>`,
+			} );
+		}
+		if ( url.pathname === '/combobox.js' ) {
+			return route.fulfill( {
+				contentType: 'application/javascript',
+				body: comboJs,
+			} );
+		}
+		const q = url.searchParams.get( 'q' );
+		const city = { label: q, lat: 1, lon: 2, tz: 'UTC' };
+		return new Promise( ( resolve ) =>
+			setTimeout( resolve, q === 'Mumb' ? 900 : 0 )
+		).then( () => route.fulfill( { json: { cities: [ city ] } } ) );
+	} );
+	await page.goto( 'https://combo.test/' );
+	await page.locator( '#geo' ).pressSequentially( 'Mumb' );
+	await page.waitForTimeout( 400 );
+	await page.locator( '#geo' ).pressSequentially( 'ai' );
+	await page.waitForTimeout( 1500 );
+	const shown = await page.locator( '[role="option"]' ).allTextContents();
+	if ( shown.join( '|' ) !== 'Mumbai' ) {
+		fail(
+			`after typing Mumbai, with the answer to Mumb arriving last, the list shows ${ JSON.stringify(
+				shown
+			) }.`
+		);
+	}
+	await page.close();
+}
+
 await browser.close();
 
 report(

@@ -262,10 +262,15 @@
 			setStatus( status, messages.selected || '' );
 		}
 
+		// Bumped on every keystroke: a slow answer to an older query arrives
+		// after a fast one to the newer query and must not replace it.
+		let latest = 0;
+
 		const fetchResults = debounce( function ( q ) {
 			if ( ! restUrl ) {
 				return;
 			}
+			const asked = latest;
 			setStatus( status, messages.searching || '' );
 			const url =
 				restUrl +
@@ -280,6 +285,9 @@
 					} );
 				} )
 				.then( function ( payload ) {
+					if ( asked !== latest ) {
+						return;
+					}
 					const data = payload.data;
 					// The route answers a refusal with a translated message.
 					// Show it, otherwise a visitor who is being throttled sees
@@ -315,6 +323,9 @@
 					}
 				} )
 				.catch( function () {
+					if ( asked !== latest ) {
+						return;
+					}
 					// Only the request itself failing or a body that is not
 					// JSON lands here, which is a different problem from a
 					// server answer the visitor can act on.
@@ -324,6 +335,7 @@
 		}, DEBOUNCE_MS );
 
 		input.addEventListener( 'input', function () {
+			latest++;
 			if ( picked ) {
 				picked = false;
 				applyResult( section, fields, null );
