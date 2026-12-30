@@ -94,9 +94,9 @@ Readings outside this list work the same way whenever every input they need is o
 
 Form submissions post back to the same page. The plugin uses `wp_verify_nonce` for CSRF, gates submission on an explicit GDPR Article 9 consent checkbox, runs `RoxyAPI\Support\RateLimit` for per IP throttling (the ceiling is `RateLimit::DEFAULT_LIMIT`, and each scope gets its own bucket), and calls `wp_remote_request` for the API hit. All output is escaped via `esc_html` or `wp_kses_post`. The API key never reaches the browser in either mode.
 
-Forms that need a city (natal chart, synastry, composite) render an ARIA 1.2 combobox autocomplete that proxies queries through `/wp-json/roxyapi/v1/geocode`. The geocoder route is rate-limited per IP and caches results for 24 hours.
+Forms that need a city (natal chart, synastry, composite) render an ARIA 1.2 combobox autocomplete that proxies queries through `/wp-json/roxyapi/v1/geocode`. The geocoder route is rate-limited per IP and caches each search.
 
-Override the form or result template from your theme by copying the matching file from `templates/` into `your-theme/roxyapi/`.
+Override the horoscope sign picker from your theme by copying `templates/horoscope-form.php` into `your-theme/roxyapi/horoscope-form.php`. A child theme copy wins over its parent.
 
 ## Use a Gutenberg block
 

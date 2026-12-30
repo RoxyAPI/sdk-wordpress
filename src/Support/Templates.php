@@ -14,7 +14,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Templates {
 
 	/**
-	 * Render a PHP template with the given variables.
+	 * Render a PHP template with the given variables. A theme overrides a
+	 * front-end template with `roxyapi/{name}.php`, child theme first; wp-admin
+	 * screens (`admin-*`) always render the plugin's own.
 	 *
 	 * Parameter is named $vars (not $data) to avoid shadowing any caller-supplied
 	 * 'data' key during extract().
@@ -24,7 +26,10 @@ class Templates {
 	 * @return string
 	 */
 	public static function render( string $template, array $vars ): string {
-		$path = dirname( __DIR__, 2 ) . '/templates/' . $template . '.php';
+		$path = strpos( $template, 'admin-' ) === 0 ? '' : locate_template( 'roxyapi/' . $template . '.php' );
+		if ( $path === '' ) {
+			$path = dirname( __DIR__, 2 ) . '/templates/' . $template . '.php';
+		}
 		if ( ! file_exists( $path ) ) {
 			return '';
 		}

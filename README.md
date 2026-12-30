@@ -89,7 +89,7 @@ Leave the attributes off and the shortcode renders an input form for your visito
 
 Readings outside this list work the same way whenever every input they need is one a visitor can enter: `[roxy_calculate_luck_pillars]` asks for a birth date, time, timezone, and gender, and `[roxy_get_annual_flying_stars]` for a year. Optional inputs fold under Advanced. Add `mode="form"` to show the form even when attributes are set, or `mode="static"` to keep a placement fixed.
 
-Form submissions post back to the same page over HTTPS. The plugin validates the nonce, rate limits per IP, calls RoxyAPI server side, and renders the result above the form. Nothing to wire up, nothing to style. Override the template from your theme if you want a custom layout.
+Form submissions post back to the same page over HTTPS. The plugin validates the nonce, rate limits per IP, calls RoxyAPI server side, and renders the result above the form. Nothing to wire up, nothing to style. Override the horoscope sign picker from your theme (`your-theme/roxyapi/horoscope-form.php`) if you want a custom layout.
 
 ## Gutenberg blocks
 
