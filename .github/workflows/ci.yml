@@ -137,13 +137,17 @@ jobs:
             - run: npm run build:all
             - run: sudo apt-get install -y -qq subversion
             - run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }}
-            - name: Install WooCommerce
+            # Run from wp-content/plugins/roxyapi, where a customer installs it:
+            # WooCommerce reads a feature declaration only from a plugin get_plugins() lists.
+            - name: Place the plugin where WordPress installs it
+              run: rsync -a --exclude node_modules --exclude .git ./ /tmp/wordpress/wp-content/plugins/roxyapi/
+            - name: Install WooCommerce beside it
               if: matrix.woocommerce
               run: |
                   curl -fsSL -o /tmp/woocommerce.zip https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip
-                  unzip -q /tmp/woocommerce.zip -d /tmp/wc
-                  echo "WC_PLUGIN_FILE=/tmp/wc/woocommerce/woocommerce.php" >> "$GITHUB_ENV"
+                  unzip -q /tmp/woocommerce.zip -d /tmp/wordpress/wp-content/plugins
             - run: vendor/bin/phpunit
+              working-directory: /tmp/wordpress/wp-content/plugins/roxyapi
             # The plugin compiles before PHPUnit installs its error handler, so
             # a compile-time deprecation passes the suite.
             - name: Shipped PHP compiles without a notice

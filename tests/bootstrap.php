@@ -38,9 +38,9 @@ if ( ! file_exists( "{$_tests_dir}/includes/functions.php" ) ) {
 require_once "{$_tests_dir}/includes/functions.php";
 
 // WooCommerce, when present, so the report-selling tests run against the real
-// store; they skip without it, which is also the no-WooCommerce run. CI points
-// WC_PLUGIN_FILE at a download; wp-env installs it beside this plugin.
-$_wc_file = getenv( 'WC_PLUGIN_FILE' ) ? getenv( 'WC_PLUGIN_FILE' ) : ( glob( dirname( __DIR__, 2 ) . '/woocommerce*/woocommerce.php' )[0] ?? '' );
+// store; they skip without it, which is also the no-WooCommerce run. wp-env and
+// CI both install it beside this plugin, as a site does.
+$_wc_file = glob( dirname( __DIR__, 2 ) . '/woocommerce*/woocommerce.php' )[0] ?? '';
 
 tests_add_filter(
 	'muplugins_loaded',

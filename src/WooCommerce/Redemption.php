@@ -50,7 +50,7 @@ class Redemption {
 	/** Order data goes through the WooCommerce order and item APIs only, so High-Performance Order Storage is supported. */
 	public static function declare_compatibility(): void {
 		if ( class_exists( FeaturesUtil::class ) ) {
-			FeaturesUtil::declare_compatibility( 'custom_order_tables', plugin_basename( ROXYAPI_PLUGIN_FILE ), true );
+			FeaturesUtil::declare_compatibility( 'custom_order_tables', ROXYAPI_PLUGIN_FILE, true );
 		}
 	}
 
