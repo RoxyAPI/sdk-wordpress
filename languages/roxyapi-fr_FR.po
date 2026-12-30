@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T13:40:53+00:00\n"
+"PO-Revision-Date: 2026-12-30T18:52:08+00:00\n"
 "POT-Creation-Date: 2026-08-09T20:56:28+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: RoxyAPI\n"
@@ -238,25 +238,30 @@ msgstr "Thème natal avec formulaire visiteur"
 msgid "Human Design bodygraph with a visitor form"
 msgstr "Bodygraph du Design Humain avec formulaire visiteur"
 
-#: src/Admin/PrivacyPolicy.php:42
+#: src/Admin/PrivacyPolicy.php:45
 msgid "When a visitor submits a RoxyAPI reading form on this site (for example a synastry or compatibility chart), the form data is sent to the third-party RoxyAPI service at https://roxyapi.com to compute the reading. The site owner controls when these forms appear by placing the matching shortcode or block on a page."
 msgstr "Lorsqu'un visiteur envoie un formulaire de lecture RoxyAPI sur ce site (par exemple un thème de synastrie ou de compatibilité), les données du formulaire sont envoyées au service tiers RoxyAPI à l'adresse https://roxyapi.com pour calculer la lecture. Le propriétaire du site contrôle l'apparition de ces formulaires en plaçant le shortcode ou le bloc correspondant sur une page."
 
-#: src/Admin/PrivacyPolicy.php:44
+#: src/Admin/PrivacyPolicy.php:47
 msgid "What is sent: name (optional), birth date, birth time, latitude, longitude, and timezone. Birth time and location together qualify as special-category data under EU GDPR Art. 9, so a consent checkbox is required before each submission."
 msgstr "Ce qui est envoyé : nom (facultatif), date de naissance, heure de naissance, latitude, longitude et fuseau horaire. L'heure et le lieu de naissance combinés constituent une donnée de catégorie particulière au sens de l'article 9 du RGPD européen, une case de consentement est donc requise avant chaque envoi."
 
-#: src/Admin/PrivacyPolicy.php:46
-msgid "How long it is stored on this site: the rendered reading is cached server-side for up to one hour by default (configurable). The visitor inputs themselves are not persisted. Only the final reading text is cached, keyed by a hash of the inputs."
-msgstr "Durée de conservation sur ce site : la lecture générée est mise en cache côté serveur pendant une heure maximum par défaut (configurable). Les données saisies par le visiteur ne sont pas conservées. Seul le texte final de la lecture est mis en cache, indexé par un hachage des données saisies."
+#: src/Admin/PrivacyPolicy.php:49
+msgid "A city or symbol search in a reading form sends the text the visitor types to RoxyAPI to find matches, while they type and before the form is submitted."
+msgstr "La recherche de ville ou de symbole d'un formulaire de lecture envoie à RoxyAPI le texte saisi par le visiteur pour trouver des résultats, pendant la saisie et avant l'envoi du formulaire."
 
-#: src/Admin/PrivacyPolicy.php:48
+#: src/Admin/PrivacyPolicy.php:52
+#, php-format
+msgid "How long it is stored on this site: each reading is cached server-side for up to %1$s, depending on the reading, keyed by a hash of the details entered, and the cached reading can include those details. After a submission, the details entered are kept for %2$s so the form can show them again."
+msgstr "Durée de conservation sur ce site : chaque lecture est mise en cache côté serveur pendant %1$s maximum, selon la lecture, indexée par un hachage des données saisies, et la lecture en cache peut contenir ces données. Après un envoi, les données saisies sont conservées pendant %2$s pour que le formulaire puisse les afficher à nouveau."
+
+#: src/Admin/PrivacyPolicy.php:54
 msgid "How long RoxyAPI stores the data: see the RoxyAPI privacy policy at https://roxyapi.com/policy/privacy."
 msgstr "Durée de conservation des données par RoxyAPI : consultez la politique de confidentialité RoxyAPI à l'adresse https://roxyapi.com/policy/privacy."
 
-#: src/Admin/PrivacyPolicy.php:50
-msgid "No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Form-mode shortcodes are the only case where visitor input crosses to the third party."
-msgstr "Aucune donnée de visiteur n'est envoyée à RoxyAPI lorsqu'une page affiche un shortcode à attributs statiques (les données sont fournies par le propriétaire du site). Les shortcodes en mode formulaire sont le seul cas où les données saisies par le visiteur sont transmises au tiers."
+#: src/Admin/PrivacyPolicy.php:56
+msgid "No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Visitor input reaches the third party only through a reading form and its searches."
+msgstr "Aucune donnée de visiteur n'est envoyée à RoxyAPI lorsqu'une page affiche un shortcode à attributs statiques (les données sont fournies par le propriétaire du site). Les données saisies par le visiteur ne sont transmises au tiers que par un formulaire de lecture et ses recherches."
 
 #: src/Admin/SettingsFields.php:100
 msgid "Paste your RoxyAPI key"
@@ -868,7 +873,7 @@ msgid "Please confirm consent before submitting."
 msgstr "Veuillez confirmer votre consentement avant d'envoyer."
 
 #: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:172
+#: src/WooCommerce/Redemption.php:210
 msgid "All reports for this purchase have been created."
 msgstr "Tous les rapports de cet achat ont été créés."
 
@@ -2265,7 +2270,7 @@ msgid "Branded report"
 msgstr "Rapport à votre image"
 
 #: src/Generated/Builder/Manifest.php:18012
-#: src/WooCommerce/ReportProduct.php:68
+#: src/WooCommerce/ReportProduct.php:69
 #: blocks/generated/report/index.js:11
 msgid "Report"
 msgstr "Rapport"
@@ -2334,7 +2339,7 @@ msgid "Tarot Reading Report"
 msgstr "Rapport de tirage de tarot"
 
 #: src/Generated/Builder/Manifest.php:18035
-#: src/WooCommerce/ReportProduct.php:76
+#: src/WooCommerce/ReportProduct.php:77
 #: blocks/generated/report/index.js:19
 msgid "Delivery"
 msgstr "Remise"
@@ -3559,41 +3564,41 @@ msgstr "Ce que cela signifie"
 msgid "Did you mean: %1$s%2$s"
 msgstr "Vouliez-vous dire : %1$s%2$s"
 
-#: src/WooCommerce/Redemption.php:141
+#: src/WooCommerce/Redemption.php:178
 msgid "Your report link appears here once your payment is confirmed."
 msgstr "Le lien vers votre rapport apparaîtra ici dès que votre paiement sera confirmé."
 
-#: src/WooCommerce/Redemption.php:150
+#: src/WooCommerce/Redemption.php:188
 msgid "This report link has expired. Use the button below for a fresh one."
 msgstr "Ce lien de rapport a expiré. Utilisez le bouton ci-dessous pour en obtenir un nouveau."
 
-#: src/WooCommerce/Redemption.php:157
+#: src/WooCommerce/Redemption.php:195
 msgid "Your reports"
 msgstr "Vos rapports"
 
 #. translators: %d: number of reports the buyer can still create
-#: src/WooCommerce/Redemption.php:177
+#: src/WooCommerce/Redemption.php:215
 #, php-format
 msgid "You can create %d report."
 msgid_plural "You can create %d reports."
 msgstr[0] "Vous pouvez créer %d rapport."
 msgstr[1] "Vous pouvez créer %d rapports."
 
-#: src/WooCommerce/Redemption.php:190
-#: src/WooCommerce/Redemption.php:208
-#: src/WooCommerce/Redemption.php:233
+#: src/WooCommerce/Redemption.php:228
+#: src/WooCommerce/Redemption.php:246
+#: src/WooCommerce/Redemption.php:271
 msgid "Get your report"
 msgstr "Obtenir votre rapport"
 
-#: src/WooCommerce/ReportProduct.php:43
+#: src/WooCommerce/ReportProduct.php:44
 msgid "RoxyAPI report"
 msgstr "Rapport RoxyAPI"
 
-#: src/WooCommerce/ReportProduct.php:60
+#: src/WooCommerce/ReportProduct.php:61
 msgid "Sell a report"
 msgstr "Vendre un rapport"
 
-#: src/WooCommerce/ReportProduct.php:61
+#: src/WooCommerce/ReportProduct.php:62
 msgid "After paying, the buyer enters their birth details and downloads the report. Tick Virtual too, since nothing ships."
 msgstr "Après le paiement, l’acheteur saisit ses données de naissance et télécharge le rapport. Cochez aussi Virtuel, car rien n’est expédié."
 

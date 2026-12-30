@@ -191,7 +191,8 @@ Yes. Readings follow your WordPress site language on their own, so a Spanish sit
 The plugin contacts roxyapi.com only when you take a clear action that requires it:
 
 1. You click the Test Connection button on the settings page.
-2. A page on your site that contains a RoxyAPI block or shortcode is rendered (cached for one hour by default to keep your API quota low). These requests also happen before you add a RoxyAPI plan, on the free daily allowance.
+2. A page on your site that contains a RoxyAPI block or shortcode is rendered (cached for a time that depends on the reading, to keep your API quota low). These requests also happen before you add a RoxyAPI plan, on the free daily allowance.
+3. A visitor types into the city or symbol search of a reading form, or sends the form.
 
 The plugin never contacts RoxyAPI on plugin activation, on plugin update, on any admin page that does not display a reading, or in the background. Placing a RoxyAPI block or shortcode on a page is the explicit action that authorizes the render-time calls described above.
 
@@ -205,7 +206,7 @@ When the plugin contacts roxyapi.com, the request includes:
 * The plugin name and version, so RoxyAPI can spot compatibility problems with a particular release.
 * Your server outbound IP address (incidentally captured by the receiving server, like any HTTP request).
 
-No site visitor data is collected by the plugin when a visitor only views a page; their IP, user agent, and any browser-side data are not sent to RoxyAPI in the passive case. When a visitor submits a form-mode shortcode (their birth date, name, or question), the plugin sends only the fields they typed, after they tick the consent checkbox. See https://roxyapi.com/policy/privacy for what RoxyAPI does with the data once received.
+No site visitor data is collected by the plugin when a visitor only views a page; their IP, user agent, and any browser-side data are not sent to RoxyAPI in the passive case. When a visitor submits a form-mode shortcode (their birth date, name, or question), the plugin sends only the fields they typed, after they tick the consent checkbox. A city or symbol search sends the text typed into it to find matches, before the form is sent. See https://roxyapi.com/policy/privacy for what RoxyAPI does with the data once received.
 
 = Can visitors fill in their own birth details? =
 
@@ -294,6 +295,13 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.35.1 =
+* Fixed: today, tomorrow and yesterday follow your site clock, so a horoscope no longer shows the previous day on sites west of UTC.
+* Fixed: a birth date not written as YYYY-MM-DD asks for the date again instead of reading today.
+* Fixed: the suggested privacy policy text states how long readings are kept and that a city search sends what a visitor types.
+* Fixed: a WooCommerce buyer who clicks twice still gets their report.
+* Improved: safer structured data, when you turn it on.
+
 = 1.35.0 =
 * New: sell a branded report in your WooCommerce shop, with no other plugin. Tick Sell a report on a product, and once a buyer pays they enter their birth details and download the report under your name, one for each they bought.
 * New: crystal pairings and cities by country offer a form to your visitors.
@@ -347,14 +355,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 * Improved: every zodiac, planet and I Ching symbol in a reading draws in one dedicated symbol font, loaded from your own site, so a chart looks the same on every device.
 * New: the moon calendar shows the Moon sign of every day.
 
-= 1.25.0 =
-* New: branded reports. Place [roxy_report report="natal"] or the Branded report block, and visitors fill in their details and download a finished PDF under your name, logo and footer. Natal chart, synastry, yearly forecast, kundli, matchmaking, Human Design, BaZi, numerology and tarot, in the language of your site.
-* New: a font picker on the Branding tab. Each palette brings its own font pair, or keep Your site font. Sites that already use a palette keep their current font.
-* Improved: visitors set a place by city search alone, on every form.
-
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.35.1 =
+Horoscopes follow your site day, and the suggested privacy text matches what the plugin does.
 
 = 1.35.0 =
 Sell a branded report in your WooCommerce shop: the buyer pays, enters their birth details and downloads it.
@@ -391,7 +397,4 @@ Reports carry your site name and logo from the start, Pluto in its astrological 
 
 = 1.26.0 =
 One symbol font for every chart, served from your own site, and the Moon sign on every day of the moon calendar.
-
-= 1.25.0 =
-Branded PDF reports your visitors download under your name, a font picker on the Branding tab, and city search for every place.
 

@@ -3,6 +3,13 @@
 The full release history for the RoxyAPI plugin. The most recent releases are
 also listed in readme.txt, which wordpress.org displays on the plugin page.
 
+= 1.35.1 =
+* Fixed: today, tomorrow and yesterday follow your site clock, so a horoscope no longer shows the previous day on sites west of UTC.
+* Fixed: a birth date not written as YYYY-MM-DD asks for the date again instead of reading today.
+* Fixed: the suggested privacy policy text states how long readings are kept and that a city search sends what a visitor types.
+* Fixed: a WooCommerce buyer who clicks twice still gets their report.
+* Improved: safer structured data, when you turn it on.
+
 = 1.35.0 =
 * New: sell a branded report in your WooCommerce shop, with no other plugin. Tick Sell a report on a product, and once a buyer pays they enter their birth details and download the report under your name, one for each they bought.
 * New: crystal pairings and cities by country offer a form to your visitors.

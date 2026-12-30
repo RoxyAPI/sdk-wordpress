@@ -39,8 +39,8 @@ class FormRouter {
 	/** Server-derived transient key prefix (constant). */
 	private const TRANSIENT_PREFIX = 'roxyapi_r_';
 
-	/** Transient TTL for stored results / errors. */
-	private const TTL = 5 * MINUTE_IN_SECONDS;
+	/** How long a submission's result, errors and typed details are kept for the page to show. */
+	public const TTL = 5 * MINUTE_IN_SECONDS;
 
 	public static function register(): void {
 		add_action( 'init', array( self::class, 'maybe_handle' ), 5 );

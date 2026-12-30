@@ -33,15 +33,14 @@ class Cache {
 	 * readings current; `quota_saver` 24x's them to slash quota burn.
 	 * `balanced` (default) is unchanged.
 	 *
-	 * @param int $ttl Base TTL from the generator's ttl-map.
+	 * @param int    $ttl    Base TTL from the generator's ttl-map.
+	 * @param string $preset Cache preset.
 	 * @return int Adjusted TTL.
 	 */
-	private static function apply_preset_multiplier( int $ttl ): int {
+	private static function apply_preset_multiplier( int $ttl, string $preset ): int {
 		if ( $ttl <= 0 ) {
 			return $ttl;
 		}
-		$opts   = \RoxyAPI\Admin\SettingsSchema::get_option();
-		$preset = (string) ( $opts['cache_preset'] ?? 'balanced' );
 		switch ( $preset ) {
 			case 'fresh':
 				return (int) max( 60, $ttl / 4 );
@@ -53,6 +52,23 @@ class Cache {
 			default:
 				return $ttl;
 		}
+	}
+
+	/**
+	 * The longest any reading stays cached, under any preset: what the
+	 * privacy text states, so it holds whichever preset the owner picks later.
+	 *
+	 * @return int Seconds.
+	 */
+	public static function longest_ttl(): int {
+		$presets = \RoxyAPI\Admin\SettingsSchema::fields()['cache_preset']['enum'] ?? array( 'balanced' );
+		$longest = 0;
+		foreach ( \RoxyAPI\Generated\Endpoints::all() as $endpoint ) {
+			foreach ( $presets as $preset ) {
+				$longest = max( $longest, self::apply_preset_multiplier( $endpoint['ttl'], (string) $preset ) );
+			}
+		}
+		return $longest;
 	}
 
 	/**
@@ -100,7 +116,8 @@ class Cache {
 	 * @return mixed Cached or freshly fetched result. May be a WP_Error from a recently failed call.
 	 */
 	public static function remember( string $endpoint, array $args, int $ttl, callable $fetch ) {
-		$ttl    = self::apply_preset_multiplier( $ttl );
+		$opts   = \RoxyAPI\Admin\SettingsSchema::get_option();
+		$ttl    = self::apply_preset_multiplier( $ttl, (string) ( $opts['cache_preset'] ?? 'balanced' ) );
 		$key    = self::key( $endpoint, $args );
 		$cached = get_transient( $key );
 		if ( $cached !== false ) {

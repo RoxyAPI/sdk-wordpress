@@ -17,6 +17,9 @@
 
 namespace RoxyAPI\Admin;
 
+use RoxyAPI\Api\Cache;
+use RoxyAPI\Support\FormRouter;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -43,11 +46,14 @@ class PrivacyPolicy {
 			. '</p><p>'
 			. esc_html__( 'What is sent: name (optional), birth date, birth time, latitude, longitude, and timezone. Birth time and location together qualify as special-category data under EU GDPR Art. 9, so a consent checkbox is required before each submission.', 'roxyapi' )
 			. '</p><p>'
-			. esc_html__( 'How long it is stored on this site: the rendered reading is cached server-side for up to one hour by default (configurable). The visitor inputs themselves are not persisted. Only the final reading text is cached, keyed by a hash of the inputs.', 'roxyapi' )
+			. esc_html__( 'A city or symbol search in a reading form sends the text the visitor types to RoxyAPI to find matches, while they type and before the form is submitted.', 'roxyapi' )
+			. '</p><p>'
+			/* translators: 1: longest cache time, such as "1 month". 2: a few minutes, such as "5 mins". */
+			. esc_html( sprintf( __( 'How long it is stored on this site: each reading is cached server-side for up to %1$s, depending on the reading, keyed by a hash of the details entered, and the cached reading can include those details. After a submission, the details entered are kept for %2$s so the form can show them again.', 'roxyapi' ), human_time_diff( 0, Cache::longest_ttl() ), human_time_diff( 0, FormRouter::TTL ) ) )
 			. '</p><p>'
 			. esc_html__( 'How long RoxyAPI stores the data: see the RoxyAPI privacy policy at https://roxyapi.com/policy/privacy.', 'roxyapi' )
 			. '</p><p>'
-			. esc_html__( 'No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Form-mode shortcodes are the only case where visitor input crosses to the third party.', 'roxyapi' )
+			. esc_html__( 'No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Visitor input reaches the third party only through a reading form and its searches.', 'roxyapi' )
 			. '</p>';
 
 		wp_add_privacy_policy_content( 'RoxyAPI', $content );

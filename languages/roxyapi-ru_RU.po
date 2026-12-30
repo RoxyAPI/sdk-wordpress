@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T13:40:53+00:00\n"
+"PO-Revision-Date: 2026-12-30T18:52:08+00:00\n"
 "POT-Creation-Date: 2026-08-09T20:56:28+00:00\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "Project-Id-Version: RoxyAPI\n"
@@ -238,25 +238,30 @@ msgstr "Натальная карта с формой для посетител�
 msgid "Human Design bodygraph with a visitor form"
 msgstr "Бодиграф Дизайна Человека с формой для посетителей"
 
-#: src/Admin/PrivacyPolicy.php:42
+#: src/Admin/PrivacyPolicy.php:45
 msgid "When a visitor submits a RoxyAPI reading form on this site (for example a synastry or compatibility chart), the form data is sent to the third-party RoxyAPI service at https://roxyapi.com to compute the reading. The site owner controls when these forms appear by placing the matching shortcode or block on a page."
 msgstr "Когда посетитель отправляет форму расчёта RoxyAPI на этом сайте (например, синастрию или карту совместимости), данные формы передаются стороннему сервису RoxyAPI по адресу https://roxyapi.com для вычисления расчёта. Владелец сайта определяет, где показываются эти формы, размещая соответствующий шорткод или блок на странице."
 
-#: src/Admin/PrivacyPolicy.php:44
+#: src/Admin/PrivacyPolicy.php:47
 msgid "What is sent: name (optional), birth date, birth time, latitude, longitude, and timezone. Birth time and location together qualify as special-category data under EU GDPR Art. 9, so a consent checkbox is required before each submission."
 msgstr "Что передаётся: имя (необязательно), дата рождения, время рождения, широта, долгота и часовой пояс. Время и место рождения вместе относятся к специальной категории данных согласно ст. 9 GDPR ЕС, поэтому перед каждой отправкой требуется отметить согласие."
 
-#: src/Admin/PrivacyPolicy.php:46
-msgid "How long it is stored on this site: the rendered reading is cached server-side for up to one hour by default (configurable). The visitor inputs themselves are not persisted. Only the final reading text is cached, keyed by a hash of the inputs."
-msgstr "Как долго данные хранятся на этом сайте: готовый расчёт по умолчанию кэшируется на сервере на срок до одного часа (настраивается). Сами введённые посетителем данные не сохраняются. Кэшируется только итоговый текст расчёта, с ключом в виде хеша введённых данных."
+#: src/Admin/PrivacyPolicy.php:49
+msgid "A city or symbol search in a reading form sends the text the visitor types to RoxyAPI to find matches, while they type and before the form is submitted."
+msgstr "Поиск города или символа в форме расчёта отправляет в RoxyAPI текст, который вводит посетитель, чтобы найти совпадения, прямо во время ввода и до отправки формы."
 
-#: src/Admin/PrivacyPolicy.php:48
+#: src/Admin/PrivacyPolicy.php:52
+#, php-format
+msgid "How long it is stored on this site: each reading is cached server-side for up to %1$s, depending on the reading, keyed by a hash of the details entered, and the cached reading can include those details. After a submission, the details entered are kept for %2$s so the form can show them again."
+msgstr "Как долго данные хранятся на этом сайте: каждый расчёт кэшируется на сервере на срок до %1$s, в зависимости от расчёта, с ключом в виде хеша введённых данных, и кэшированный расчёт может содержать эти данные. После отправки введённые данные хранятся %2$s, чтобы форма могла показать их снова."
+
+#: src/Admin/PrivacyPolicy.php:54
 msgid "How long RoxyAPI stores the data: see the RoxyAPI privacy policy at https://roxyapi.com/policy/privacy."
 msgstr "Как долго данные хранятся в RoxyAPI: см. политику конфиденциальности RoxyAPI по адресу https://roxyapi.com/policy/privacy."
 
-#: src/Admin/PrivacyPolicy.php:50
-msgid "No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Form-mode shortcodes are the only case where visitor input crosses to the third party."
-msgstr "Когда страница выводит шорткод со статическими атрибутами (данные задаёт владелец сайта), данные посетителя в RoxyAPI не передаются. Единственный случай, когда ввод посетителя попадает к третьей стороне, — это шорткоды в режиме формы."
+#: src/Admin/PrivacyPolicy.php:56
+msgid "No visitor data is sent to RoxyAPI when a page renders a static-attribute shortcode (the data is supplied by the site owner). Visitor input reaches the third party only through a reading form and its searches."
+msgstr "Когда страница выводит шорткод со статическими атрибутами (данные задаёт владелец сайта), данные посетителя в RoxyAPI не передаются. Ввод посетителя попадает к третьей стороне только через форму расчёта и её поиск."
 
 #: src/Admin/SettingsFields.php:100
 msgid "Paste your RoxyAPI key"
@@ -868,7 +873,7 @@ msgid "Please confirm consent before submitting."
 msgstr "Подтвердите согласие перед отправкой."
 
 #: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:172
+#: src/WooCommerce/Redemption.php:210
 msgid "All reports for this purchase have been created."
 msgstr "Все отчёты по этой покупке уже созданы."
 
@@ -2265,7 +2270,7 @@ msgid "Branded report"
 msgstr "Отчёт под вашим брендом"
 
 #: src/Generated/Builder/Manifest.php:18012
-#: src/WooCommerce/ReportProduct.php:68
+#: src/WooCommerce/ReportProduct.php:69
 #: blocks/generated/report/index.js:11
 msgid "Report"
 msgstr "Отчёт"
@@ -2334,7 +2339,7 @@ msgid "Tarot Reading Report"
 msgstr "Отчёт о раскладе таро"
 
 #: src/Generated/Builder/Manifest.php:18035
-#: src/WooCommerce/ReportProduct.php:76
+#: src/WooCommerce/ReportProduct.php:77
 #: blocks/generated/report/index.js:19
 msgid "Delivery"
 msgstr "Получение"
@@ -3559,20 +3564,20 @@ msgstr "Что это значит"
 msgid "Did you mean: %1$s%2$s"
 msgstr "Возможно, вы имели в виду: %1$s%2$s"
 
-#: src/WooCommerce/Redemption.php:141
+#: src/WooCommerce/Redemption.php:178
 msgid "Your report link appears here once your payment is confirmed."
 msgstr "Ссылка на ваш отчёт появится здесь, как только оплата будет подтверждена."
 
-#: src/WooCommerce/Redemption.php:150
+#: src/WooCommerce/Redemption.php:188
 msgid "This report link has expired. Use the button below for a fresh one."
 msgstr "Срок действия этой ссылки на отчёт истёк. Нажмите кнопку ниже, чтобы получить новую."
 
-#: src/WooCommerce/Redemption.php:157
+#: src/WooCommerce/Redemption.php:195
 msgid "Your reports"
 msgstr "Ваши отчёты"
 
 #. translators: %d: number of reports the buyer can still create
-#: src/WooCommerce/Redemption.php:177
+#: src/WooCommerce/Redemption.php:215
 #, php-format
 msgid "You can create %d report."
 msgid_plural "You can create %d reports."
@@ -3580,21 +3585,21 @@ msgstr[0] "Вы можете создать %d отчёт."
 msgstr[1] "Вы можете создать %d отчёта."
 msgstr[2] "Вы можете создать %d отчётов."
 
-#: src/WooCommerce/Redemption.php:190
-#: src/WooCommerce/Redemption.php:208
-#: src/WooCommerce/Redemption.php:233
+#: src/WooCommerce/Redemption.php:228
+#: src/WooCommerce/Redemption.php:246
+#: src/WooCommerce/Redemption.php:271
 msgid "Get your report"
 msgstr "Получить отчёт"
 
-#: src/WooCommerce/ReportProduct.php:43
+#: src/WooCommerce/ReportProduct.php:44
 msgid "RoxyAPI report"
 msgstr "Отчёт RoxyAPI"
 
-#: src/WooCommerce/ReportProduct.php:60
+#: src/WooCommerce/ReportProduct.php:61
 msgid "Sell a report"
 msgstr "Продавать отчёт"
 
-#: src/WooCommerce/ReportProduct.php:61
+#: src/WooCommerce/ReportProduct.php:62
 msgid "After paying, the buyer enters their birth details and downloads the report. Tick Virtual too, since nothing ships."
 msgstr "После оплаты покупатель вводит свои данные рождения и скачивает отчёт. Отметьте также «Виртуальный», ведь ничего не отправляется."
 
