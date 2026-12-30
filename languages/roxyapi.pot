@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T13:38:41+00:00\n"
+"POT-Creation-Date: 2026-12-30T17:23:08+00:00\n"
 "Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.34.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/roxyapi\n"
 "X-Domain: roxyapi\n"
@@ -869,7 +869,7 @@ msgid "Please confirm consent before submitting."
 msgstr ""
 
 #: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:172
+#: src/WooCommerce/Redemption.php:209
 msgid "All reports for this purchase have been created."
 msgstr ""
 
@@ -2266,7 +2266,7 @@ msgid "Branded report"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:18012
-#: src/WooCommerce/ReportProduct.php:68
+#: src/WooCommerce/ReportProduct.php:69
 #: blocks/generated/report/index.js:11
 msgid "Report"
 msgstr ""
@@ -2335,7 +2335,7 @@ msgid "Tarot Reading Report"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:18035
-#: src/WooCommerce/ReportProduct.php:76
+#: src/WooCommerce/ReportProduct.php:77
 #: blocks/generated/report/index.js:19
 msgid "Delivery"
 msgstr ""
@@ -3560,41 +3560,41 @@ msgstr ""
 msgid "Did you mean: %1$s%2$s"
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:141
+#: src/WooCommerce/Redemption.php:177
 msgid "Your report link appears here once your payment is confirmed."
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:150
+#: src/WooCommerce/Redemption.php:187
 msgid "This report link has expired. Use the button below for a fresh one."
 msgstr ""
 
-#: src/WooCommerce/Redemption.php:157
+#: src/WooCommerce/Redemption.php:194
 msgid "Your reports"
 msgstr ""
 
 #. translators: %d: number of reports the buyer can still create
-#: src/WooCommerce/Redemption.php:177
+#: src/WooCommerce/Redemption.php:214
 #, php-format
 msgid "You can create %d report."
 msgid_plural "You can create %d reports."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/WooCommerce/Redemption.php:190
-#: src/WooCommerce/Redemption.php:208
-#: src/WooCommerce/Redemption.php:233
+#: src/WooCommerce/Redemption.php:227
+#: src/WooCommerce/Redemption.php:245
+#: src/WooCommerce/Redemption.php:270
 msgid "Get your report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:43
+#: src/WooCommerce/ReportProduct.php:44
 msgid "RoxyAPI report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:60
+#: src/WooCommerce/ReportProduct.php:61
 msgid "Sell a report"
 msgstr ""
 
-#: src/WooCommerce/ReportProduct.php:61
+#: src/WooCommerce/ReportProduct.php:62
 msgid "After paying, the buyer enters their birth details and downloads the report. Tick Virtual too, since nothing ships."
 msgstr ""
 
