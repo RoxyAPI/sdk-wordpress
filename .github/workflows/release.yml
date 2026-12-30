@@ -92,47 +92,11 @@ jobs:
                   bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 latest true
                   vendor/bin/phpunit
 
-            # Plugin Check against the built zip, installed under the wp.org
-            # slug. The distignore guard above is what makes this the shipped
-            # artifact and not a lookalike: it fails the release unless the
-            # locally built zip and the SVN deploy carry the same files.
-            #
-            # CI can only ever check the mounted repo folder, which is named for
-            # the repo and not the plugin: every __() call then reports a text
-            # domain mismatch and files the zip never contains get scanned,
-            # which is why CI has to keep it advisory. Installing the zip makes
-            # the slug `roxyapi`, so this is the review wp.org will actually run.
-            #
-            # `wp plugin check` exits 0 whatever it finds, so the ERROR count is
-            # the gate. Warnings are printed and do not block, which keeps a
-            # long-standing advisory notice from holding up every release.
-            #
-            # `wp-env run` can answer "Environment not initialized" on a GitHub
-            # runner straight after a successful `start`. Retrying `start` plus a
-            # `wp cli info` probe until it responds is what WordPress's own
-            # plugin-check-action does, and it is what lets this be a hard gate
-            # rather than another advisory step.
+            # The review wp.org runs, on the zip under the real slug (the script says why).
             - name: Plugin Check the release zip
               env:
                   NODE_OPTIONS: --dns-result-order=ipv4first --no-network-family-autoselection
-              run: |
-                  npm run plugin-zip
-                  for attempt in 1 2 3; do
-                    if npx wp-env start --update && npx wp-env run cli wp cli info; then
-                      break
-                    fi
-                    echo "wp-env not ready (attempt $attempt of 3), retrying"
-                    sleep 15
-                  done
-                  npx wp-env run cli wp plugin install \
-                    "/var/www/html/wp-content/plugins/$(basename "$PWD")/roxyapi.zip" --force
-                  npx wp-env run cli wp plugin check roxyapi --severity=5 --format=json \
-                    > "$RUNNER_TEMP/plugin-check.json"
-                  cat "$RUNNER_TEMP/plugin-check.json"
-                  if grep -q '"type":"ERROR"' "$RUNNER_TEMP/plugin-check.json"; then
-                    echo "::error::Plugin Check found errors in roxyapi.zip. WordPress.org would reject this release."
-                    exit 1
-                  fi
+              run: bin/plugin-check-zip.sh
 
             - name: Reinstall composer without dev deps for shipped vendor/
               run: composer install --no-dev --optimize-autoloader --prefer-dist

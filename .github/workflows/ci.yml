@@ -76,21 +76,11 @@ jobs:
               run: npm run check:contrast
             - name: Shortcode builder offers every reading and attribute
               run: npm run check:builder
-            # --update forces a fresh pull of plugin-check.latest-stable.zip;
-            # without it wp-env reuses a stale cached copy and misses newer checks.
-            - run: npx wp-env start --update
-            # Advisory, not gating. `wp-env run` fails with "Environment not
-            # initialized" on GitHub runners even though `start --update`
-            # succeeds; it is not reproducible locally (works on a clean cold
-            # start) and is not in the ci-success rollup, so it never blocks a
-            # merge. The real WP.org-submission gate is the lefthook pre-push
-            # plugin-check hook, which runs the same command locally and passes.
-            # Slug is the mounted plugin dir, matching that hook; a hardcoded
-            # stale name silently checks nothing.
-            # TODO: restore as a hard gate once the runner-side wp-env issue is fixed.
-            - name: Plugin Check
-              continue-on-error: true
-              run: npx wp-env run cli wp plugin check "$(basename "$PWD")" --severity=5
+            # The release gate itself, so a push proves what release.yml will run.
+            - name: Plugin Check the release zip
+              env:
+                  NODE_OPTIONS: --dns-result-order=ipv4first --no-network-family-autoselection
+              run: bin/plugin-check-zip.sh
 
     test:
         name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.woocommerce && ' / WooCommerce' || '' }})
