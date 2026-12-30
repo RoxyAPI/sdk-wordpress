@@ -90,6 +90,7 @@ class Redemption {
 		if ( $sells !== null ) {
 			$item->add_meta_data( ReportProduct::META_REPORT, $sells['report'], true );
 			$item->add_meta_data( ReportProduct::META_FORMAT, $sells['format'], true );
+			$item->add_meta_data( self::META_CREATED, '0', true );
 		}
 	}
 
@@ -354,6 +355,7 @@ class Redemption {
 		}
 		$item  = $found['item'];
 		$limit = (int) $item->get_quantity() - absint( $found['order']->get_qty_refunded_for_item( $item->get_id() ) );
+		// Checkout seeds the counter; an order made in wp-admin or over REST gets it here.
 		add_metadata( 'order_item', $item->get_id(), self::META_CREATED, '0', true );
 		return $limit > 0 && self::count( $item, $limit );
 	}
@@ -374,7 +376,9 @@ class Redemption {
 	 * Move an item's report count in one guarded UPDATE, then drop the caches
 	 * WooCommerce drops when it saves an item and its meta, so the next read
 	 * sees it. Item meta stays in this table under High-Performance Order
-	 * Storage, which moves orders and not their items.
+	 * Storage, which moves orders and not their items. Only the lowest counter
+	 * row moves, the one WooCommerce reads, so a duplicate row never refuses
+	 * a paid report.
 	 *
 	 * @param WC_Order_Item_Product $item  The item.
 	 * @param int                   $limit Up to this many when counting one; 0 gives one back.
@@ -384,9 +388,10 @@ class Redemption {
 		global $wpdb;
 		$item_id = $item->get_id();
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The check and the write must be one statement or two posts both pass; the cache is cleared below.
-		$moved = $limit > 0
-			? $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value + 1 WHERE order_item_id = %d AND meta_key = %s AND meta_value + 0 < %d", $item_id, self::META_CREATED, $limit ) )
-			: $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value - 1 WHERE order_item_id = %d AND meta_key = %s AND meta_value + 0 > 0", $item_id, self::META_CREATED ) );
+		$meta_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MIN(meta_id) FROM {$wpdb->prefix}woocommerce_order_itemmeta WHERE order_item_id = %d AND meta_key = %s", $item_id, self::META_CREATED ) );
+		$moved   = $limit > 0
+			? $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value + 1 WHERE meta_id = %d AND meta_value + 0 < %d", $meta_id, $limit ) )
+			: $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value - 1 WHERE meta_id = %d AND meta_value + 0 > 0", $meta_id ) );
 		// phpcs:enable
 		( new WC_Order_Item_Product_Data_Store() )->clear_cache( $item );
 		WC_Cache_Helper::invalidate_cache_group( 'object_' . $item_id );

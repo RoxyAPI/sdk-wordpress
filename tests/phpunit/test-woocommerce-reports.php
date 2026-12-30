@@ -312,6 +312,29 @@ class Test_WooCommerce_Reports extends \WP_UnitTestCase {
 		$this->assertSame( 1, $this->created( $item_id ) );
 	}
 
+	public function test_a_duplicate_counter_row_never_refuses_a_paid_report(): void {
+		list( $order, $item_id ) = $this->order();
+		wc_add_order_item_meta( $item_id, Redemption::META_CREATED, '0' );
+		wc_add_order_item_meta( $item_id, Redemption::META_CREATED, '0' );
+		$query = $this->form_query( $order, $item_id );
+
+		$this->assertSame( 200, $this->redeem( $query )->get_status(), 'Two first posts in one instant can leave two rows; the report still comes.' );
+		$this->assertSame( 1, $this->created( $item_id ) );
+		$this->assertSame( 303, $this->redeem( $query )->get_status() );
+		$this->assertSame( 1, $this->sent );
+
+		Redemption::release( Redemption::binding( $order->get_id(), $item_id ) );
+		$this->assertSame( 0, $this->created( $item_id ), 'Giving back moves the same row.' );
+	}
+
+	public function test_checkout_seeds_the_counter(): void {
+		$item = new \WC_Order_Item_Product();
+		$item->set_product( $this->product() );
+		do_action( 'woocommerce_checkout_create_order_line_item', $item, 'cart-key', array(), wc_create_order() );
+
+		$this->assertSame( '0', $item->get_meta( Redemption::META_CREATED ) );
+	}
+
 	public function test_giving_back_never_drops_below_zero(): void {
 		list( $order, $item_id ) = $this->order();
 		wc_add_order_item_meta( $item_id, Redemption::META_CREATED, '0', true );
