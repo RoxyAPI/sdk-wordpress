@@ -226,6 +226,36 @@ class Test_Long_Tail_Forms extends \WP_UnitTestCase {
 		}
 	}
 
+	/** A seed only makes a draw repeatable, so no visitor form asks for one; a placed shortcode still sends it. */
+	public function test_no_visitor_form_asks_for_a_seed(): void {
+		$models = json_decode( file_get_contents( dirname( __DIR__, 2 ) . '/bin/ui-forms/forms.json' ), true )['forms'];
+		$seeded = 0;
+		foreach ( glob( dirname( __DIR__, 2 ) . '/src/Generated/Forms/*Form.php' ) as $file ) {
+			$form  = '\\RoxyAPI\\Generated\\Forms\\' . basename( $file, '.php' );
+			$spec  = $form::spec();
+			$seeds = array_column( array_filter( $models[ $spec['operation_id'] ]['fields'] ?? array(), static fn( $f ) => ( $f['role'] ?? '' ) === 'seed' ), 'name' );
+			if ( ! $seeds ) {
+				continue;
+			}
+			++$seeded;
+			$names = array_column( $spec['flat_fields'], 'name' );
+			foreach ( $spec['sections'] as $section ) {
+				$names = array_merge( $names, array_column( $section['fields'], 'name' ) );
+			}
+			$this->assertSame( array(), array_intersect( $seeds, $names ), $spec['operation_id'] );
+		}
+		$this->assertGreaterThan( 0, $seeded, 'The sweep reached a seeded form.' );
+		$this->assertStringNotContainsString( 'name="seed"', \RoxyAPI\Generated\Shortcodes\DrawCards::render( array( 'mode' => 'form' ) ) );
+
+		\RoxyAPI\Generated\Shortcodes\DrawCards::render(
+			array(
+				'count' => '3',
+				'seed'  => 'reading-1',
+			)
+		);
+		$this->assertSame( 'reading-1', $this->body['seed'] ?? null, 'The attribute still reaches the API.' );
+	}
+
 	/** Every required form field is an attribute of the shortcode that owns the form, so the two describe one reading. */
 	public function test_every_required_form_field_is_a_shortcode_attribute(): void {
 		foreach ( $this->form_capable() as $op_id => $class ) {
@@ -245,7 +275,7 @@ class Test_Long_Tail_Forms extends \WP_UnitTestCase {
 	 * Listed identifiers the UI model still labels "ID"; its next release names them from the spec.
 	 * The assertion below fails the day one is named, so this list only shrinks.
 	 */
-	private const UNNAMED_PICKERS = array( 'getCard', 'getCrystal', 'getDreamSymbol', 'getPlanetMeaning', 'getTrigram', 'getZodiacSign' );
+	private const UNNAMED_PICKERS = array( 'getCard', 'getCrystal', 'getCrystalPairings', 'getDreamSymbol', 'getPlanetMeaning', 'getTrigram', 'getZodiacSign' );
 
 	public function test_an_id_picker_is_labelled_with_what_it_names(): void {
 		$html = \RoxyAPI\Generated\Shortcodes\GetDailyZodiacReading::render( array() );

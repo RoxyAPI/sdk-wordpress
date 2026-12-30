@@ -4,7 +4,8 @@
 	"phpVersion": "8.3",
 	"plugins": [
 		".",
-		"https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip"
+		"https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip",
+		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
 	],
 	"themes": [],
 	"config": {
@@ -12,6 +13,7 @@
 		"WP_DEBUG_LOG": true,
 		"WP_DEBUG_DISPLAY": false,
 		"SCRIPT_DEBUG": true,
+		"WP_MEMORY_LIMIT": "512M",
 		"WP_MAX_MEMORY_LIMIT": "1G"
 	}
 }

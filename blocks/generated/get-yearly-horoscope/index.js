@@ -31,7 +31,7 @@ const fields = [
 		control: 'text',
 		label: __( 'Timezone', 'roxyapi' ),
 		required: false,
-		help: __( 'Selects which year counts as current when year is omitted', 'roxyapi' ),
+		help: __( 'Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today', 'roxyapi' ),
 	},
 ];
 

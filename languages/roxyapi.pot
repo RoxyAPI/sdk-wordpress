@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T09:04:38+00:00\n"
-"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.34.0\n"
+"POT-Creation-Date: 2026-12-30T13:38:41+00:00\n"
+"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.34.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/roxyapi\n"
 "X-Domain: roxyapi\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -34,7 +34,7 @@ msgstr ""
 #: src/Admin/Notice.php:106
 #: src/Admin/SettingsPage.php:79
 #: src/Admin/SettingsPage.php:80
-#: src/Blocks/Category.php:33
+#: src/Blocks/Category.php:36
 #: templates/admin-connected.php:129
 msgid "RoxyAPI"
 msgstr ""
@@ -42,6 +42,12 @@ msgstr ""
 #. Author URI of the plugin
 #: roxyapi.php:10
 msgid "https://roxyapi.com"
+msgstr ""
+
+#: blocks/astrology-wrapper/variations.php:18
+#: blocks/astrology-wrapper/block.json
+msgctxt "block title"
+msgid "Astrology Section"
 msgstr ""
 
 #: blocks/horoscope/variations.php:24
@@ -91,7 +97,7 @@ msgid "Documentation"
 msgstr ""
 
 #: src/Admin/ActionLinks.php:69
-#: templates/admin-connected.php:487
+#: templates/admin-connected.php:499
 msgid "Support"
 msgstr ""
 
@@ -503,8 +509,10 @@ msgstr ""
 #: src/Generated/Forms/GetCardForm.php:25
 #: src/Generated/Forms/GetCenterForm.php:25
 #: src/Generated/Forms/GetChoghadiyaForm.php:25
+#: src/Generated/Forms/GetCitiesByCountryForm.php:25
 #: src/Generated/Forms/GetCriticalDaysForm.php:25
 #: src/Generated/Forms/GetCrystalForm.php:25
+#: src/Generated/Forms/GetCrystalPairingsForm.php:25
 #: src/Generated/Forms/GetCrystalsByChakraForm.php:25
 #: src/Generated/Forms/GetCrystalsByElementForm.php:25
 #: src/Generated/Forms/GetCurrentDashaForm.php:25
@@ -630,14 +638,14 @@ msgstr ""
 #: src/Admin/SettingsPage.php:101
 #: src/Admin/SettingsPage.php:102
 #: templates/admin-help.php:25
-#: templates/admin-help.php:68
+#: templates/admin-help.php:69
 #: templates/admin-quick-start.php:23
 msgid "Create a reading"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:110
 #: src/Admin/SettingsPage.php:111
-#: templates/admin-help.php:67
+#: templates/admin-help.php:68
 msgid "Shortcodes"
 msgstr ""
 
@@ -656,7 +664,7 @@ msgid "Connect"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:175
-#: templates/admin-help.php:61
+#: templates/admin-help.php:62
 msgid "Branding"
 msgstr ""
 
@@ -666,7 +674,7 @@ msgid "Display"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:177
-#: templates/admin-help.php:45
+#: templates/admin-help.php:46
 msgid "Reports"
 msgstr ""
 
@@ -792,36 +800,36 @@ msgstr ""
 msgid "None found."
 msgstr ""
 
-#: src/Api/Client.php:125
+#: src/Api/Client.php:128
 msgid "Could not encode request body as JSON."
 msgstr ""
 
-#: src/Api/Client.php:145
+#: src/Api/Client.php:148
 msgid "Invalid JSON from RoxyAPI"
 msgstr ""
 
-#: src/Api/Client.php:194
+#: src/Api/Client.php:197
 msgid "This reading has not been set up yet. Fill in its settings to choose what it should show."
 msgstr ""
 
-#: src/Api/Client.php:251
+#: src/Api/Client.php:258
 msgid "This reading is temporarily unavailable. The site administrator needs to verify the connection."
 msgstr ""
 
-#: src/Api/Client.php:258
+#: src/Api/Client.php:265
 msgid "This reading is temporarily unavailable. Please check back later."
 msgstr ""
 
-#: src/Api/Client.php:262
+#: src/Api/Client.php:269
 msgid "Daily readings are temporarily unavailable. Please check back later."
 msgstr ""
 
-#: src/Api/Client.php:265
+#: src/Api/Client.php:272
 msgid "The reading service is temporarily unavailable. Please try again in a few minutes."
 msgstr ""
 
-#: src/Api/Client.php:268
-#: src/Api/ReportRoute.php:217
+#: src/Api/Client.php:275
+#: src/Api/ReportRoute.php:237
 msgid "This reading could not be loaded right now. Please try again."
 msgstr ""
 
@@ -845,19 +853,24 @@ msgstr ""
 msgid "Search is temporarily unavailable."
 msgstr ""
 
-#: src/Api/ReportRoute.php:173
+#: src/Api/ReportRoute.php:182
 #: src/Support/FormRouter.php:74
 msgid "Could not verify the form. Reload the page and try again."
 msgstr ""
 
-#: src/Api/ReportRoute.php:176
+#: src/Api/ReportRoute.php:185
 #: src/Support/FormRouter.php:82
 msgid "Too many submissions. Please wait a minute and try again."
 msgstr ""
 
-#: src/Api/ReportRoute.php:179
+#: src/Api/ReportRoute.php:188
 #: src/Support/FormRouter.php:96
 msgid "Please confirm consent before submitting."
+msgstr ""
+
+#: src/Api/ReportRoute.php:194
+#: src/WooCommerce/Redemption.php:172
+msgid "All reports for this purchase have been created."
 msgstr ""
 
 #: src/Api/SearchRoute.php:107
@@ -876,24 +889,24 @@ msgstr ""
 msgid "RoxyAPI Daily Horoscope"
 msgstr ""
 
-#: src/Blocks/Category.php:41
+#: src/Blocks/Category.php:44
 msgid "RoxyAPI: every reading"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:48
-#: src/Generated/Builder/Manifest.php:13761
+#: src/Generated/Builder/Manifest.php:13787
 #: src/Generated/Heroes/Manifest.php:172
 msgid "Numerology"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:57
-#: src/Generated/Builder/Manifest.php:15867
+#: src/Generated/Builder/Manifest.php:15893
 #: src/Generated/Heroes/Manifest.php:192
 msgid "Biorhythm"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:145
-#: src/Generated/Builder/Manifest.php:15474
+#: src/Generated/Builder/Manifest.php:15500
 msgid "daily"
 msgstr ""
 
@@ -917,7 +930,7 @@ msgid "Natal chart"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:247
-#: src/Generated/Builder/Manifest.php:2930
+#: src/Generated/Builder/Manifest.php:2956
 #: src/Generated/Forms/CalculateSynastryForm.php:24
 #: src/Generated/Heroes/Manifest.php:92
 msgid "Synastry"
@@ -964,7 +977,7 @@ msgid "Black Moon Lilith"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:1049
-#: src/Generated/Builder/Manifest.php:4938
+#: src/Generated/Builder/Manifest.php:4964
 #: src/Generated/Forms/CalculateCompatibilityForm.php:24
 #: src/Generated/Forms/CalculateGunMilanForm.php:24
 msgid "Compatibility Score"
@@ -976,7 +989,7 @@ msgid "Composite Chart"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:1077
-#: src/Generated/Builder/Manifest.php:5706
+#: src/Generated/Builder/Manifest.php:5732
 #: src/Generated/Forms/GetEclipticCrossingsForm.php:24
 #: src/Generated/Forms/GetPlanetaryNodePassagesForm.php:24
 msgid "Ecliptic Crossings"
@@ -1012,7 +1025,7 @@ msgid "Monthly Aspects"
 msgstr ""
 
 #: src/Generated/Builder/Manifest.php:1683
-#: src/Generated/Builder/Manifest.php:7238
+#: src/Generated/Builder/Manifest.php:7264
 msgid "Monthly Ephemeris"
 msgstr ""
 
@@ -1043,1292 +1056,1298 @@ msgstr ""
 msgid "Planetary Aspects"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2083
-#: src/Generated/Builder/Manifest.php:7808
+#: src/Generated/Builder/Manifest.php:2109
+#: src/Generated/Builder/Manifest.php:7834
 #: src/Generated/Forms/GetPlanetaryPositionsForm.php:24
 #: src/Generated/Forms/GetPlanetPositionsForm.php:24
 msgid "Planetary Positions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2189
+#: src/Generated/Builder/Manifest.php:2215
 #: src/Generated/Forms/GeneratePlanetaryReturnForm.php:24
 msgid "Planetary Return Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2329
+#: src/Generated/Builder/Manifest.php:2355
 msgid "Planetary Transits"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2343
+#: src/Generated/Builder/Manifest.php:2369
 #: src/Generated/Forms/GenerateTransitForm.php:95
 #: blocks/generated/calculate-transit/index.js:25
 msgid "Transit date"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2356
+#: src/Generated/Builder/Manifest.php:2382
 #: src/Generated/Forms/GenerateTransitForm.php:102
 #: blocks/generated/calculate-transit/index.js:32
 msgid "Transit time"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2413
+#: src/Generated/Builder/Manifest.php:2439
 #: src/Generated/Forms/GenerateRelocationChartForm.php:24
 msgid "Relocation Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2469
+#: src/Generated/Builder/Manifest.php:2495
 #: src/Generated/Forms/GenerateRelocationChartForm.php:57
 #: blocks/generated/generate-relocation-chart/index.js:32
 msgid "Birth latitude"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2485
+#: src/Generated/Builder/Manifest.php:2511
 #: src/Generated/Forms/GenerateRelocationChartForm.php:67
 #: blocks/generated/generate-relocation-chart/index.js:39
 msgid "Birth longitude"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2501
+#: src/Generated/Builder/Manifest.php:2527
 #: src/Generated/Forms/GenerateRelocationChartForm.php:77
 #: blocks/generated/generate-relocation-chart/index.js:46
 msgid "Relocation latitude"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2517
+#: src/Generated/Builder/Manifest.php:2543
 #: src/Generated/Forms/GenerateRelocationChartForm.php:87
 #: blocks/generated/generate-relocation-chart/index.js:53
 msgid "Relocation longitude"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2553
+#: src/Generated/Builder/Manifest.php:2579
 #: src/Generated/Forms/GenerateProgressionsForm.php:24
 msgid "Secondary Progressions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2690
+#: src/Generated/Builder/Manifest.php:2716
 #: src/Generated/Forms/GenerateSolarArcForm.php:24
 msgid "Solar Arc Directions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2809
-#: src/Generated/Builder/Manifest.php:9628
+#: src/Generated/Builder/Manifest.php:2835
+#: src/Generated/Builder/Manifest.php:9654
 #: src/Generated/Forms/ForecastSolarReturnForm.php:24
 #: src/Generated/Forms/GenerateSolarReturnForm.php:24
 msgid "Solar Return Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2944
+#: src/Generated/Builder/Manifest.php:2970
 #: src/Generated/Forms/CalculateTransitAspectsForm.php:24
 msgid "Transit Aspects"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:2958
+#: src/Generated/Builder/Manifest.php:2984
 msgid "Upcoming Moon Phases"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3000
+#: src/Generated/Builder/Manifest.php:3026
 #: src/Generated/Forms/GetWeeklyHoroscopeForm.php:24
 msgid "Weekly Horoscope by Zodiac Sign"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3068
+#: src/Generated/Builder/Manifest.php:3094
 #: src/Generated/Forms/GetYearlyHoroscopeForm.php:24
 msgid "Yearly Horoscope by Zodiac Sign"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3136
+#: src/Generated/Builder/Manifest.php:3162
 #: src/Generated/Forms/GetZodiacSignForm.php:24
 msgid "Zodiac Sign Details"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3165
+#: src/Generated/Builder/Manifest.php:3191
 msgid "Zodiac Signs"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3179
+#: src/Generated/Builder/Manifest.php:3205
 #: src/Generated/Heroes/Manifest.php:52
 msgid "Vedic kundli"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3269
+#: src/Generated/Builder/Manifest.php:3295
 #: src/Generated/Heroes/Manifest.php:62
 msgid "Panchang"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3346
+#: src/Generated/Builder/Manifest.php:3372
 #: src/Generated/Heroes/Manifest.php:72
 msgid "Mangal Dosha"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3436
+#: src/Generated/Builder/Manifest.php:3462
 #: src/Generated/Forms/KpChartForm.php:31
 #: src/Generated/Heroes/Manifest.php:82
 msgid "KP chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3526
+#: src/Generated/Builder/Manifest.php:3552
 #: src/Generated/Heroes/Manifest.php:102
 msgid "Gun Milan"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3540
+#: src/Generated/Builder/Manifest.php:3566
 #: src/Generated/Forms/GetSubDashasForm.php:24
 msgid "Antardashas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3730
+#: src/Generated/Builder/Manifest.php:3756
 #: src/Generated/Forms/CalculateArudhaPadasForm.php:24
 msgid "Arudha Padas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3852
+#: src/Generated/Builder/Manifest.php:3878
 #: src/Generated/Forms/CalculateAshtakavargaForm.php:24
 msgid "Ashtakavarga"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3974
+#: src/Generated/Builder/Manifest.php:4000
 msgid "Avastha by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:3988
+#: src/Generated/Builder/Manifest.php:4014
 #: src/Generated/Forms/GetAvasthaForm.php:24
 #: src/Generated/Forms/GetAvasthaForm.php:33
 msgid "Avastha"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4021
+#: src/Generated/Builder/Manifest.php:4047
 msgid "Avastha States"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4054
+#: src/Generated/Builder/Manifest.php:4080
 #: src/Generated/Forms/GetBasicPanchangForm.php:24
 msgid "Basic Panchang"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4144
+#: src/Generated/Builder/Manifest.php:4170
 #: src/Generated/Forms/CalculateBhavChalitForm.php:24
 msgid "Bhav Chalit"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4282
+#: src/Generated/Builder/Manifest.php:4308
 #: src/Generated/Forms/CalculateBhavaBalaForm.php:24
 msgid "Bhava Bala"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4420
+#: src/Generated/Builder/Manifest.php:4446
 #: src/Generated/Forms/CastKpHoraryChartForm.php:24
 msgid "Cast a KP Horary"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4587
+#: src/Generated/Builder/Manifest.php:4613
 #: src/Generated/Forms/CalculateCharaKarakasForm.php:24
 msgid "Chara Karakas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4725
+#: src/Generated/Builder/Manifest.php:4751
 #: src/Generated/Forms/GetChoghadiyaForm.php:24
 msgid "Choghadiya"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4802
+#: src/Generated/Builder/Manifest.php:4828
 #: src/Generated/Forms/DetectYogasForm.php:24
 msgid "Classical Vedic Yogas in a Birth Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4924
+#: src/Generated/Builder/Manifest.php:4950
 #: src/Generated/Forms/CalculatePapasamyamForm.php:24
 msgid "Compare Malefic Affliction"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:4952
+#: src/Generated/Builder/Manifest.php:4978
 #: src/Generated/Forms/GetCurrentDashaForm.php:24
 msgid "Current Mahadasha"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5132
+#: src/Generated/Builder/Manifest.php:5158
 #: src/Generated/Forms/GetKpDailyFinanceForm.php:24
 msgid "Daily Finance Score"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5333
+#: src/Generated/Builder/Manifest.php:5359
 #: src/Generated/Forms/GetVedicDailyReadingForm.php:24
 msgid "Daily Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5468
+#: src/Generated/Builder/Manifest.php:5494
 #: src/Generated/Forms/CalculateParallelsForm.php:24
 msgid "Declination Parallels"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5571
+#: src/Generated/Builder/Manifest.php:5597
 #: src/Generated/Forms/GenerateDivisionalChartForm.php:24
 msgid "Divisional Chart (Varga)"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5764
+#: src/Generated/Builder/Manifest.php:5790
 #: src/Generated/Forms/GetHeliacalVisibilityForm.php:24
 msgid "Heliacal Rising and Setting"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5841
+#: src/Generated/Builder/Manifest.php:5867
 #: src/Generated/Forms/GetHoraForm.php:24
 msgid "Hora"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:5918
+#: src/Generated/Builder/Manifest.php:5944
 #: src/Generated/Forms/CheckKalsarpaDoshaForm.php:24
 msgid "Kalsarpa Dosha"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6040
+#: src/Generated/Builder/Manifest.php:6066
 #: src/Generated/Forms/GetKpCuspsForm.php:24
 msgid "KP Placidus House Cusps"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6178
+#: src/Generated/Builder/Manifest.php:6204
 #: src/Generated/Forms/GetKpPlanetsForm.php:24
 msgid "KP Planetary Positions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6316
+#: src/Generated/Builder/Manifest.php:6342
 #: src/Generated/Forms/GetKpPlanetsIntervalForm.php:24
 msgid "KP Planets at Time Intervals"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6453
+#: src/Generated/Builder/Manifest.php:6479
 #: src/Generated/Forms/GetKpRasiChangesForm.php:24
 msgid "KP Rasi Ingress Times"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6563
+#: src/Generated/Builder/Manifest.php:6589
 #: src/Generated/Forms/GetKpRulingPlanetsForm.php:24
 msgid "KP Ruling Planets with Optional Significators"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6698
+#: src/Generated/Builder/Manifest.php:6724
 #: src/Generated/Forms/GetKpRulingIntervalForm.php:24
 msgid "KP Ruling Planets with Significators"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6851
+#: src/Generated/Builder/Manifest.php:6877
 #: src/Generated/Forms/GetKpSublordChangesForm.php:24
 msgid "KP Sublord Changes"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:6961
+#: src/Generated/Builder/Manifest.php:6987
 msgid "KP-Newcomb Ayanamsa"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7016
+#: src/Generated/Builder/Manifest.php:7042
 #: src/Generated/Forms/GetMajorDashasForm.php:24
 msgid "Mahadasha Periods"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7183
+#: src/Generated/Builder/Manifest.php:7209
 msgid "Monthly Declination Parallels"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7296
+#: src/Generated/Builder/Manifest.php:7322
 msgid "Monthly Lunar Aspects"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7367
+#: src/Generated/Builder/Manifest.php:7393
 msgid "Monthly Planetary Aspects"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7438
+#: src/Generated/Builder/Manifest.php:7464
 msgid "Monthly Transit"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7509
+#: src/Generated/Builder/Manifest.php:7535
 msgid "Nakshatra by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7523
+#: src/Generated/Builder/Manifest.php:7549
 #: src/Generated/Forms/GetNakshatraForm.php:24
 #: src/Generated/Forms/GetNakshatraForm.php:33
 msgid "Nakshatra"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7566
+#: src/Generated/Builder/Manifest.php:7592
 msgid "Nakshatras"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7580
+#: src/Generated/Builder/Manifest.php:7606
 #: src/Generated/Forms/GenerateNavamsaForm.php:24
 msgid "Navamsa Chart (D9)"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7702
+#: src/Generated/Builder/Manifest.php:7728
 #: src/Generated/Forms/CalculateDrishtiForm.php:24
 msgid "Planetary Aspects (Drishti)"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7930
+#: src/Generated/Builder/Manifest.php:7956
 msgid "Planetary Yogas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7965
+#: src/Generated/Builder/Manifest.php:7991
 #: src/Generated/Forms/CalculateDashakootForm.php:24
 msgid "Porutham Match"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:7979
+#: src/Generated/Builder/Manifest.php:8005
 #: src/Generated/Forms/GetPranaDashasForm.php:24
 msgid "Prana Dashas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8238
+#: src/Generated/Builder/Manifest.php:8264
 #: src/Generated/Forms/GetPratyantardashasForm.php:24
 msgid "Pratyantardashas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8451
+#: src/Generated/Builder/Manifest.php:8477
 msgid "Rashi by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8465
+#: src/Generated/Builder/Manifest.php:8491
 #: src/Generated/Forms/GetRashiForm.php:24
 #: src/Generated/Forms/GetRashiForm.php:33
 msgid "Rashi"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8493
+#: src/Generated/Builder/Manifest.php:8519
 msgid "Rashis"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8507
+#: src/Generated/Builder/Manifest.php:8533
 #: src/Generated/Forms/CheckSadhesatiForm.php:24
 msgid "Sadhesati"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8629
+#: src/Generated/Builder/Manifest.php:8655
 #: src/Generated/Forms/CalculateShadbalaForm.php:24
 msgid "Shadbala"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8751
+#: src/Generated/Builder/Manifest.php:8777
 #: src/Generated/Forms/GetSookshmaDashasForm.php:24
 msgid "Sookshma Dashas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:8987
+#: src/Generated/Builder/Manifest.php:9013
 #: src/Generated/Forms/CalculateTransitForm.php:24
 msgid "Transit Analysis"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9119
+#: src/Generated/Builder/Manifest.php:9145
 #: src/Generated/Forms/GetUpagrahaPositionsForm.php:24
 msgid "Upagraha (Sub-planet) Positions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9241
+#: src/Generated/Builder/Manifest.php:9267
 msgid "Yoga Details by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9255
+#: src/Generated/Builder/Manifest.php:9281
 #: src/Generated/Forms/GetYogaForm.php:33
 msgid "Yoga"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9560
-#: src/Generated/Builder/Manifest.php:13465
+#: src/Generated/Builder/Manifest.php:9586
+#: src/Generated/Builder/Manifest.php:13491
 #: src/Generated/Forms/GetDevataForm.php:37
 #: src/Generated/Forms/GetYogaForm.php:37
 msgid "Jaya"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9560
-#: src/Generated/Builder/Manifest.php:13465
+#: src/Generated/Builder/Manifest.php:9586
+#: src/Generated/Builder/Manifest.php:13491
 #: src/Generated/Forms/GetDevataForm.php:37
 #: src/Generated/Forms/GetYogaForm.php:37
 msgid "Gandharva"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9560
-#: src/Generated/Builder/Manifest.php:13465
+#: src/Generated/Builder/Manifest.php:9586
+#: src/Generated/Builder/Manifest.php:13491
 #: src/Generated/Forms/GetDevataForm.php:37
 #: src/Generated/Forms/GetYogaForm.php:37
 msgid "Brahma"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9572
+#: src/Generated/Builder/Manifest.php:9598
 #: src/Generated/Heroes/Manifest.php:132
 msgid "Forecast timeline"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9586
+#: src/Generated/Builder/Manifest.php:9612
 #: src/Generated/Forms/GenerateTimelineForm.php:24
 msgid "Cross-domain Forecast Timeline"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9600
+#: src/Generated/Builder/Manifest.php:9626
 #: src/Generated/Forms/GenerateDigestForm.php:24
 msgid "Forecast Digest"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9614
+#: src/Generated/Builder/Manifest.php:9640
 #: src/Generated/Forms/FindSignificantDatesForm.php:24
 msgid "Significant Dates"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9749
+#: src/Generated/Builder/Manifest.php:9775
 #: src/Generated/Forms/ForecastTransitsForm.php:24
 msgid "Western Astrology Forecast"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9763
+#: src/Generated/Builder/Manifest.php:9789
 #: src/Generated/Heroes/Manifest.php:142
 msgid "Bodygraph"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9853
+#: src/Generated/Builder/Manifest.php:9879
 #: src/Generated/Forms/CalculateChannelsForm.php:24
 msgid "Defined Human Design Channels"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:9959
+#: src/Generated/Builder/Manifest.php:9985
 #: src/Generated/Forms/GenerateBodygraphForm.php:24
 msgid "Human Design Bodygraph"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10065
+#: src/Generated/Builder/Manifest.php:10091
 msgid "Human Design Center by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10079
+#: src/Generated/Builder/Manifest.php:10105
 #: src/Generated/Forms/GetCenterForm.php:33
 msgid "Center"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10104
+#: src/Generated/Builder/Manifest.php:10130
 #: src/Generated/Forms/CalculateCentersForm.php:24
 msgid "Human Design Centers"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10210
+#: src/Generated/Builder/Manifest.php:10236
 #: src/Generated/Forms/CalculateConnectionForm.php:24
 msgid "Human Design Connection Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10224
+#: src/Generated/Builder/Manifest.php:10250
 #: src/Generated/Forms/CalculateGatesForm.php:24
 msgid "Human Design Gate Activations"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10330
+#: src/Generated/Builder/Manifest.php:10356
 #: src/Generated/Forms/GetGateForm.php:24
 msgid "Human Design Gate by Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10359
+#: src/Generated/Builder/Manifest.php:10385
 #: src/Generated/Forms/CalculatePentaForm.php:24
 msgid "Human Design Penta"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10373
+#: src/Generated/Builder/Manifest.php:10399
 #: src/Generated/Forms/CalculateProfileForm.php:24
 msgid "Human Design Profile and Line Keynotes"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10479
+#: src/Generated/Builder/Manifest.php:10505
 #: src/Generated/Forms/GenerateTransitForm.php:24
 msgid "Human Design Transit Overlay"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10493
+#: src/Generated/Builder/Manifest.php:10519
 #: src/Generated/Forms/CalculateTypeForm.php:24
 msgid "Human Design Type"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10599
+#: src/Generated/Builder/Manifest.php:10625
 #: src/Generated/Forms/CalculateVariablesForm.php:24
 msgid "Human Design Variables"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10705
+#: src/Generated/Builder/Manifest.php:10731
 #: src/Generated/Forms/GetAlmanacDayForm.php:24
 msgid "Almanac for a Day"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10734
+#: src/Generated/Builder/Manifest.php:10760
 #: src/Generated/Forms/LookupAuspiciousDaysForm.php:24
 msgid "Auspicious Days"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10826
+#: src/Generated/Builder/Manifest.php:10852
 #: src/Generated/Forms/CalculateAnnualForecastForm.php:24
 msgid "BaZi Annual Forecast"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:10979
+#: src/Generated/Builder/Manifest.php:11005
 #: src/Generated/Forms/GenerateBaziChartForm.php:24
 msgid "BaZi Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11119
+#: src/Generated/Builder/Manifest.php:11145
 #: src/Generated/Forms/CalculateBaziCompatibilityForm.php:24
 msgid "BaZi Compatibility"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11133
+#: src/Generated/Builder/Manifest.php:11159
 #: src/Generated/Forms/GetZodiacAnimalForm.php:24
 msgid "Chinese Zodiac Animal"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11147
-#: src/Generated/Builder/Manifest.php:11425
+#: src/Generated/Builder/Manifest.php:11173
+#: src/Generated/Builder/Manifest.php:11451
 #: src/Generated/Forms/GetDailyZodiacReadingForm.php:33
 #: src/Generated/Forms/GetZodiacAnimalForm.php:33
 msgid "Animal"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11175
+#: src/Generated/Builder/Manifest.php:11201
 #: src/Generated/Forms/CalculateZodiacAnimalForm.php:24
 msgid "Chinese Zodiac Animal for a Birth Date"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11220
+#: src/Generated/Builder/Manifest.php:11246
 msgid "Chinese Zodiac Animals"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11262
+#: src/Generated/Builder/Manifest.php:11288
 #: src/Generated/Forms/GetZodiacCompatibilityForm.php:24
 msgid "Chinese Zodiac Compatibility"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11330
+#: src/Generated/Builder/Manifest.php:11356
 msgid "Convert Lunar and Gregorian Dates"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11411
+#: src/Generated/Builder/Manifest.php:11437
 #: src/Generated/Forms/GetDailyZodiacReadingForm.php:24
 msgid "Daily Chinese Zodiac Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11479
+#: src/Generated/Builder/Manifest.php:11505
 #: src/Generated/Forms/CalculateDayMasterStrengthForm.php:24
 msgid "Day Master Strength"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11619
+#: src/Generated/Builder/Manifest.php:11645
 msgid "Elements"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11661
+#: src/Generated/Builder/Manifest.php:11687
 #: src/Generated/Forms/CalculateLuckPillarsForm.php:24
 msgid "Luck Pillars"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11856
+#: src/Generated/Builder/Manifest.php:11882
 msgid "Month of Almanac Days"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11898
+#: src/Generated/Builder/Manifest.php:11924
 #: src/Generated/Forms/ListSolarTermsForm.php:24
 msgid "Solar Terms"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11927
+#: src/Generated/Builder/Manifest.php:11953
 #: src/Generated/Forms/GetAnnualAfflictionsForm.php:24
 msgid "Annual Afflictions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11956
+#: src/Generated/Builder/Manifest.php:11982
 #: src/Generated/Forms/GetAnnualFlyingStarsForm.php:24
 msgid "Annual Flying Stars"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11985
+#: src/Generated/Builder/Manifest.php:12011
 #: src/Generated/Forms/GetBaguaSectorForm.php:24
 msgid "Bagua Sector"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:11999
+#: src/Generated/Builder/Manifest.php:12025
 #: src/Generated/Forms/GetBaguaSectorForm.php:33
 msgid "Life area"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12024
+#: src/Generated/Builder/Manifest.php:12050
 msgid "Bagua Sectors"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12066
+#: src/Generated/Builder/Manifest.php:12092
 #: src/Generated/Forms/CalculateKuaNumberForm.php:24
 msgid "Calculate Kua Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12127
+#: src/Generated/Builder/Manifest.php:12153
 #: src/Generated/Forms/GenerateEightMansionsForm.php:24
 msgid "Eight Mansions Map"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12224
+#: src/Generated/Builder/Manifest.php:12250
 #: src/Generated/Forms/GenerateFlyingStarChartForm.php:24
 msgid "Flying Star Natal Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12329
+#: src/Generated/Builder/Manifest.php:12355
 msgid "Flying Stars"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12371
+#: src/Generated/Builder/Manifest.php:12397
 #: src/Generated/Forms/GetKuaNumberForm.php:24
 msgid "Kua Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12400
+#: src/Generated/Builder/Manifest.php:12426
 msgid "Monthly Flying Stars"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12442
+#: src/Generated/Builder/Manifest.php:12468
 msgid "Periods"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12471
+#: src/Generated/Builder/Manifest.php:12497
 #: src/Generated/Forms/GetAztecDaySignForm.php:24
 msgid "Aztec Day Sign"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12485
-#: src/Generated/Builder/Manifest.php:12969
+#: src/Generated/Builder/Manifest.php:12511
+#: src/Generated/Builder/Manifest.php:12995
 #: src/Generated/Forms/GetAztecDaySignForm.php:33
 #: src/Generated/Forms/GetMayanDaySignForm.php:33
 msgid "Day sign"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12521
+#: src/Generated/Builder/Manifest.php:12547
 #: src/Generated/Forms/CalculateTonalpohualliForm.php:24
 msgid "Aztec Day Sign for a Date"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12550
+#: src/Generated/Builder/Manifest.php:12576
 msgid "Aztec Day Signs"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12592
+#: src/Generated/Builder/Manifest.php:12618
 #: src/Generated/Forms/GetAztecTrecenaForm.php:24
 msgid "Aztec Trecena"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12621
+#: src/Generated/Builder/Manifest.php:12647
 msgid "Aztec Trecenas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12663
+#: src/Generated/Builder/Manifest.php:12689
 #: src/Generated/Forms/ConvertLongCountForm.php:24
 msgid "Convert a Maya Long Count"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12724
+#: src/Generated/Builder/Manifest.php:12750
 msgid "Daily Aztec Energy Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12753
+#: src/Generated/Builder/Manifest.php:12779
 msgid "Daily Mayan Energy Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12800
+#: src/Generated/Builder/Manifest.php:12826
 #: src/Generated/Forms/GetHaabMonthForm.php:24
 msgid "Haab Period"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12814
+#: src/Generated/Builder/Manifest.php:12840
 #: src/Generated/Forms/GetHaabMonthForm.php:33
 msgid "Haab period"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12849
+#: src/Generated/Builder/Manifest.php:12875
 msgid "Haab Periods"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12891
+#: src/Generated/Builder/Manifest.php:12917
 #: src/Generated/Forms/GenerateMayanChartForm.php:24
 msgid "Mayan Chart"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:12955
+#: src/Generated/Builder/Manifest.php:12981
 #: src/Generated/Forms/GetMayanDaySignForm.php:24
 msgid "Mayan Day Sign"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13021
+#: src/Generated/Builder/Manifest.php:13047
 #: src/Generated/Forms/CalculateTzolkinForm.php:24
 msgid "Mayan Day Sign for a Date"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13068
+#: src/Generated/Builder/Manifest.php:13094
 msgid "Mayan Day Signs"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13126
+#: src/Generated/Builder/Manifest.php:13152
 #: src/Generated/Forms/CalculateMayanCompatibilityForm.php:24
 msgid "Mayan Nawal Compatibility"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13140
+#: src/Generated/Builder/Manifest.php:13166
 #: src/Generated/Forms/GetTrecenaForm.php:24
 msgid "Mayan Trecena"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13169
+#: src/Generated/Builder/Manifest.php:13195
 msgid "Mayan Trecenas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13211
+#: src/Generated/Builder/Manifest.php:13237
 msgid "Monthly Tzolkin Calendar Grid"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13271
+#: src/Generated/Builder/Manifest.php:13297
 #: src/Generated/Forms/CalculateAyadiForm.php:24
 msgid "Ayadi Shadvarga"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13402
-#: src/Generated/Builder/Manifest.php:13416
+#: src/Generated/Builder/Manifest.php:13428
+#: src/Generated/Builder/Manifest.php:13442
 #: src/Generated/Forms/GetDevataForm.php:24
 #: src/Generated/Forms/GetDevataForm.php:33
 msgid "Devata"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13477
+#: src/Generated/Builder/Manifest.php:13503
 msgid "Devatas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13519
-#: src/Generated/Builder/Manifest.php:13533
+#: src/Generated/Builder/Manifest.php:13545
+#: src/Generated/Builder/Manifest.php:13559
 #: src/Generated/Forms/GetDikpalaDirectionForm.php:24
 #: src/Generated/Forms/GetDikpalaDirectionForm.php:33
 msgid "Direction"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13557
+#: src/Generated/Builder/Manifest.php:13583
 msgid "Directions"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13599
+#: src/Generated/Builder/Manifest.php:13625
 #: src/Generated/Forms/CalculateEntrancePadaForm.php:24
 msgid "Entrance Pada"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13613
+#: src/Generated/Builder/Manifest.php:13639
 #: src/Generated/Forms/FindGrihaPraveshDatesForm.php:24
 msgid "Griha Pravesh Dates"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13719
+#: src/Generated/Builder/Manifest.php:13745
 #: src/Generated/Forms/CalculatePlotAnalysisForm.php:24
 msgid "Plot"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13733
+#: src/Generated/Builder/Manifest.php:13759
 #: src/Generated/Forms/CalculateRoomComplianceForm.php:24
 msgid "Room Placement"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13747
+#: src/Generated/Builder/Manifest.php:13773
 #: src/Generated/Forms/GenerateMandalaForm.php:24
 msgid "Vastu Purusha Mandala"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13803
+#: src/Generated/Builder/Manifest.php:13829
 #: src/Generated/Heroes/Manifest.php:182
 #: blocks/generated/calculate-maturity/index.js:11
 msgid "Life path"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13832
+#: src/Generated/Builder/Manifest.php:13858
 #: src/Generated/Forms/CalculateBirthDayForm.php:24
 msgid "Birth Day Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13861
+#: src/Generated/Builder/Manifest.php:13887
 #: src/Generated/Forms/CalculateBridgeNumbersForm.php:24
 msgid "Bridge Numbers"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13929
+#: src/Generated/Builder/Manifest.php:13955
 #: src/Generated/Forms/CalculateBusinessNameForm.php:24
 msgid "Business Name Numerology"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13958
+#: src/Generated/Builder/Manifest.php:13984
 #: src/Generated/Forms/CalculateChaldeanForm.php:24
 msgid "Chaldean Numerology"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:13987
+#: src/Generated/Builder/Manifest.php:14013
 msgid "Compound Number Meaning"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14015
+#: src/Generated/Builder/Manifest.php:14041
 msgid "Daily Numerology Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14057
+#: src/Generated/Builder/Manifest.php:14083
 #: src/Generated/Forms/CalculateDualForm.php:24
 msgid "Dual Numerology"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14086
+#: src/Generated/Builder/Manifest.php:14112
 #: src/Generated/Forms/CalculateExpressionForm.php:24
 msgid "Expression Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14115
+#: src/Generated/Builder/Manifest.php:14141
 #: src/Generated/Forms/CheckKarmicDebtForm.php:24
 msgid "Karmic Debt Numbers"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14184
+#: src/Generated/Builder/Manifest.php:14210
 #: src/Generated/Forms/AnalyzeKarmicLessonsForm.php:24
 msgid "Karmic Lessons"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14213
+#: src/Generated/Builder/Manifest.php:14239
 #: src/Generated/Forms/CalculateMaturityForm.php:24
 msgid "Maturity Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14308
+#: src/Generated/Builder/Manifest.php:14334
 msgid "Number Meaning"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14336
+#: src/Generated/Builder/Manifest.php:14362
 #: src/Generated/Forms/CalculateNumCompatibilityForm.php:24
 msgid "Numerology Compatibility"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14350
+#: src/Generated/Builder/Manifest.php:14376
 #: src/Generated/Forms/CalculatePersonalDayForm.php:24
 msgid "Personal Day"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14405
+#: src/Generated/Builder/Manifest.php:14431
 #: src/Generated/Forms/CalculatePersonalMonthForm.php:24
 msgid "Personal Month"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14473
+#: src/Generated/Builder/Manifest.php:14499
 #: src/Generated/Forms/CalculatePersonalYearForm.php:24
 msgid "Personal Year"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14528
+#: src/Generated/Builder/Manifest.php:14554
 #: src/Generated/Forms/CalculatePersonalityForm.php:24
 msgid "Personality Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14557
+#: src/Generated/Builder/Manifest.php:14583
 #: src/Generated/Forms/CalculateSoulUrgeForm.php:24
 msgid "Soul Urge Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14586
+#: src/Generated/Builder/Manifest.php:14612
 #: src/Generated/Forms/GenerateBirthProfileForm.php:24
 msgid "Birth Profile"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14715
+#: src/Generated/Builder/Manifest.php:14741
 #: src/Generated/Forms/CalculateNameCompatibilityForm.php:24
 msgid "Compare Two Names"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14816
+#: src/Generated/Builder/Manifest.php:14842
 #: src/Generated/Forms/CalculateGematriaForm.php:24
 msgid "Gematria"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14950
+#: src/Generated/Builder/Manifest.php:14976
 msgid "Gematria Ciphers"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14964
+#: src/Generated/Builder/Manifest.php:14990
 #: src/Generated/Forms/GetHebrewLetterForm.php:24
 msgid "Hebrew Letter"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:14978
+#: src/Generated/Builder/Manifest.php:15004
 #: src/Generated/Forms/GetHebrewLetterForm.php:33
 #: blocks/generated/search-dream-symbols/index.js:18
 msgid "Letter"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15034
+#: src/Generated/Builder/Manifest.php:15060
 msgid "Hebrew Letters"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15068
+#: src/Generated/Builder/Manifest.php:15094
 #: src/Generated/Forms/GenerateNameProfileForm.php:24
 msgid "Name Profile"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15143
+#: src/Generated/Builder/Manifest.php:15169
 msgid "Names"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15198
+#: src/Generated/Builder/Manifest.php:15224
 #: src/Generated/Forms/GetShemNameForm.php:24
 msgid "Of the 72 Names"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15227
-#: src/Generated/Builder/Manifest.php:15241
+#: src/Generated/Builder/Manifest.php:15253
+#: src/Generated/Builder/Manifest.php:15267
 #: src/Generated/Forms/GetSephirahForm.php:24
 #: src/Generated/Forms/GetSephirahForm.php:33
 msgid "Sephirah"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15302
+#: src/Generated/Builder/Manifest.php:15328
 msgid "Sephirah of the Day"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15357
+#: src/Generated/Builder/Manifest.php:15383
 msgid "Tree of Life"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15422
+#: src/Generated/Builder/Manifest.php:15448
 #: src/Generated/Forms/TarotYesNoForm.php:31
 #: src/Generated/Heroes/Manifest.php:152
 msgid "Tarot yes or no"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15452
+#: src/Generated/Builder/Manifest.php:15478
 #: src/Generated/Heroes/Manifest.php:162
 msgid "Tarot card"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15474
+#: src/Generated/Builder/Manifest.php:15500
 msgid "three"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15474
+#: src/Generated/Builder/Manifest.php:15500
 msgid "celtic"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15499
+#: src/Generated/Builder/Manifest.php:15525
 msgid "Career Spread, 7 Cards"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15541
+#: src/Generated/Builder/Manifest.php:15567
 msgid "Celtic Cross Spread, 10 Cards"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15583
+#: src/Generated/Builder/Manifest.php:15609
 #: src/Generated/Forms/CastCustomSpreadForm.php:24
 msgid "Custom Spread Builder"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15597
+#: src/Generated/Builder/Manifest.php:15623
 #: src/Generated/Forms/DrawCardsForm.php:24
 msgid "Draw Tarot Cards"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15665
+#: src/Generated/Builder/Manifest.php:15691
 msgid "Love Spread, 5 Cards"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15707
+#: src/Generated/Builder/Manifest.php:15733
 msgid "Tarot Card by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15736
+#: src/Generated/Builder/Manifest.php:15762
 msgid "Tarot Cards"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15825
+#: src/Generated/Builder/Manifest.php:15851
 msgid "Three Card Spread"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15909
+#: src/Generated/Builder/Manifest.php:15935
 #: src/Generated/Forms/GetForecastForm.php:24
 msgid "Biorhythm Forecast"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15964
+#: src/Generated/Builder/Manifest.php:15990
 #: src/Generated/Forms/CalculateBioCompatibilityForm.php:24
 msgid "Compatibility"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:15978
+#: src/Generated/Builder/Manifest.php:16004
 #: src/Generated/Forms/GetCriticalDaysForm.php:24
 msgid "Critical Days"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16033
+#: src/Generated/Builder/Manifest.php:16059
 msgid "Daily Biorhythm"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16075
+#: src/Generated/Builder/Manifest.php:16101
 #: src/Generated/Forms/GetPhasesForm.php:24
 msgid "Phase Info"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16117
+#: src/Generated/Builder/Manifest.php:16143
 #: src/Generated/Forms/GetRitucharyaForm.php:24
 msgid "Ayurveda Seasonal Regimen"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16194
+#: src/Generated/Builder/Manifest.php:16220
 #: src/Generated/Forms/CalculateAyurvedicConstitutionForm.php:24
 msgid "Ayurvedic Constitution"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16332
+#: src/Generated/Builder/Manifest.php:16358
 #: src/Generated/Forms/GetDailyAyurvedaReadingForm.php:24
 msgid "Daily Ayurveda Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16409
+#: src/Generated/Builder/Manifest.php:16435
 #: src/Generated/Forms/GetDinacharyaScheduleForm.php:24
 msgid "Dinacharya Daily Routine"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16502
-#: src/Generated/Builder/Manifest.php:16516
+#: src/Generated/Builder/Manifest.php:16528
+#: src/Generated/Builder/Manifest.php:16542
 #: src/Generated/Forms/GetDoshaForm.php:24
 #: src/Generated/Forms/GetDoshaForm.php:33
 msgid "Dosha"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16535
+#: src/Generated/Builder/Manifest.php:16561
 msgid "Doshas"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16577
+#: src/Generated/Builder/Manifest.php:16603
 msgid "Tastes"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16619
+#: src/Generated/Builder/Manifest.php:16645
 msgid "Twenty Qualities"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16661
+#: src/Generated/Builder/Manifest.php:16687
 msgid "Cast an I-Ching Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16690
+#: src/Generated/Builder/Manifest.php:16716
 msgid "Cast Daily Reading"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16732
+#: src/Generated/Builder/Manifest.php:16758
 msgid "Daily Hexagram"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16774
+#: src/Generated/Builder/Manifest.php:16800
 #: src/Generated/Forms/LookupHexagramForm.php:24
 msgid "Hexagram by Line Pattern"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16803
+#: src/Generated/Builder/Manifest.php:16829
 #: src/Generated/Forms/GetHexagramForm.php:24
 msgid "Hexagram by Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16832
+#: src/Generated/Builder/Manifest.php:16858
 msgid "Hexagrams"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16874
+#: src/Generated/Builder/Manifest.php:16900
 msgid "Random Hexagram"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16888
+#: src/Generated/Builder/Manifest.php:16914
 #: src/Generated/Forms/GetTrigramForm.php:24
 msgid "Trigram by Number or Name"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16917
+#: src/Generated/Builder/Manifest.php:16943
 msgid "Trigrams"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16931
+#: src/Generated/Builder/Manifest.php:16957
 #: src/Generated/Heroes/Manifest.php:212
 msgid "Crystals by zodiac"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:16973
+#: src/Generated/Builder/Manifest.php:16999
 #: src/Generated/Forms/GetBirthstonesForm.php:24
 msgid "Birthstones by Month"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17002
+#: src/Generated/Builder/Manifest.php:17028
 msgid "Crystal by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17031
+#: src/Generated/Builder/Manifest.php:17057
 msgid "Crystal Colors"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17045
+#: src/Generated/Builder/Manifest.php:17071
+#: src/Generated/Forms/GetCrystalPairingsForm.php:24
 msgid "Crystal Pairings"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17073
+#: src/Generated/Builder/Manifest.php:17100
 msgid "Crystal Planets"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17087
+#: src/Generated/Builder/Manifest.php:17114
 msgid "Crystals"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17221
+#: src/Generated/Builder/Manifest.php:17248
 #: src/Generated/Forms/GetCrystalsByChakraForm.php:24
 msgid "Crystals by Chakra"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17284
+#: src/Generated/Builder/Manifest.php:17311
 #: src/Generated/Forms/GetCrystalsByElementForm.php:24
 msgid "Crystals by Element"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17345
+#: src/Generated/Builder/Manifest.php:17372
 msgid "Daily Crystal"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17387
+#: src/Generated/Builder/Manifest.php:17414
 msgid "Random Crystal"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17401
+#: src/Generated/Builder/Manifest.php:17428
 #: src/Generated/Forms/SearchCrystalsForm.php:24
 msgid "Search Crystals"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17456
+#: src/Generated/Builder/Manifest.php:17483
 msgid "Daily Dream Symbol"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17498
+#: src/Generated/Builder/Manifest.php:17525
 msgid "Dream Symbol by ID"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17527
+#: src/Generated/Builder/Manifest.php:17554
 msgid "Random Dream Symbols"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17556
+#: src/Generated/Builder/Manifest.php:17583
 msgid "Search Dream Symbols"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17625
+#: src/Generated/Builder/Manifest.php:17652
 msgid "Symbol Counts by Letter"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17639
+#: src/Generated/Builder/Manifest.php:17666
 #: src/Generated/Heroes/Manifest.php:202
 msgid "Angel number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17668
+#: src/Generated/Builder/Manifest.php:17695
 msgid "Angel Numbers"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17730
+#: src/Generated/Builder/Manifest.php:17757
 msgid "Daily Angel Number"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17772
+#: src/Generated/Builder/Manifest.php:17799
 #: src/Generated/Forms/AnalyzeNumberSequenceForm.php:24
 msgid "Number Sequence"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17821
+#: src/Generated/Builder/Manifest.php:17848
+#: src/Generated/Forms/GetCitiesByCountryForm.php:24
 msgid "Cities in a Country"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17875
+#: src/Generated/Builder/Manifest.php:17903
 msgid "Countries"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17917
+#: src/Generated/Builder/Manifest.php:17945
 msgid "Search Cities Worldwide"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17971
+#: src/Generated/Builder/Manifest.php:17999
 #: src/Generated/Heroes/Manifest.php:222
 msgid "Branded report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17984
+#: src/Generated/Builder/Manifest.php:18012
+#: src/WooCommerce/ReportProduct.php:68
 #: blocks/generated/report/index.js:11
 msgid "Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateNatalReportForm.php:24
-#: src/Generated/Reports.php:47
+#: src/Generated/Reports.php:59
 #: blocks/generated/report/index.js:14
 msgid "Natal Chart Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateSynastryReportForm.php:24
-#: src/Generated/Reports.php:51
+#: src/Generated/Reports.php:63
 #: blocks/generated/report/index.js:14
 msgid "Synastry Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateKundliReportForm.php:24
-#: src/Generated/Reports.php:55
+#: src/Generated/Reports.php:67
 #: blocks/generated/report/index.js:14
 msgid "Kundli Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateMatchmakingReportForm.php:24
-#: src/Generated/Reports.php:59
+#: src/Generated/Reports.php:71
 #: blocks/generated/report/index.js:14
 msgid "Kundli Matching Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateYearlyForecastReportForm.php:24
-#: src/Generated/Reports.php:63
+#: src/Generated/Reports.php:75
 #: blocks/generated/report/index.js:14
 msgid "Yearly Forecast Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateHumanDesignReportForm.php:24
-#: src/Generated/Reports.php:67
+#: src/Generated/Reports.php:79
 #: blocks/generated/report/index.js:14
 msgid "Human Design Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateBaziReportForm.php:24
-#: src/Generated/Reports.php:71
+#: src/Generated/Reports.php:83
 #: blocks/generated/report/index.js:14
 msgid "BaZi Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateNumerologyReportForm.php:24
-#: src/Generated/Reports.php:75
+#: src/Generated/Reports.php:87
 #: blocks/generated/report/index.js:14
 msgid "Numerology Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:17997
+#: src/Generated/Builder/Manifest.php:18025
 #: src/Generated/Forms/GenerateTarotReportForm.php:24
-#: src/Generated/Reports.php:79
+#: src/Generated/Reports.php:91
 #: blocks/generated/report/index.js:14
 msgid "Tarot Reading Report"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:18007
+#: src/Generated/Builder/Manifest.php:18035
+#: src/WooCommerce/ReportProduct.php:76
 #: blocks/generated/report/index.js:19
 msgid "Delivery"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:18013
+#: src/Generated/Builder/Manifest.php:18041
+#: src/Generated/Reports.php:45
 #: blocks/generated/report/index.js:22
 msgid "PDF download"
 msgstr ""
 
-#: src/Generated/Builder/Manifest.php:18013
+#: src/Generated/Builder/Manifest.php:18041
+#: src/Generated/Reports.php:46
 #: blocks/generated/report/index.js:22
 msgid "Page in the browser"
 msgstr ""
@@ -2473,6 +2492,7 @@ msgstr ""
 #: blocks/generated/calculate-arabic-lots/index.js:25
 #: blocks/generated/calculate-arudha-padas/index.js:25
 #: blocks/generated/calculate-ashtakavarga/index.js:25
+#: blocks/generated/calculate-aspects/index.js:32
 #: blocks/generated/calculate-ayurvedic-constitution/index.js:25
 #: blocks/generated/calculate-bhav-chalit/index.js:25
 #: blocks/generated/calculate-bhava-bala/index.js:25
@@ -2573,6 +2593,7 @@ msgstr ""
 #: blocks/generated/calculate-arabic-lots/index.js:32
 #: blocks/generated/calculate-arudha-padas/index.js:32
 #: blocks/generated/calculate-ashtakavarga/index.js:32
+#: blocks/generated/calculate-aspects/index.js:39
 #: blocks/generated/calculate-ayurvedic-constitution/index.js:32
 #: blocks/generated/calculate-bhav-chalit/index.js:32
 #: blocks/generated/calculate-bhava-bala/index.js:32
@@ -3357,19 +3378,19 @@ msgstr ""
 msgid "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr ""
 
-#: src/Plugin.php:257
+#: src/Plugin.php:264
 msgid "Searching cities…"
 msgstr ""
 
-#: src/Plugin.php:258
+#: src/Plugin.php:265
 msgid "No matching cities. Try a different spelling."
 msgstr ""
 
-#: src/Plugin.php:259
+#: src/Plugin.php:266
 msgid "City selected."
 msgstr ""
 
-#: src/Plugin.php:260
+#: src/Plugin.php:267
 msgid "City search is unavailable right now. Please try again in a moment."
 msgstr ""
 
@@ -3525,14 +3546,56 @@ msgstr ""
 msgid "%s rows"
 msgstr ""
 
-#: src/Support/Templates.php:88
+#: src/Support/Templates.php:89
 msgid "Admin only:"
 msgstr ""
 
+#: src/Support/Templates.php:92
+msgid "What this means"
+msgstr ""
+
 #. translators: 1: suggested HTTP method + path, 2: optional endpoint hint
-#: src/Support/Templates.php:100
+#: src/Support/Templates.php:102
 #, php-format
 msgid "Did you mean: %1$s%2$s"
+msgstr ""
+
+#: src/WooCommerce/Redemption.php:141
+msgid "Your report link appears here once your payment is confirmed."
+msgstr ""
+
+#: src/WooCommerce/Redemption.php:150
+msgid "This report link has expired. Use the button below for a fresh one."
+msgstr ""
+
+#: src/WooCommerce/Redemption.php:157
+msgid "Your reports"
+msgstr ""
+
+#. translators: %d: number of reports the buyer can still create
+#: src/WooCommerce/Redemption.php:177
+#, php-format
+msgid "You can create %d report."
+msgid_plural "You can create %d reports."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/WooCommerce/Redemption.php:190
+#: src/WooCommerce/Redemption.php:208
+#: src/WooCommerce/Redemption.php:233
+msgid "Get your report"
+msgstr ""
+
+#: src/WooCommerce/ReportProduct.php:43
+msgid "RoxyAPI report"
+msgstr ""
+
+#: src/WooCommerce/ReportProduct.php:60
+msgid "Sell a report"
+msgstr ""
+
+#: src/WooCommerce/ReportProduct.php:61
+msgid "After paying, the buyer enters their birth details and downloads the report. Tick Virtual too, since nothing ships."
 msgstr ""
 
 #: templates/admin-connected.php:132
@@ -3726,103 +3789,123 @@ msgid "Save reports"
 msgstr ""
 
 #: templates/admin-connected.php:402
-msgid "Give something free"
+msgid "Take payment for a report"
 msgstr ""
 
-#: templates/admin-connected.php:403
-msgid "A daily horoscope or a one card tarot draw brings visitors back every day. Place it on your home page."
+#: templates/admin-connected.php:404
+msgid "Add a product in your shop, open its RoxyAPI report tab and tick Sell a report. Once a buyer pays, they enter their birth details and download the report under your name."
 msgstr ""
 
-#: templates/admin-connected.php:406
-msgid "Charge for deeper readings"
+#: templates/admin-connected.php:405
+msgid "Add a report product"
 msgstr ""
 
 #: templates/admin-connected.php:407
-msgid "Birth charts, compatibility and yearly forecasts are worth paying for. Give each its own page."
+msgid "Install WooCommerce, the free shop plugin, and sell a report like any product. Once a buyer pays, they enter their birth details and download the report under your name."
 msgstr ""
 
-#: templates/admin-connected.php:410
-msgid "Ask for payment before the page opens"
-msgstr ""
-
-#: templates/admin-connected.php:411
-msgid "Install a membership or shop plugin you trust and limit that page to paying members. The reading shows only to them."
+#: templates/admin-connected.php:409
+msgid "Install WooCommerce"
 msgstr ""
 
 #: templates/admin-connected.php:414
-msgid "Sell a branded report"
+msgid "Give something free"
 msgstr ""
 
 #: templates/admin-connected.php:415
+msgid "A daily horoscope or a one card tarot draw brings visitors back every day. Place it on your home page."
+msgstr ""
+
+#: templates/admin-connected.php:418
+msgid "Charge for deeper readings"
+msgstr ""
+
+#: templates/admin-connected.php:419
+msgid "Birth charts, compatibility and yearly forecasts are worth paying for. Give each its own page."
+msgstr ""
+
+#: templates/admin-connected.php:422
+msgid "Ask for payment before the page opens"
+msgstr ""
+
+#: templates/admin-connected.php:423
+msgid "Install a membership or shop plugin you trust and limit that page to paying members. The reading shows only to them."
+msgstr ""
+
+#: templates/admin-connected.php:426
+msgid "Sell a branded report"
+msgstr ""
+
+#: templates/admin-connected.php:427
 #: templates/admin-help.php:42
 msgid "Your visitor fills in their details and downloads a finished PDF under your name. Add your brand on the Reports tab, then create the report page."
 msgstr ""
 
-#: templates/admin-connected.php:417
-#: templates/admin-help.php:44
+#: templates/admin-connected.php:429
+#: templates/admin-help.php:45
 msgid "Create a report page"
 msgstr ""
 
-#: templates/admin-connected.php:418
+#: templates/admin-connected.php:430
 msgid "Read the report guide"
 msgstr ""
 
-#: templates/admin-connected.php:423
+#: templates/admin-connected.php:435
 #: templates/admin-help.php:37
 msgid "Read the full guide"
 msgstr ""
 
-#: templates/admin-connected.php:424
+#: templates/admin-connected.php:436
 msgid "See how it works on WordPress"
 msgstr ""
 
-#: templates/admin-connected.php:431
+#: templates/admin-connected.php:443
 msgid "Visitor privacy"
 msgstr ""
 
-#: templates/admin-connected.php:433
+#: templates/admin-connected.php:445
 msgid "Visitor forms collect birth date, time, and location to compute readings. Visitors must confirm consent before each submission. Edit the consent text below; leave blank for the localised default."
 msgstr ""
 
-#: templates/admin-connected.php:439
+#: templates/admin-connected.php:451
 msgid "Consent label shown next to the form checkbox"
 msgstr ""
 
 #. translators: %s: link to WordPress Privacy Policy editor
-#: templates/admin-connected.php:449
+#: templates/admin-connected.php:461
 #, php-format
 msgid "The plugin auto-injects suggested privacy text into the WordPress Privacy Policy editor. Review or accept it at %s."
 msgstr ""
 
-#: templates/admin-connected.php:450
+#: templates/admin-connected.php:462
 msgid "Settings &rarr; Privacy"
 msgstr ""
 
-#: templates/admin-connected.php:456
+#: templates/admin-connected.php:468
 msgid "Save privacy"
 msgstr ""
 
-#: templates/admin-connected.php:466
+#: templates/admin-connected.php:478
 msgid "Cache"
 msgstr ""
 
-#: templates/admin-connected.php:468
+#: templates/admin-connected.php:480
 msgid "How long RoxyAPI caches each reading on this site. Lower = fresher. Higher = saves API quota."
 msgstr ""
 
-#: templates/admin-connected.php:477
+#: templates/admin-connected.php:489
 msgid "Save advanced"
 msgstr ""
 
-#: templates/admin-connected.php:485
+#: templates/admin-connected.php:497
 msgid "RoxyAPI resources"
 msgstr ""
 
-#: templates/admin-connected.php:486
+#: templates/admin-connected.php:498
 msgid "Docs"
 msgstr ""
 
-#: templates/admin-connected.php:488
+#: templates/admin-connected.php:500
 msgid "Open dashboard at roxyapi.com"
 msgstr ""
 
@@ -3851,8 +3934,8 @@ msgid "Yes. Choose Ask my visitor and the reading shows a form. Each visitor see
 msgstr ""
 
 #: templates/admin-help.php:30
-#: templates/admin-help.php:51
-#: templates/admin-help.php:56
+#: templates/admin-help.php:52
+#: templates/admin-help.php:57
 msgid "Learn more"
 msgstr ""
 
@@ -3868,47 +3951,51 @@ msgstr ""
 msgid "Can I sell branded reports?"
 msgstr ""
 
-#: templates/admin-help.php:49
-msgid "Is client data safe?"
+#: templates/admin-help.php:43
+msgid "To take payment, sell the report as a product in WooCommerce. The buyer pays, then enters their birth details and downloads it."
 msgstr ""
 
 #: templates/admin-help.php:50
+msgid "Is client data safe?"
+msgstr ""
+
+#: templates/admin-help.php:51
 msgid "Birth details are used only to calculate the reading. Your key stays on your server and never reaches the browser."
 msgstr ""
 
-#: templates/admin-help.php:54
+#: templates/admin-help.php:55
 msgid "Which language do readings use?"
 msgstr ""
 
-#: templates/admin-help.php:55
+#: templates/admin-help.php:56
 msgid "Readings follow your site language. To choose another, open Settings and pick a reading language on the Branding tab."
 msgstr ""
 
-#: templates/admin-help.php:59
+#: templates/admin-help.php:60
 msgid "Will readings match my theme?"
 msgstr ""
 
-#: templates/admin-help.php:60
+#: templates/admin-help.php:61
 msgid "Yes. Readings follow your light or dark theme, and you can set the chart style on the Branding tab."
 msgstr ""
 
-#: templates/admin-help.php:64
+#: templates/admin-help.php:65
 msgid "Where can I see every reading?"
 msgstr ""
 
-#: templates/admin-help.php:65
+#: templates/admin-help.php:66
 msgid "Open Shortcodes for the full list, or Create a reading to search by name."
 msgstr ""
 
-#: templates/admin-help.php:72
+#: templates/admin-help.php:73
 msgid "I still need help."
 msgstr ""
 
-#: templates/admin-help.php:73
+#: templates/admin-help.php:74
 msgid "Send us a message and we will reply by email."
 msgstr ""
 
-#: templates/admin-help.php:74
+#: templates/admin-help.php:75
 msgid "Contact us"
 msgstr ""
 
@@ -4198,19 +4285,19 @@ msgstr ""
 msgid "No default (each child block decides)"
 msgstr ""
 
-#: blocks/astrology-wrapper/edit.js:50
+#: blocks/astrology-wrapper/edit.js:36
 msgid "Default values"
 msgstr ""
 
-#: blocks/astrology-wrapper/edit.js:52
+#: blocks/astrology-wrapper/edit.js:38
 msgid "Default Sign"
 msgstr ""
 
-#: blocks/astrology-wrapper/edit.js:60
+#: blocks/astrology-wrapper/edit.js:46
 msgid "Default Birth Date"
 msgstr ""
 
-#: blocks/astrology-wrapper/edit.js:61
+#: blocks/astrology-wrapper/edit.js:47
 msgid "YYYY-MM-DD format"
 msgstr ""
 
@@ -5038,19 +5125,27 @@ msgstr ""
 msgid "Time in HH:MM:SS format (24-hour)"
 msgstr ""
 
-#: blocks/generated/calculate-aspects/index.js:32
-msgid "Planets"
-msgstr ""
-
 #: blocks/generated/calculate-aspects/index.js:34
-msgid "Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)"
-msgstr ""
-
-#: blocks/generated/calculate-aspects/index.js:39
-msgid "Aspect types"
+msgid "Optional birth latitude in decimal degrees (-90 to 90)"
 msgstr ""
 
 #: blocks/generated/calculate-aspects/index.js:41
+msgid "Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth."
+msgstr ""
+
+#: blocks/generated/calculate-aspects/index.js:46
+msgid "Planets"
+msgstr ""
+
+#: blocks/generated/calculate-aspects/index.js:48
+msgid "Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)"
+msgstr ""
+
+#: blocks/generated/calculate-aspects/index.js:53
+msgid "Aspect types"
+msgstr ""
+
+#: blocks/generated/calculate-aspects/index.js:55
 msgid "Optional: specific aspect types to find (defaults to all 9)"
 msgstr ""
 
@@ -5333,7 +5428,7 @@ msgid "Which boundary starts the Chinese year"
 msgstr ""
 
 #: blocks/generated/calculate-luck-pillars/index.js:72
-msgid "Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward"
+msgid "Subject sex, used only to pick the luck-pillar direction"
 msgstr ""
 
 #: blocks/generated/calculate-luck-pillars/index.js:78
@@ -5537,7 +5632,13 @@ msgid "Transit time in HH:MM:SS format (defaults to current time)"
 msgstr ""
 
 #: blocks/generated/calculate-transits/index.js:27
-msgid "Transit timezone: decimal hours from UTC OR IANA name (e.g. \"America/New_York\")"
+#: blocks/generated/get-daily-ayurveda-reading/index.js:42
+#: blocks/generated/get-daily-sephirah/index.js:28
+#: blocks/generated/get-daily-zodiac-reading/index.js:34
+#: blocks/generated/get-monthly-horoscope/index.js:34
+#: blocks/generated/get-weekly-horoscope/index.js:34
+#: blocks/generated/get-yearly-horoscope/index.js:34
+msgid "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today"
 msgstr ""
 
 #: blocks/generated/calculate-transits/index.js:42
@@ -5604,13 +5705,8 @@ msgid "Optional querent question to focus the Celtic Cross"
 msgstr ""
 
 #: blocks/generated/cast-daily-reading/index.js:13
-#: blocks/generated/get-daily-angel-number/index.js:13
-#: blocks/generated/get-daily-biorhythm/index.js:13
-#: blocks/generated/get-daily-crystal/index.js:13
-#: blocks/generated/get-daily-dream-symbol/index.js:13
 #: blocks/generated/get-daily-hexagram/index.js:13
-#: blocks/generated/get-daily-number/index.js:13
-msgid "Optional seed for reproducible readings"
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own hexagram of the day; without one every caller shares the same hexagram"
 msgstr ""
 
 #: blocks/generated/cast-daily-reading/index.js:20
@@ -6256,6 +6352,10 @@ msgstr ""
 msgid "ISO 8601 datetime (YYYY-MM-DDTHH:MM:SS) to read the running periods at, for a reading prepared for a future day, a backtest, or a chart cast for a past moment"
 msgstr ""
 
+#: blocks/generated/get-daily-angel-number/index.js:13
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own angel number of the day; without one every caller shares the same angel number"
+msgstr ""
+
 #: blocks/generated/get-daily-ayurveda-reading/index.js:21
 #: blocks/generated/get-daily-zodiac-reading/index.js:27
 msgid "Reading date in YYYY-MM-DD format"
@@ -6271,20 +6371,24 @@ msgstr ""
 msgid "Longitude in decimal degrees"
 msgstr ""
 
-#: blocks/generated/get-daily-ayurveda-reading/index.js:42
-msgid "Selects which day counts as current when date is omitted, and which local day sunrise is computed for"
+#: blocks/generated/get-daily-biorhythm/index.js:13
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own reading of the day; without one every caller shares the same reading"
+msgstr ""
+
+#: blocks/generated/get-daily-crystal/index.js:13
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own crystal of the day; without one every caller shares the same crystal"
+msgstr ""
+
+#: blocks/generated/get-daily-dream-symbol/index.js:13
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own symbol of the day; without one every caller shares the same symbol"
+msgstr ""
+
+#: blocks/generated/get-daily-number/index.js:13
+msgid "Pass a per-user id (userId, email hash, session token) so each user gets their own number of the day; without one every caller shares the same number"
 msgstr ""
 
 #: blocks/generated/get-daily-sephirah/index.js:21
 msgid "Date in YYYY-MM-DD"
-msgstr ""
-
-#: blocks/generated/get-daily-sephirah/index.js:28
-msgid "IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted"
-msgstr ""
-
-#: blocks/generated/get-daily-zodiac-reading/index.js:34
-msgid "Selects which day counts as current when date is omitted"
 msgstr ""
 
 #: blocks/generated/get-dinacharya-schedule/index.js:13
@@ -6553,10 +6657,6 @@ msgstr ""
 msgid "Any date inside the target month, in YYYY-MM-DD format"
 msgstr ""
 
-#: blocks/generated/get-monthly-horoscope/index.js:34
-msgid "The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted"
-msgstr ""
-
 #: blocks/generated/get-monthly-parallels/index.js:13
 msgid "Year for monthly parallel analysis (1551 to 2649)"
 msgstr ""
@@ -6699,16 +6799,8 @@ msgstr ""
 msgid "Any date inside the target week, in YYYY-MM-DD format"
 msgstr ""
 
-#: blocks/generated/get-weekly-horoscope/index.js:34
-msgid "The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted"
-msgstr ""
-
 #: blocks/generated/get-yearly-horoscope/index.js:27
 msgid "Calendar year to forecast, 1900 to 2100"
-msgstr ""
-
-#: blocks/generated/get-yearly-horoscope/index.js:34
-msgid "Selects which year counts as current when year is omitted"
 msgstr ""
 
 #: blocks/generated/get-zodiac-compatibility/index.js:11
@@ -6909,11 +7001,6 @@ msgstr ""
 
 #: blocks/_shared/generated-edit.js:276
 msgid "Fill in the required fields in the sidebar to preview and publish this reading."
-msgstr ""
-
-#: blocks/astrology-wrapper/block.json
-msgctxt "block title"
-msgid "Astrology Section"
 msgstr ""
 
 #: blocks/astrology-wrapper/block.json

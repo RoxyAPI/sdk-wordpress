@@ -36,6 +36,18 @@ class Reports {
 	public const FOOTER_MAX_LENGTH = 200;
 
 	/**
+	 * What each of `FORMATS` means to the person receiving it.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function format_labels(): array {
+		return array(
+			'pdf' => __( 'PDF download', 'roxyapi' ),
+			'html' => __( 'Page in the browser', 'roxyapi' ),
+		);
+	}
+
+	/**
 	 * Every template keyed by its report id, the last segment of its path.
 	 *
 	 * @return array<string, array{operation_id: string, title: string}>

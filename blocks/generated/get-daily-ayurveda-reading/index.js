@@ -39,7 +39,7 @@ const fields = [
 		control: 'text',
 		label: __( 'Timezone', 'roxyapi' ),
 		required: false,
-		help: __( 'Selects which day counts as current when date is omitted, and which local day sunrise is computed for', 'roxyapi' ),
+		help: __( 'Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today', 'roxyapi' ),
 	},
 ];
 

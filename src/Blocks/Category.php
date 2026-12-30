@@ -15,6 +15,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Category {
 
+	/** The curated hero category, which block.json `category` names. */
+	public const HERO = 'roxyapi';
+
 	public static function register(): void {
 		add_filter( 'block_categories_all', array( self::class, 'add_category' ) );
 	}
@@ -29,7 +32,7 @@ class Category {
 		return array_merge(
 			array(
 				array(
-					'slug'  => 'roxyapi',
+					'slug'  => self::HERO,
 					'title' => __( 'RoxyAPI', 'roxyapi' ),
 					'icon'  => 'star-filled',
 				),

@@ -61,13 +61,6 @@ class GenerateTarotReportForm {
 					'type' => 'text',
 					'fold' => false,
 				),
-				array(
-					'name' => 'seed',
-					'label' => $labels['fields']['seed'] ?? 'Seed',
-					'required' => false,
-					'type' => 'text',
-					'fold' => false,
-				),
 			),
 		);
 	}

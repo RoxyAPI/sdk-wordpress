@@ -51,6 +51,7 @@ Every reading works the moment you activate the plugin, with no account. A free 
 
 * Gutenberg blocks and shortcodes for every reading, plus a visitor form mode for interactive inputs like birth details
 * Branded reports: a visitor fills in their details and downloads a finished PDF under your name, logo, colours and typeface
+* Sell a branded report in your WooCommerce shop: the buyer pays, enters their birth details and downloads it, with no other plugin
 * Pythagorean numerology, full 78 card tarot, and a 2,200+ entry dream symbol dictionary
 * Interactive SVG charts and cards that follow your light or dark theme automatically
 * Readings in English, German, Hindi, Spanish, Turkish, Portuguese, French, and Russian, following the site language or one setting
@@ -214,9 +215,11 @@ Register it with `10, 2` instead and the callback also receives the connecting a
 
 Yes, and you do not need a separate integration. Place any RoxyAPI shortcode or block on a page, then gate that page with a membership or paywall plugin such as Paid Memberships Pro, Restrict Content, or WP-Members, or sell access as a WooCommerce product through a memberships add-on. Members and buyers who reach the page see the reading; everyone else sees your paywall. Because the chart renders exactly where you place the shortcode, you decide what stays free, like a teaser daily horoscope, and what is paid, like a full natal chart, a compatibility score, or a Vedic kundli. RoxyAPI keeps no birth data, so your client list and their details stay entirely yours.
 
+To sell a branded report, install WooCommerce, add a product, open its RoxyAPI report tab and tick Sell a report. Once a buyer pays, their thank-you page, order email and account show Get your report. They enter their birth details and download the report under your name, one for each they bought. A refund or cancellation closes the link, and your site keeps neither their details nor the document.
+
 = Can visitors download a branded report? =
 
-Yes. Place `[roxy_report report="natal"]` or the Branded report block on a page. Your visitor fills in their details and downloads a finished PDF with your brand name, logo and footer, set once under RoxyAPI, Reports, in the palette and font of your readings. Until you set them, a report carries your site title, site logo and site address. Pair it with a membership or shop plugin to sell it. The report is built when the visitor asks for it, and your site keeps neither their details nor the document.
+Yes. Place `[roxy_report report="natal"]` or the Branded report block on a page. Your visitor fills in their details and downloads a finished PDF with your brand name, logo and footer, set once under RoxyAPI, Reports, in the palette and font of your readings. Until you set them, a report carries your site title, site logo and site address. To sell it, tick Sell a report on a WooCommerce product, and each buyer downloads their report after paying. The report is built when the visitor asks for it, and your site keeps neither their details nor the document.
 
 = Is the API key safe? =
 
@@ -277,6 +280,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.35.0 =
+* New: sell a branded report in your WooCommerce shop, with no other plugin. Tick Sell a report on a product, and once a buyer pays they enter their birth details and download the report under your name, one for each they bought.
+* New: crystal pairings and cities by country offer a form to your visitors.
+* Improved: an Astrology Section added in the editor brings a Horoscope with it, and every horoscope inside it reads the section sign.
+* Improved: tarot forms no longer ask visitors for a seed, and an error shown to site admins links to what it means.
+
 = 1.34.1 =
 * Improved: tarot readings, the daily card message and every card meaning keep their paragraphs, and every reading shows in full.
 
@@ -329,19 +338,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 * New: a font picker on the Branding tab. Each palette brings its own font pair, or keep Your site font. Sites that already use a palette keep their current font.
 * Improved: visitors set a place by city search alone, on every form.
 
-= 1.24.0 =
-* New: a refreshed look for every reading, with clearer type, spacing and dark mode. A site that never set its own colours takes the new default accent.
-* New: a fifth palette, Celeste. Practitioner is now named Rosewater, with the same colours, and every palette also sets the colour of form labels.
-* Improved: reading pages download a smaller chart bundle.
-
-= 1.23.3 =
-* Improved: horoscope, ecliptic crossing, node passage and KP change forms preselect the timezone of the visitor, so the current day, week, month and year follow their own clock. Left empty, they follow the site timezone instead of UTC.
-* Improved: on a translated site, planet and sign names in the positions and transits tables, the astrocartography map, the local space compass, fixed stars, Human Design variables and the Kua card read in the site language.
-* Fixed: long planet names in the transits table wrap on a phone instead of running off the card.
-
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.35.0 =
+Sell a branded report in your WooCommerce shop: the buyer pays, enters their birth details and downloads it.
 
 = 1.34.1 =
 Tarot readings in full, with their paragraphs.
@@ -378,10 +380,4 @@ One symbol font for every chart, served from your own site, and the Moon sign on
 
 = 1.25.0 =
 Branded PDF reports your visitors download under your name, a font picker on the Branding tab, and city search for every place.
-
-= 1.24.0 =
-A refreshed look for every reading, a fifth palette named Celeste, and a smaller chart bundle.
-
-= 1.23.3 =
-Forms follow the clock of each visitor, and seven more charts show planet names in your site language.
 

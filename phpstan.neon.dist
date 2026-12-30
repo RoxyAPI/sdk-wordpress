@@ -12,6 +12,8 @@ parameters:
         - src/Generated/*
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
+    scanFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
     treatPhpDocTypesAsCertain: false
     dynamicConstantNames:
         - ROXYAPI_VERSION

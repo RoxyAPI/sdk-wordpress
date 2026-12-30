@@ -38,13 +38,6 @@ class DrawCardsForm {
 					'fold' => false,
 				),
 				array(
-					'name' => 'seed',
-					'label' => $labels['fields']['seed'] ?? 'Seed',
-					'required' => false,
-					'type' => 'text',
-					'fold' => false,
-				),
-				array(
 					'name' => 'allowReversals',
 					'label' => $labels['fields']['allowReversals'] ?? 'Allow reversed cards',
 					'required' => false,

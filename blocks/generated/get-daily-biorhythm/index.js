@@ -10,7 +10,7 @@ const fields = [
 		control: 'text',
 		label: __( 'Seed', 'roxyapi' ),
 		required: false,
-		help: __( 'Optional seed for reproducible readings', 'roxyapi' ),
+		help: __( 'Pass a per-user id (userId, email hash, session token) so each user gets their own reading of the day; without one every caller shares the same reading', 'roxyapi' ),
 	},
 	{
 		name: 'date',

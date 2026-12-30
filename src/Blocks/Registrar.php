@@ -16,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Registrar {
 
+	/** The Astrology Section wrapper, which shares a sign and birth date with the hero blocks inside it. */
+	public const SECTION = 'roxyapi/astrology-wrapper';
+
 	/**
 	 * Hook block registration.
 	 *
@@ -65,6 +68,25 @@ class Registrar {
 				}
 			}
 		}
+		$section = \WP_Block_Type_Registry::get_instance()->get_registered( self::SECTION );
+		if ( $section ) {
+			$section->allowed_blocks = self::section_children();
+		}
+	}
+
+	/**
+	 * Every hero block except the section itself, so a new hero is allowed inside with no edit here.
+	 *
+	 * @return string[]
+	 */
+	public static function section_children(): array {
+		$names = array();
+		foreach ( \WP_Block_Type_Registry::get_instance()->get_all_registered() as $name => $type ) {
+			if ( Category::HERO === $type->category && self::SECTION !== $name ) {
+				$names[] = $name;
+			}
+		}
+		return $names;
 	}
 
 	/**

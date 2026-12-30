@@ -62,13 +62,6 @@ class CastCustomSpreadForm {
 					'type' => 'text',
 					'fold' => true,
 				),
-				array(
-					'name' => 'seed',
-					'label' => $labels['fields']['seed'] ?? 'Seed',
-					'required' => false,
-					'type' => 'text',
-					'fold' => false,
-				),
 			),
 		);
 	}

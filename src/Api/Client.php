@@ -23,6 +23,9 @@ class Client {
 	private const BASE_URL = 'https://roxyapi.com/api/v2';
 	private const TIMEOUT  = 10;
 
+	/** Every API error body links its code under this page (`doc_url`). */
+	private const ERROR_DOCS = 'https://roxyapi.com/docs/errors#';
+
 	/**
 	 * Send a GET request to the RoxyAPI.
 	 *
@@ -232,6 +235,7 @@ class Client {
 		$saas_msg        = '';
 		$saas_suggestion = '';
 		$saas_hint       = '';
+		$saas_doc_url    = '';
 		if ( is_array( $decoded ) ) {
 			$saas_code = isset( $decoded['code'] ) ? (string) $decoded['code'] : '';
 			$saas_msg  = isset( $decoded['error'] ) ? (string) $decoded['error'] : '';
@@ -242,6 +246,9 @@ class Client {
 			// "Did you mean ..." instead of just the bare 404 message.
 			$saas_suggestion = isset( $decoded['suggestion'] ) ? (string) $decoded['suggestion'] : '';
 			$saas_hint       = isset( $decoded['hint'] ) ? (string) $decoded['hint'] : '';
+			// The public page for this exact code. Only the docs prefix is kept, since it lands in an admin href.
+			$doc_url      = isset( $decoded['doc_url'] ) ? (string) $decoded['doc_url'] : '';
+			$saas_doc_url = 0 === strpos( $doc_url, self::ERROR_DOCS ) ? $doc_url : '';
 		}
 
 		// Map status to a categorized error code that hero shortcodes and the
@@ -277,6 +284,7 @@ class Client {
 				'saas_msg'        => $saas_msg,
 				'saas_suggestion' => $saas_suggestion,
 				'saas_hint'       => $saas_hint,
+				'saas_doc_url'    => $saas_doc_url,
 			)
 		);
 	}

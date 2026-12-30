@@ -78,6 +78,17 @@ class Test_Client_Errors extends \WP_UnitTestCase {
 		$this->assertSame( 'Bad key', $data['saas_msg'] );
 	}
 
+	/** The docs page for the exact code is kept for the admin line; any other URL is dropped, since it lands in an href. */
+	public function test_doc_url_is_kept_only_under_the_errors_page(): void {
+		$this->mock_response( 503, wp_json_encode( array( 'code' => 'compute_saturated', 'doc_url' => 'https://roxyapi.com/docs/errors#compute_saturated' ) ) );
+		$this->assertSame( 'https://roxyapi.com/docs/errors#compute_saturated', Client::get( 'any' )->get_error_data()['saas_doc_url'] );
+
+		remove_all_filters( 'pre_http_request' );
+		Cache::flush_all();
+		$this->mock_response( 503, wp_json_encode( array( 'code' => 'compute_saturated', 'doc_url' => 'https://example.com/docs/errors#x' ) ) );
+		$this->assertSame( '', Client::get( 'other' )->get_error_data()['saas_doc_url'] );
+	}
+
 	public function test_status_403_returns_roxyapi_auth(): void {
 		$this->mock_response( 403, wp_json_encode( array( 'error' => 'Forbidden', 'code' => 'forbidden' ) ) );
 		$out = Client::get( 'any' );

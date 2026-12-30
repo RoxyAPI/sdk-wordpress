@@ -59,7 +59,7 @@
 		"check:readings": "wp-env run cli --env-cwd=wp-content/plugins/$(basename \"$PWD\") -- env ROXYAPI_TEST_KEY=\"$ROXYAPI_TEST_KEY\" wp eval-file bin/check-readings.php",
 		"upgrade": "npx npm-check-updates --target minor --upgrade",
 		"check-outdated": "npx npm-check-updates",
-		"i18n:pot": "docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-pot . languages/roxyapi.pot --slug=roxyapi --skip-audit --exclude=build,builder,assets/js/roxy-ui.js,assets/js/locales",
+		"i18n:pot": "docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-pot . languages/roxyapi.pot --slug=roxyapi --skip-audit --exclude=build,builder,assets/js/roxy-ui.js,assets/js/locales,src/Generated/FormLabels.php",
 		"i18n:po": "docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" --entrypoint sh wordpress:cli -c \"wp i18n update-po languages/roxyapi.pot languages/ && wp i18n make-mo languages/ languages/ && wp i18n make-php languages/ languages/\"",
 		"i18n:json": "node bin/build-i18n-map.mjs && docker run --rm -v \"$PWD\":/plugin -w /plugin -u \"$(id -u):$(id -g)\" wordpress:cli wp i18n make-json languages languages --use-map=build/i18n-map.json"
 	},

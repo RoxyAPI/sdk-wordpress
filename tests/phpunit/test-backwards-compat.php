@@ -12,6 +12,16 @@ use RoxyAPI\Shortcodes\Registrar;
 class Test_Backwards_Compat extends \WP_UnitTestCase {
 
 	/**
+	 * Posted fields a visitor form dropped on purpose: a seed only makes a draw
+	 * repeatable, so the form stopped asking for it. A cached page that still
+	 * posts one gets a fresh draw, and the shortcode attribute stays.
+	 */
+	private const RETIRED_FIELDS = array(
+		'castCustomSpread' => array( 'seed' ),
+		'drawCards'        => array( 'seed' ),
+	);
+
+	/**
 	 * Load the frozen contract rather than deriving expectations from current code.
 	 *
 	 * @return array<string, mixed>
@@ -78,7 +88,7 @@ class Test_Backwards_Compat extends \WP_UnitTestCase {
 					$names[] = $section['name'] . '[' . $field['name'] . ']';
 				}
 			}
-			$missing = array_values( array_diff( $fields, $names ) );
+			$missing = array_values( array_diff( $fields, $names, self::RETIRED_FIELDS[ $op_id ] ?? array() ) );
 
 			$this->assertSame( array(), $missing, $op_id . ' is missing 1.20.0 posted fields: ' . implode( ', ', $missing ) );
 		}

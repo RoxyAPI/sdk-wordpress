@@ -93,7 +93,7 @@ jobs:
               run: npx wp-env run cli wp plugin check "$(basename "$PWD")" --severity=5
 
     test:
-        name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }})
+        name: PHPUnit (PHP ${{ matrix.php }} / WP ${{ matrix.wp }}${{ matrix.woocommerce && ' / WooCommerce' || '' }})
         runs-on: ubuntu-latest
         strategy:
             fail-fast: false
@@ -103,6 +103,10 @@ jobs:
                 include:
                     - php: '8.6'
                       wp: 'trunk'
+                    # The report shop runs against real WooCommerce here; every other row proves the plugin without it.
+                    - php: '8.3'
+                      wp: 'latest'
+                      woocommerce: true
         services:
             mysql:
                 image: mariadb:10.6
@@ -133,6 +137,12 @@ jobs:
             - run: npm run build:all
             - run: sudo apt-get install -y -qq subversion
             - run: bash bin/install-wp-tests.sh wordpress_test root root 127.0.0.1 ${{ matrix.wp }}
+            - name: Install WooCommerce
+              if: matrix.woocommerce
+              run: |
+                  curl -fsSL -o /tmp/woocommerce.zip https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip
+                  unzip -q /tmp/woocommerce.zip -d /tmp/wc
+                  echo "WC_PLUGIN_FILE=/tmp/wc/woocommerce/woocommerce.php" >> "$GITHUB_ENV"
             - run: vendor/bin/phpunit
             # The plugin compiles before PHPUnit installs its error handler, so
             # a compile-time deprecation passes the suite.

@@ -21,7 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 // cannot see the extract or the block-API contract; suppress here to
 // keep Plugin Check's plugin_repo report clean without per-line ignores.
 
-$sign   = $attributes['sign'] ?? $block->context['roxyapi/sign'] ?? 'aries';
+// The attribute defaults to '', so an unset sign must fall through to the section's sign, then to the visitor picker.
+$sign   = '' !== ( $attributes['sign'] ?? '' ) ? $attributes['sign'] : (string) ( $block->context['roxyapi/sign'] ?? '' );
 $date   = $attributes['date'] ?? 'today';
 $period = $attributes['period'] ?? 'daily';
 

@@ -227,6 +227,8 @@ class Endpoints {
 				'date' => '1990-07-15',
 				'time' => '14:30:00',
 				'timezone' => 'UTC',
+				'latitude' => '40.7128',
+				'longitude' => '-74.006',
 			),
 		),
 		'getMonthlyTropicalAspects' => array(

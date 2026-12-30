@@ -25,24 +25,10 @@ const SIGNS = [
 	{ label: 'Pisces', value: 'pisces' },
 ];
 
-const ALLOWED_BLOCKS = [
-	'roxyapi/horoscope',
-	'roxyapi/natal-chart',
-	'roxyapi/tarot',
-	'roxyapi/numerology',
-	'roxyapi/iching',
-	'roxyapi/dreams',
-	'roxyapi/biorhythm',
-	'roxyapi/angel-number',
-	'roxyapi/crystal',
-];
-
 export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps();
-	const innerBlocksProps = useInnerBlocksProps( blockProps, {
-		allowedBlocks: ALLOWED_BLOCKS,
-		template: [ [ 'roxyapi/horoscope' ] ],
-	} );
+	// Allowed children and the inserted horoscope come from registration (`Blocks\Registrar`, `variations.php`).
+	const innerBlocksProps = useInnerBlocksProps( blockProps );
 
 	return (
 		<>

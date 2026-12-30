@@ -33,6 +33,8 @@ use RoxyAPI\Support\FormRouter;
 use RoxyAPI\Support\LocaleFallback;
 use RoxyAPI\Support\Theming;
 use RoxyAPI\Support\UiBundle;
+use RoxyAPI\WooCommerce\Redemption;
+use RoxyAPI\WooCommerce\ReportProduct;
 
 class Plugin {
 
@@ -120,6 +122,11 @@ class Plugin {
 		EphemerisNav::register();
 		UiBundle::register();
 		Theming::register();
+		// Selling a report needs WooCommerce; without it nothing is hooked.
+		if ( class_exists( 'WooCommerce' ) ) {
+			ReportProduct::register();
+			Redemption::register();
+		}
 
 		// Priority 5 so the handle is registered BEFORE shortcodes / blocks /
 		// the Demo page call wp_enqueue_style('roxyapi-frontend') at the

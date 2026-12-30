@@ -3,76 +3,89 @@
 # pre-push: runs full validation before pushing to remote
 
 pre-commit:
-    parallel: true
-    commands:
-        # Format and lint staged PHP files with phpcbf + phpcs.
-        php-format:
-            glob: '*.php'
-            exclude:
-                - 'src/Generated/**'
-                - 'vendor/**'
-            run: vendor/bin/phpcbf --standard=phpcs.xml.dist {staged_files} || true
-            stage_fixed: true
+    # Writers first, then readers: a check never reads a tree another job is rewriting
+    # (generate:check rewrites src/Generated while phpstan reads it; phpcbf rewrites what phpcs lints).
+    piped: true
+    jobs:
+        - name: write
+          group:
+              parallel: true
+              jobs:
+                  # Format staged PHP files with phpcbf.
+                  - name: php-format
+                    glob: '*.php'
+                    exclude:
+                        - 'src/Generated/**'
+                        - 'vendor/**'
+                    run: vendor/bin/phpcbf --standard=phpcs.xml.dist {staged_files} || true
+                    stage_fixed: true
 
-        php-lint:
-            glob: '*.php'
-            exclude:
-                - 'src/Generated/**'
-                - 'vendor/**'
-            run: vendor/bin/phpcs --standard=phpcs.xml.dist {staged_files}
+                  # Format JS/CSS/JSON/MD via prettier on staged files only. `npx prettier`
+                  # is preferred over `wp-scripts format` because the latter ignores file
+                  # args and re-formats the whole repo. .prettierignore is read by
+                  # default, so generated outputs and the spec snapshot stay untouched.
+                  # `--no-error-on-unmatched-pattern` because .prettierignore covers paths
+                  # this `exclude` does not (bin/*.json, readme.txt). When EVERY staged
+                  # file is ignored, prettier is left with nothing to do and exits 2,
+                  # which failed the commit rather than skipping the step.
+                  - name: js-format
+                    glob: '*.{js,jsx,ts,tsx,css,scss,json,md,yml,yaml}'
+                    exclude:
+                        - 'src/Generated/**'
+                        - 'blocks/generated/**'
+                        - 'build/**'
+                        - 'specs/**'
+                        - 'vendor/**'
+                        - 'node_modules/**'
+                        - '*.min.*'
+                    run: npx prettier --write --ignore-unknown --no-error-on-unmatched-pattern {staged_files}
+                    stage_fixed: true
 
-        # Format JS/CSS/JSON/MD via prettier on staged files only. `npx prettier`
-        # is preferred over `wp-scripts format` because the latter ignores file
-        # args and re-formats the whole repo. .prettierignore is read by
-        # default, so generated outputs and the spec snapshot stay untouched.
-        js-format:
-            glob: '*.{js,jsx,ts,tsx,css,scss,json,md,yml,yaml}'
-            exclude:
-                - 'src/Generated/**'
-                - 'blocks/generated/**'
-                - 'build/**'
-                - 'specs/**'
-                - 'vendor/**'
-                - 'node_modules/**'
-                - '*.min.*'
-            # `--no-error-on-unmatched-pattern` because .prettierignore covers paths
-            # this `exclude` does not (bin/*.json, readme.txt). When EVERY staged
-            # file is ignored, prettier is left with nothing to do and exits 2,
-            # which failed the commit rather than skipping the step.
-            run: npx prettier --write --ignore-unknown --no-error-on-unmatched-pattern {staged_files}
-            stage_fixed: true
+                  # Rebuild blocks if source changed.
+                  - name: block-build-check
+                    glob: 'blocks/**/*.{js,jsx,json,php}'
+                    exclude:
+                        - 'blocks/generated/**'
+                    run: npm run build:all && git diff --exit-code build/
 
-        # Lint JS/CSS via wp-scripts (eslint + stylelint).
-        js-lint:
-            glob: '{blocks,assets/js,bin}/**/*.{js,jsx}'
-            exclude:
-                - 'blocks/generated/**'
-                - 'build/**'
-            run: npx wp-scripts lint-js {staged_files}
+                  # Regenerate if generator config changed.
+                  - name: openapi-drift-check
+                    glob: 'bin/{generate.mjs,ttl-map.json,hero-endpoints.json,hero-config.json,example-overrides.json}'
+                    run: npm run generate:check
 
-        css-lint:
-            glob: '{blocks,assets/css}/**/*.{css,scss}'
-            exclude: 'build/**'
-            # Vendored stylesheets are in .stylelintignore, so a re-vendor alone stages nothing to lint.
-            # Files before the flag: wp-scripts reads the word after a flag as its value, drops that
-            # file and then lints the whole tree (vendor/ included) when no file is left.
-            run: npx wp-scripts lint-style {staged_files} --allow-empty-input
+        - name: read
+          group:
+              parallel: true
+              jobs:
+                  - name: php-lint
+                    glob: '*.php'
+                    exclude:
+                        - 'src/Generated/**'
+                        - 'vendor/**'
+                    run: vendor/bin/phpcs --standard=phpcs.xml.dist {staged_files}
 
-        phpstan:
-            glob: 'src/**/*.php'
-            exclude: 'src/Generated/**'
-            run: vendor/bin/phpstan analyze --no-progress --memory-limit=1G
+                  # Lint JS/CSS via wp-scripts (eslint + stylelint).
+                  - name: js-lint
+                    glob: '{blocks,assets/js,bin}/**/*.{js,jsx}'
+                    exclude:
+                        - 'blocks/generated/**'
+                        - 'build/**'
+                    run: npx wp-scripts lint-js {staged_files}
 
-        # Rebuild blocks if source changed.
-        block-build-check:
-            glob: 'blocks/**/*.{js,jsx,json,php}'
-            exclude: 'blocks/generated/**'
-            run: npm run build:all && git diff --exit-code build/
+                  # Vendored stylesheets are in .stylelintignore, so a re-vendor alone stages nothing to lint.
+                  # Files before the flag: wp-scripts reads the word after a flag as its value, drops that
+                  # file and then lints the whole tree (vendor/ included) when no file is left.
+                  - name: css-lint
+                    glob: '{blocks,assets/css}/**/*.{css,scss}'
+                    exclude:
+                        - 'build/**'
+                    run: npx wp-scripts lint-style {staged_files} --allow-empty-input
 
-        # Regenerate if generator config changed.
-        openapi-drift-check:
-            glob: 'bin/{generate.mjs,ttl-map.json,hero-endpoints.json,hero-config.json,example-overrides.json}'
-            run: npm run generate:check
+                  - name: phpstan
+                    glob: 'src/**/*.php'
+                    exclude:
+                        - 'src/Generated/**'
+                    run: vendor/bin/phpstan analyze --no-progress --memory-limit=1G
 
 pre-push:
     parallel: false

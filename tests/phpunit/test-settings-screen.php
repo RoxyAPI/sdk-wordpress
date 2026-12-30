@@ -94,6 +94,13 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 				$labels[] = trim( $tab->textContent );
 			}
 			$this->assertSame( array( 'Connect', 'Branding', 'Display', 'Reports', 'Sell readings', 'Privacy', 'Advanced' ), $labels );
+			$shop = class_exists( 'WooCommerce' )
+				? array( admin_url( 'post-new.php?post_type=product' ), 'Add a report product', 'Add a product in your shop, open its RoxyAPI report tab and tick Sell a report.' )
+				: array( admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ), 'Install WooCommerce', 'Install WooCommerce, the free shop plugin, and sell a report like any product.' );
+			$cards = $xpath->query( '//section[@class="roxyapi-step-card"]/h2' );
+			$this->assertSame( 'Take payment for a report', trim( $cards->item( 0 )->textContent ), 'The tab leads with selling a report in the shop.' );
+			$this->assertStringContainsString( $shop[2], $html );
+			$this->assert_resource_link( $document, $shop[0], $shop[1] );
 			foreach ( array(
 				'Give something free',
 				'A daily horoscope or a one card tarot draw brings visitors back every day. Place it on your home page.',
@@ -178,6 +185,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 				array( 'https://roxyapi.com/contact' => 'Contact us' ),
 			),
 		);
+		$this->assertStringContainsString( 'To take payment, sell the report as a product in WooCommerce. The buyer pays, then enters their birth details and downloads it.', ( new \DOMXPath( $document ) )->query( '//details[summary="Can I sell branded reports?"]' )->item( 0 )->textContent );
 		foreach ( $expected as $index => list( $question, $answer, $links ) ) {
 			$item = $items->item( $index );
 			$this->assertSame( $question, $item->getElementsByTagName( 'summary' )->item( 0 )->textContent );

@@ -72,6 +72,25 @@ class Test_Templates_Api_Error extends \WP_UnitTestCase {
 		$this->assertStringContainsString( ' / ', $out );
 	}
 
+	/** The admin line links the docs page for the code; a visitor sees neither the code nor the link. */
+	public function test_only_an_admin_gets_the_error_docs_link(): void {
+		$err = $this->sample_error(
+			'roxyapi_upstream',
+			'The reading service is temporarily unavailable. Please try again in a few minutes.',
+			array(
+				'status'       => 503,
+				'saas_code'    => 'compute_saturated',
+				'saas_doc_url' => 'https://roxyapi.com/docs/errors#compute_saturated',
+			)
+		);
+
+		wp_set_current_user( 0 );
+		$this->assertStringNotContainsString( 'docs/errors', Templates::api_error( $err ) );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$this->assertStringContainsString( '<a href="https://roxyapi.com/docs/errors#compute_saturated" target="_blank" rel="noopener">What this means</a>', Templates::api_error( $err ) );
+	}
+
 	public function test_admin_xss_probe_in_saas_msg_is_escaped(): void {
 		$admin_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $admin_id );

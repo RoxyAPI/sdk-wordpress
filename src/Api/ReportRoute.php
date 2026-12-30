@@ -30,6 +30,7 @@ use RoxyAPI\Support\FormRouter;
 use RoxyAPI\Support\RateLimit;
 use RoxyAPI\Support\Templates;
 use RoxyAPI\Support\Theming;
+use RoxyAPI\WooCommerce\Redemption;
 use WP_Error;
 use WP_Post;
 use WP_REST_Request;
@@ -81,10 +82,11 @@ class ReportRoute {
 	/**
 	 * The visitor form of the placement's report, posting to this route.
 	 *
-	 * @param array<string, string> $atts Resolved `[roxy_report]` attributes.
+	 * @param array<string, string> $atts    Resolved `[roxy_report]` attributes.
+	 * @param string|null           $binding What the placement binds: the showing post by default, or a paid order item (`Redemption::binding()`).
 	 * @return string HTML.
 	 */
-	public static function form( array $atts ): string {
+	public static function form( array $atts, ?string $binding = null ): string {
 		$report   = sanitize_key( (string) ( $atts['report'] ?? '' ) );
 		$template = Reports::templates()[ $report ] ?? null;
 		$form     = $template ? FormRouter::form_class( $template['operation_id'] ) : null;
@@ -93,53 +95,59 @@ class ReportRoute {
 		}
 		$format   = in_array( $atts['format'] ?? '', Reports::FORMATS, true ) ? (string) $atts['format'] : Reports::FORMATS[0];
 		$readings = ! ComponentRenderer::hide_readings( $atts['hide_readings'] ?? null );
-		$post_id  = (int) get_the_ID();
+		$binding  = $binding ?? (string) (int) get_the_ID();
 		$expires  = time() + self::PLACEMENT_TTL;
 		// The placement's resolved display choices ride the action, like the
-		// format, signed with the post that shows it.
+		// format, signed with what the placement binds.
 		$query = array( 'format' => $format ) + ( $readings ? array() : array( 'readings' => '0' ) ) + array(
-			'placement' => $post_id . '.' . $expires . '.' . self::sign( $report, $format, $readings, $post_id, $expires ),
+			'placement' => $binding . '.' . $expires . '.' . self::sign( $report, $format, $readings, $binding, $expires ),
 		);
 		return FormRenderer::render( $form, $atts, add_query_arg( $query, rest_url( GeocodeRoute::REST_NAMESPACE . '/report/' . $report ) ) );
 	}
 
 	/**
 	 * The signature binding one placement: which report, in which format, with
-	 * or without its readings, shown on which post, until when. The REST nonce
-	 * is the same for every logged-out visitor on every page, so without it a
-	 * nonce from a free report would generate any other report on the site.
+	 * or without its readings, shown on which post or sold on which order item,
+	 * until when. The REST nonce is the same for every logged-out visitor on
+	 * every page, so without it a nonce from a free report would generate any
+	 * other report on the site.
 	 *
 	 * @param string $report   Report id.
 	 * @param string $format   One of `Reports::FORMATS`.
 	 * @param bool   $readings Whether the report carries its written readings.
-	 * @param int    $post_id  The post showing the form, or 0 outside any post.
+	 * @param string $binding  The post id showing the form (0 outside any post), or an order item binding.
 	 * @param int    $expires  Unix time the token stops holding.
 	 * @return string
 	 */
-	private static function sign( string $report, string $format, bool $readings, int $post_id, int $expires ): string {
-		return wp_hash( implode( '|', array( 'roxyapi_report', $report, $format, (int) $readings, $post_id, $expires ) ), 'nonce' );
+	private static function sign( string $report, string $format, bool $readings, string $binding, int $expires ): string {
+		return wp_hash( implode( '|', array( 'roxyapi_report', $report, $format, (int) $readings, $binding, $expires ) ), 'nonce' );
 	}
 
 	/**
-	 * Whether a post carries a live placement token for this exact request,
-	 * shown on a post the current visitor may read.
+	 * What a live placement token binds for this exact request: a post the
+	 * current visitor may read, or a paid order item that still holds this
+	 * report. Null when the token is tampered, expired or no longer allowed.
 	 *
-	 * @param string $token    The posted `placement`: `{post id}.{expires}.{signature}`.
+	 * @param string $token    The posted `placement`: `{binding}.{expires}.{signature}`.
 	 * @param string $report   Report id.
 	 * @param string $format   One of `Reports::FORMATS`.
 	 * @param bool   $readings Whether the report carries its written readings.
-	 * @return bool
+	 * @return string|null The binding.
 	 */
-	private static function placement_allowed( string $token, string $report, string $format, bool $readings ): bool {
-		if ( preg_match( '/^(\d+)\.(\d+)\.([0-9a-f]+)$/', $token, $match ) !== 1 || (int) $match[2] < time() ) {
-			return false;
+	private static function placement_binding( string $token, string $report, string $format, bool $readings ): ?string {
+		if ( preg_match( '/^(\d+|order\.\d+\.\d+)\.(\d+)\.([0-9a-f]+)$/', $token, $match ) !== 1 || (int) $match[2] < time() ) {
+			return null;
 		}
-		$post_id = (int) $match[1];
-		if ( ! hash_equals( self::sign( $report, $format, $readings, $post_id, (int) $match[2] ), $match[3] ) ) {
-			return false;
+		$binding = $match[1];
+		if ( ! hash_equals( self::sign( $report, $format, $readings, $binding, (int) $match[2] ), $match[3] ) ) {
+			return null;
 		}
+		if ( strpos( $binding, 'order.' ) === 0 ) {
+			return Redemption::allows( $binding, $report, $format ) ? $binding : null;
+		}
+		$post_id = (int) $binding;
 		if ( $post_id === 0 ) {
-			return true;
+			return $binding;
 		}
 		// The rules WordPress uses to show the post, and never past its
 		// password: a guest reads a published post; a signed-in visitor reads
@@ -148,7 +156,7 @@ class ReportRoute {
 		$post = get_post( $post_id );
 		return $post instanceof WP_Post
 			&& ( is_user_logged_in() ? current_user_can( 'read_post', $post_id ) : is_post_publicly_viewable( $post ) )
-			&& ! post_password_required( $post );
+			&& ! post_password_required( $post ) ? $binding : null;
 	}
 
 	/**
@@ -169,7 +177,8 @@ class ReportRoute {
 		// route requires one itself; one that is present core has verified.
 		$format   = in_array( $request->get_param( 'format' ), Reports::FORMATS, true ) ? (string) $request->get_param( 'format' ) : Reports::FORMATS[0];
 		$readings = $request->get_param( 'readings' ) !== '0';
-		if ( ! wp_verify_nonce( (string) $request->get_param( '_wpnonce' ), 'wp_rest' ) || ! self::placement_allowed( (string) $request->get_param( 'placement' ), $report, $format, $readings ) ) {
+		$binding  = wp_verify_nonce( (string) $request->get_param( '_wpnonce' ), 'wp_rest' ) ? self::placement_binding( (string) $request->get_param( 'placement' ), $report, $format, $readings ) : null;
+		if ( $binding === null ) {
 			return self::back( $form_id, array( 'error' => __( 'Could not verify the form. Reload the page and try again.', 'roxyapi' ) ) );
 		}
 		if ( ! RateLimit::check( 'form_' . $form_id ) ) {
@@ -179,8 +188,19 @@ class ReportRoute {
 			return self::back( $form_id, array( 'validation_errors' => array( '_consent' => __( 'Please confirm consent before submitting.', 'roxyapi' ) ) ) );
 		}
 
+		// A paid order item is counted before the API call and given back when no document came.
+		$sold = strpos( $binding, 'order.' ) === 0;
+		if ( $sold && ! Redemption::reserve( $binding, $report, $format ) ) {
+			return self::back( $form_id, array( 'error' => __( 'All reports for this purchase have been created.', 'roxyapi' ) ) );
+		}
 		$outcome = self::deliver( $report, $format, $request->get_body_params(), $readings );
-		return isset( $outcome['document'] ) ? self::document( $outcome['document'] ) : self::back( $form_id, $outcome );
+		if ( isset( $outcome['document'] ) ) {
+			return self::document( $outcome['document'] );
+		}
+		if ( $sold ) {
+			Redemption::release( $binding );
+		}
+		return self::back( $form_id, $outcome );
 	}
 
 	/**

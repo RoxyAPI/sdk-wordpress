@@ -1424,9 +1424,11 @@ function extractFormSpec( op ) {
 			Math.max( 0, modelField.key.lastIndexOf( '.' ) )
 		);
 		const section = sections.find( ( s ) => s.name === sectionName );
+		// A visitor never needs a seed (empty is a fresh draw); the shortcode keeps the attribute.
 		if (
 			( sectionName && ! section ) ||
-			[ 'array', 'object' ].includes( modelField.kind )
+			[ 'array', 'object' ].includes( modelField.kind ) ||
+			modelField.role === 'seed'
 		) {
 			continue;
 		}
@@ -2450,6 +2452,24 @@ class Reports {
 	public const FOOTER_MAX_LENGTH = ${
 		reportRequestProperty( 'branding', 'footer' ).maxLength ?? 0
 	};
+
+	/**
+	 * What each of \`FORMATS\` means to the person receiving it.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function format_labels(): array {
+		return array(
+${ reportFormats
+	.map(
+		( format ) =>
+			`			${ sq( format ) } => ${ translatablePhp(
+				REPORT_FORMAT_LABELS[ format ]
+			) },`
+	)
+	.join( '\n' ) }
+		);
+	}
 
 	/**
 	 * Every template keyed by its report id, the last segment of its path.

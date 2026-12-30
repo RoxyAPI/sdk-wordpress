@@ -72,6 +72,7 @@ class Templates {
 			$saas_msg        = is_array( $data ) && isset( $data['saas_msg'] ) ? (string) $data['saas_msg'] : '';
 			$saas_suggestion = is_array( $data ) && isset( $data['saas_suggestion'] ) ? (string) $data['saas_suggestion'] : '';
 			$saas_hint       = is_array( $data ) && isset( $data['saas_hint'] ) ? (string) $data['saas_hint'] : '';
+			$saas_doc_url    = is_array( $data ) && isset( $data['saas_doc_url'] ) ? (string) $data['saas_doc_url'] : '';
 
 			$detail_parts = array();
 			if ( $status > 0 ) {
@@ -88,6 +89,7 @@ class Templates {
 					. esc_html__( 'Admin only:', 'roxyapi' )
 					. ' '
 					. esc_html( implode( ' / ', $detail_parts ) )
+					. ( $saas_doc_url !== '' ? ' <a href="' . esc_url( $saas_doc_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'What this means', 'roxyapi' ) . '</a>' : '' )
 					. '</small>';
 			}
 			// SaaS 404s carry a fuzzy-match `suggestion` (correct method + path)

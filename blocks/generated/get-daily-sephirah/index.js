@@ -25,7 +25,7 @@ const fields = [
 		control: 'text',
 		label: __( 'Timezone', 'roxyapi' ),
 		required: false,
-		help: __( 'IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted', 'roxyapi' ),
+		help: __( 'Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today', 'roxyapi' ),
 	},
 	{
 		name: 'afterSunset',

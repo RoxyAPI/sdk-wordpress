@@ -63,6 +63,57 @@ class Test_Block_Registration extends \WP_UnitTestCase {
 		$this->assertSame( array( 'daily', 'weekly', 'monthly', 'yearly' ), array_column( $type->get_variations(), 'name' ) );
 	}
 
+	/** The section allows every hero block, each one registered, and nothing from the long tail. */
+	public function test_the_section_allows_exactly_the_registered_hero_blocks(): void {
+		$registry = \WP_Block_Type_Registry::get_instance();
+		$allowed  = $registry->get_registered( \RoxyAPI\Blocks\Registrar::SECTION )->allowed_blocks;
+
+		$this->assertContains( 'roxyapi/horoscope', $allowed );
+		$this->assertContains( 'roxyapi/natal-chart', $allowed );
+		$this->assertNotContains( \RoxyAPI\Blocks\Registrar::SECTION, $allowed );
+		$this->assertNotContains( 'roxyapi/generate-bodygraph', $allowed );
+		foreach ( $allowed as $name ) {
+			$this->assertSame( \RoxyAPI\Blocks\Category::HERO, $registry->get_registered( $name )->category, $name );
+		}
+	}
+
+	/** Inserting the section brings a horoscope child on every supported version, with no deprecated InnerBlocks prop. */
+	public function test_inserting_the_section_brings_a_horoscope_child(): void {
+		$default = array_values( array_filter( \WP_Block_Type_Registry::get_instance()->get_registered( \RoxyAPI\Blocks\Registrar::SECTION )->get_variations(), static fn( $v ) => ! empty( $v['isDefault'] ) ) );
+
+		$this->assertCount( 1, $default );
+		$this->assertSame( array( array( 'roxyapi/horoscope' ) ), $default[0]['innerBlocks'] );
+		$this->assertStringNotContainsString( 'template', (string) file_get_contents( dirname( ROXYAPI_PLUGIN_FILE ) . '/blocks/astrology-wrapper/edit.js' ) );
+	}
+
+	/** A horoscope with no sign of its own takes the section sign; with neither it is the visitor picker. */
+	public function test_a_horoscope_child_reads_the_section_sign(): void {
+		$requested = array();
+		add_filter(
+			'pre_http_request',
+			static function ( $pre, $args, $url ) use ( &$requested ) {
+				$requested[] = $url;
+				return array(
+					'headers'  => array(),
+					'body'     => '{}',
+					'response' => array( 'code' => 200 ),
+					'cookies'  => array(),
+					'filename' => null,
+				);
+			},
+			10,
+			3
+		);
+		$section = '<!-- wp:roxyapi/astrology-wrapper {"defaultSign":"virgo"} --><div><!-- wp:roxyapi/horoscope /--></div><!-- /wp:roxyapi/astrology-wrapper -->';
+		do_blocks( $section );
+		$bare = do_blocks( '<!-- wp:roxyapi/horoscope /-->' );
+		remove_all_filters( 'pre_http_request' );
+
+		$this->assertCount( 1, $requested );
+		$this->assertStringContainsString( 'virgo', $requested[0] );
+		$this->assertStringContainsString( '<form', $bare );
+	}
+
 	/** Block scripts depend only on handles core registers on the 6.5 floor; `react-jsx-runtime` arrived in 6.6. */
 	public function test_no_block_script_depends_on_the_jsx_runtime(): void {
 		$assets = glob( self::blocks_dir() . '/*/index.asset.php' );

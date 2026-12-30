@@ -42,6 +42,14 @@
 			"type": "string",
 			"default": ""
 		},
+		"latitude": {
+			"type": "string",
+			"default": ""
+		},
+		"longitude": {
+			"type": "string",
+			"default": ""
+		},
 		"planets": {
 			"type": "string",
 			"default": ""

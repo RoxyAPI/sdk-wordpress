@@ -37,10 +37,32 @@ if ( ! file_exists( "{$_tests_dir}/includes/functions.php" ) ) {
 
 require_once "{$_tests_dir}/includes/functions.php";
 
-function _manually_load_plugin() {
-	require dirname( __DIR__ ) . '/roxyapi.php';
-}
-tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
+// WooCommerce, when present, so the report-selling tests run against the real
+// store; they skip without it, which is also the no-WooCommerce run. CI points
+// WC_PLUGIN_FILE at a download; wp-env installs it beside this plugin.
+$_wc_file = getenv( 'WC_PLUGIN_FILE' ) ? getenv( 'WC_PLUGIN_FILE' ) : ( glob( dirname( __DIR__, 2 ) . '/woocommerce*/woocommerce.php' )[0] ?? '' );
+
+tests_add_filter(
+	'muplugins_loaded',
+	static function () use ( $_wc_file ) {
+		if ( $_wc_file !== '' ) {
+			require $_wc_file;
+		}
+		require dirname( __DIR__ ) . '/roxyapi.php';
+	}
+);
+
+// WooCommerce's own test bootstrap: create its tables, then reload the roles it adds.
+tests_add_filter(
+	'setup_theme',
+	static function () {
+		if ( class_exists( 'WC_Install' ) ) {
+			WC_Install::install();
+			$GLOBALS['wp_roles'] = null;
+			wp_roles();
+		}
+	}
+);
 
 require "{$_tests_dir}/includes/bootstrap.php";
 

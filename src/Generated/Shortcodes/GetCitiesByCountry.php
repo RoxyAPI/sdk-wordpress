@@ -21,6 +21,9 @@ class GetCitiesByCountry {
 
 	public const TAG = 'roxy_get_cities_by_country';
 
+	/** The visitor form this reading offers. */
+	public const FORM = \RoxyAPI\Generated\Forms\GetCitiesByCountryForm::class;
+
 	/**
 	 * Every attribute this shortcode accepts. shortcode_atts() silently
 	 * discards anything absent from here, so this is also the contract the
@@ -32,6 +35,7 @@ class GetCitiesByCountry {
 		'iso2' => '',
 		'limit' => '',
 		'offset' => '',
+		'mode' => 'auto',
 		'hide_readings' => 'inherit',
 		'hide_sections' => 'inherit',
 	);
@@ -51,6 +55,10 @@ class GetCitiesByCountry {
 		);
 
 		wp_enqueue_style( 'roxyapi-frontend' );
+
+		if ( $atts['mode'] === 'form' || ( $atts['mode'] !== 'static' && ( $atts['iso2'] === '' ) ) ) {
+			return \RoxyAPI\Support\FormRenderer::render( self::FORM, $atts );
+		}
 
 		$data = \RoxyAPI\Generated\Client::getCitiesByCountry( $atts['iso2'], $atts['limit'], $atts['offset'] );
 

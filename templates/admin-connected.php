@@ -399,6 +399,18 @@ if ( $active_tab !== 'connect' ) {
 	<section class="roxyapi-tab-panel">
 		<div class="roxyapi-steps">
 			<section class="roxyapi-step-card">
+				<h2 class="roxyapi-section-title"><?php echo esc_html__( 'Take payment for a report', 'roxyapi' ); ?></h2>
+				<?php if ( class_exists( 'WooCommerce' ) ) : ?>
+					<p><?php echo esc_html__( 'Add a product in your shop, open its RoxyAPI report tab and tick Sell a report. Once a buyer pays, they enter their birth details and download the report under your name.', 'roxyapi' ); ?></p>
+					<p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=product' ) ); ?>"><?php echo esc_html__( 'Add a report product', 'roxyapi' ); ?></a></p>
+				<?php else : ?>
+					<p><?php echo esc_html__( 'Install WooCommerce, the free shop plugin, and sell a report like any product. Once a buyer pays, they enter their birth details and download the report under your name.', 'roxyapi' ); ?></p>
+					<?php if ( current_user_can( 'install_plugins' ) ) : ?>
+						<p><a class="button button-primary" href="<?php echo esc_url( admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' ) ); ?>"><?php echo esc_html__( 'Install WooCommerce', 'roxyapi' ); ?></a></p>
+					<?php endif; ?>
+				<?php endif; ?>
+			</section>
+			<section class="roxyapi-step-card">
 				<h2 class="roxyapi-section-title"><?php echo esc_html__( 'Give something free', 'roxyapi' ); ?></h2>
 				<p><?php echo esc_html__( 'A daily horoscope or a one card tarot draw brings visitors back every day. Place it on your home page.', 'roxyapi' ); ?></p>
 			</section>
@@ -420,7 +432,7 @@ if ( $active_tab !== 'connect' ) {
 			</section>
 		</div>
 		<p>
-			<a class="button button-primary" href="<?php echo esc_url( \RoxyAPI\Admin\Onboarding::docs_url( 'monetization' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Read the full guide', 'roxyapi' ); ?></a>
+			<a class="button button-secondary" href="<?php echo esc_url( \RoxyAPI\Admin\Onboarding::docs_url( 'monetization' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Read the full guide', 'roxyapi' ); ?></a>
 			<a class="button button-secondary" href="<?php echo esc_url( $docs_url . '#sell-readings-and-charts' ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'See how it works on WordPress', 'roxyapi' ); ?></a>
 		</p>
 	</section>

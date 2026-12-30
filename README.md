@@ -21,8 +21,9 @@ Interactive forms for your visitors. Gutenberg blocks for your editor. Shortcode
 
 - **Hero shortcodes** covering Western astrology, Vedic astrology (kundli, panchang, mangal dosha, KP chart, gun milan), Forecast (the cross-domain timeline), Human Design (the bodygraph), Numerology, Tarot (daily, three card, yes or no), biorhythm, angel numbers, crystals by zodiac, current moon phase, and two-chart compatibility (synastry, gun milan, Western compatibility). Every reading ships a matching Gutenberg block generated from the same spec, with sidebar controls for its inputs and a live preview in the editor. The Horoscope block adds a variation picker.
 - **Auto generated shortcodes** for the long tail. Every endpoint in the RoxyAPI OpenAPI spec is reachable from a shortcode.
-- **Form mode on every reading a visitor can fill in.** Let visitors submit their own sign, name, birth date, or question and render a personalized reading. No JavaScript required.
+- **Form mode on every reading a visitor can fill in.** Let visitors submit their own sign, name, birth date, or question and render a personalized reading.
 - **Branded reports.** `[roxy_report report="natal"]` lets a visitor download a finished PDF under your name and logo, in the palette and font of your readings.
+- **Sell reports in WooCommerce.** Tick Sell a report on a simple product: once the order is paid, the buyer gets a Get your report link on the thank-you page, in the order email and under My Account, enters their birth details and downloads the report, once per unit bought. Refunded and cancelled orders stop redeeming. Nothing is stored beyond a count on the order item.
 - **Zero client side secrets.** All calls run in PHP. The API key never reaches the browser.
 
 ## Ship this weekend
@@ -179,7 +180,7 @@ The RoxyAPI admin page is split into seven tabs:
 - **Branding.** Ready-made palettes, or colors set by hand with a light and a dark value each, a font, a light, dark, or auto theme and the reading language. Readings and reports share it.
 - **Display.** Written readings on or off, hidden sections, the source credit, an optional disclaimer line, and the visitor form copy.
 - **Reports.** The brand name, logo, footer, page size, and language every branded report carries; left empty, the site title and site logo.
-- **Sell readings.** How to keep one reading free and put the deeper ones on a page only paying members open, and how to sell a branded report, with links to the full guide.
+- **Sell readings.** Selling a branded report in WooCommerce first, then how to keep one reading free and put the deeper ones on a page only paying members open, with links to the full guide.
 - **Privacy.** Visitor consent label. Birth date and time are special category data under GDPR Article 9; submission is gated on an explicit opt in checkbox and the plugin registers privacy policy content via `wp_add_privacy_policy_content`.
 - **Advanced.** Cache preset (fresh / balanced / quota saver) and a connection status panel.
 

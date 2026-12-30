@@ -3,6 +3,12 @@
 The full release history for the RoxyAPI plugin. The most recent releases are
 also listed in readme.txt, which wordpress.org displays on the plugin page.
 
+= 1.35.0 =
+* New: sell a branded report in your WooCommerce shop, with no other plugin. Tick Sell a report on a product, and once a buyer pays they enter their birth details and download the report under your name, one for each they bought.
+* New: crystal pairings and cities by country offer a form to your visitors.
+* Improved: an Astrology Section added in the editor brings a Horoscope with it, and every horoscope inside it reads the section sign.
+* Improved: tarot forms no longer ask visitors for a seed, and an error shown to site admins links to what it means.
+
 = 1.34.1 =
 * Improved: tarot readings, the daily card message and every card meaning keep their paragraphs, and every reading shows in full.
 
