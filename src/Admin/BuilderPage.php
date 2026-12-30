@@ -49,17 +49,15 @@ class BuilderPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection on a capability-checked page.
 		$reading  = isset( $_GET['reading'] ) && is_string( $_GET['reading'] ) ? sanitize_key( wp_unslash( $_GET['reading'] ) ) : '';
 		$manifest = Manifest::all();
-		wp_localize_script(
-			'roxyapi-builder',
-			'RoxyAPIBuilder',
-			array(
-				'manifest'  => $manifest,
-				'restUrl'   => esc_url_raw( rest_url( 'roxyapi/v1/geocode' ) ),
-				'newPage'   => admin_url( 'post-new.php?post_type=page' ),
-				'reading'   => $reading,
-				'timezones' => timezone_identifiers_list( \DateTimeZone::ALL_WITH_BC ),
-				'today'     => current_time( 'Y-m-d' ),
-			)
+		// Data, not strings, so not wp_localize_script (developer.wordpress.org/reference/functions/wp_localize_script).
+		$settings = array(
+			'manifest'  => $manifest,
+			'restUrl'   => esc_url_raw( rest_url( 'roxyapi/v1/geocode' ) ),
+			'newPage'   => admin_url( 'post-new.php?post_type=page' ),
+			'reading'   => $reading,
+			'timezones' => timezone_identifiers_list( \DateTimeZone::ALL_WITH_BC ),
+			'today'     => current_time( 'Y-m-d' ),
 		);
+		wp_add_inline_script( 'roxyapi-builder', 'var RoxyAPIBuilder = ' . wp_json_encode( $settings, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . ';', 'before' );
 	}
 }

@@ -91,8 +91,8 @@ class Test_Builder_Page extends \WP_UnitTestCase {
 		$this->assertSame( plugin_dir_path( ROXYAPI_PLUGIN_FILE ) . 'languages', $script->translations_path );
 		$this->assertTrue( wp_style_is( 'roxyapi-builder', 'enqueued' ) );
 
-		$inline = wp_scripts()->get_data( 'roxyapi-builder', 'data' );
-		$this->assertIsString( $inline );
+		$this->assertFalse( wp_scripts()->get_data( 'roxyapi-builder', 'data' ), 'Data rides an inline script, not wp_localize_script, which turns every top-level value into a string.' );
+		$inline = implode( "\n", (array) wp_scripts()->get_data( 'roxyapi-builder', 'before' ) );
 		$this->assertSame( 1, preg_match( '/var RoxyAPIBuilder = (.*);/', $inline, $matches ) );
 		$data = json_decode( $matches[1], true );
 		$this->assertSame( Manifest::all(), $data['manifest'] );

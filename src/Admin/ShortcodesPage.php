@@ -98,19 +98,11 @@ class ShortcodesPage {
 			true
 		);
 
-		$domains = Catalog::domains();
-		$total   = 0;
-		foreach ( $domains as $domain ) {
-			$total += $domain['count'];
-		}
-
 		wp_localize_script(
 			'roxyapi-admin-shortcodes',
 			'RoxyAPIShortcodes',
 			array(
-				'domains'    => $domains,
-				'totalCount' => $total,
-				'i18n'       => array(
+				'i18n' => array(
 					'copied'        => __( 'Copied', 'roxyapi' ),
 					'copyFailed'    => __( 'Copy failed', 'roxyapi' ),
 					'copy'          => __( 'Copy', 'roxyapi' ),
