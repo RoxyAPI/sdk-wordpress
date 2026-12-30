@@ -169,7 +169,7 @@ class Attribution {
 			}
 		}
 
-		$json = wp_json_encode( $payload, JSON_UNESCAPED_SLASHES );
+		$json = wp_json_encode( $payload, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
 		if ( ! is_string( $json ) ) {
 			return '';
 		}

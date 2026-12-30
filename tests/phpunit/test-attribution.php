@@ -92,6 +92,18 @@ class Test_Attribution extends \WP_UnitTestCase {
 		$this->assertStringNotContainsString( '"provider"', $out );
 	}
 
+	public function test_jsonld_cannot_close_its_script_element(): void {
+		add_filter( 'roxyapi_emit_jsonld', '__return_true' );
+		$payload = '</script><script>alert(1)</script><!--';
+		$out     = Attribution::jsonld( 'getCrystal', array( 'name' => 'Amethyst', 'description' => $payload ) );
+
+		$this->assertSame( 1, substr_count( strtolower( $out ), '</script' ), 'Only the element itself closes.' );
+		$this->assertStringNotContainsString( '<!--', $out );
+		$this->assertMatchesRegularExpression( '#^<script type="application/ld\+json">(.*)</script>$#s', $out );
+		preg_match( '#^<script type="application/ld\+json">(.*)</script>$#s', $out, $json );
+		$this->assertSame( $payload, json_decode( $json[1], true )['description'], 'The text survives decoding.' );
+	}
+
 	public function test_jsonld_includes_methodology_citation(): void {
 		add_filter( 'roxyapi_emit_jsonld', '__return_true' );
 		$out = Attribution::jsonld( 'getCrystal', array( 'name' => 'Amethyst' ) );
