@@ -292,6 +292,62 @@ class Test_WooCommerce_Reports extends \WP_UnitTestCase {
 		$this->assertSame( array(), Redemption::account_actions( array(), wc_get_order( $order->get_id() ) ) );
 	}
 
+	public function test_a_post_racing_another_cannot_pass_the_quantity(): void {
+		list( $order, $item_id ) = $this->order();
+		$query                   = $this->form_query( $order, $item_id );
+		// This request has read the item (0 created) when another one counts the last report in the database.
+		wc_get_order( $order->get_id() )->get_item( $item_id )->get_meta( Redemption::META_CREATED );
+		global $wpdb;
+		$wpdb->insert(
+			$wpdb->prefix . 'woocommerce_order_itemmeta',
+			array(
+				'order_item_id' => $item_id,
+				'meta_key'      => Redemption::META_CREATED, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Test fixture.
+				'meta_value'    => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Test fixture.
+			)
+		);
+
+		$this->assertSame( 303, $this->redeem( $query )->get_status() );
+		$this->assertSame( 0, $this->sent, 'The second post makes no report.' );
+		$this->assertSame( 1, $this->created( $item_id ) );
+	}
+
+	public function test_giving_back_never_drops_below_zero(): void {
+		list( $order, $item_id ) = $this->order();
+		wc_add_order_item_meta( $item_id, Redemption::META_CREATED, '0', true );
+
+		Redemption::release( Redemption::binding( $order->get_id(), $item_id ) );
+
+		$this->assertSame( 0, $this->created( $item_id ) );
+	}
+
+	public function test_the_buyer_keeps_the_report_they_bought_when_the_product_changes_or_goes(): void {
+		$product = $this->product();
+		$order   = wc_create_order();
+		$item    = new \WC_Order_Item_Product();
+		$item->set_product( $product );
+		$item->set_quantity( 2 );
+		do_action( 'woocommerce_checkout_create_order_line_item', $item, 'cart-key', array(), $order );
+		$order->add_item( $item );
+		$order->calculate_totals();
+		$order->set_status( 'processing' );
+		$order->save();
+		$item_id = $item->get_id();
+
+		$product->update_meta_data( ReportProduct::META_REPORT, 'kundli' );
+		$product->update_meta_data( ReportProduct::META_FORMAT, 'html' );
+		$product->save();
+		$query = $this->form_query( $order, $item_id );
+		$this->assertStringContainsString( 'id="roxyapi-form-generateNatalReport"', $this->page( $order, $this->token( $order, $item_id ) ) );
+		$this->assertSame( 'pdf', $query['format'] );
+		$this->assertSame( 200, $this->redeem( $query )->get_status(), 'An edited product still delivers what was sold.' );
+
+		$product->delete( true );
+		$query = $this->form_query( wc_get_order( $order->get_id() ), $item_id );
+		$this->assertSame( 200, $this->redeem( $query )->get_status(), 'A deleted product still delivers what was sold.' );
+		$this->assertSame( 2, $this->created( $item_id ) );
+	}
+
 	public function test_a_failed_report_gives_its_count_back(): void {
 		list( $order, $item_id ) = $this->order();
 		$query                   = $this->form_query( $order, $item_id );

@@ -107,8 +107,17 @@ class ReportProduct {
 		if ( ! $product instanceof WC_Product || ! $product->is_type( 'simple' ) || $product->get_meta( self::META_ENABLED ) !== 'yes' ) {
 			return null;
 		}
-		$report = (string) $product->get_meta( self::META_REPORT );
-		$format = (string) $product->get_meta( self::META_FORMAT );
+		return self::sellable( (string) $product->get_meta( self::META_REPORT ), (string) $product->get_meta( self::META_FORMAT ) );
+	}
+
+	/**
+	 * A report and format this version can deliver, or null.
+	 *
+	 * @param string $report Report id.
+	 * @param string $format Format.
+	 * @return array{report: string, format: string}|null
+	 */
+	public static function sellable( string $report, string $format ): ?array {
 		return isset( Reports::templates()[ $report ] ) && in_array( $format, Reports::FORMATS, true )
 			? array(
 				'report' => $report,

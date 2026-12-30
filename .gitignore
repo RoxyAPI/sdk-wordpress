@@ -29,3 +29,6 @@ MAINTAINER-*.md
 AUDIT-*.md
 todo.md
 /docs/
+
+# Local secrets (ROXYAPI_TEST_KEY for check:readings).
+.env

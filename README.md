@@ -23,7 +23,7 @@ Interactive forms for your visitors. Gutenberg blocks for your editor. Shortcode
 - **Auto generated shortcodes** for the long tail. Every endpoint in the RoxyAPI OpenAPI spec is reachable from a shortcode.
 - **Form mode on every reading a visitor can fill in.** Let visitors submit their own sign, name, birth date, or question and render a personalized reading.
 - **Branded reports.** `[roxy_report report="natal"]` lets a visitor download a finished PDF under your name and logo, in the palette and font of your readings.
-- **Sell reports in WooCommerce.** Tick Sell a report on a simple product: once the order is paid, the buyer gets a Get your report link on the thank-you page, in the order email and under My Account, enters their birth details and downloads the report, once per unit bought. Refunded and cancelled orders stop redeeming. Nothing is stored beyond a count on the order item.
+- **Sell reports in WooCommerce.** Tick Sell a report on a simple product: once the order is paid, the buyer gets a Get your report link on the thank-you page, in the order email and under My Account, enters their birth details and downloads the report, once per unit bought. Refunded and cancelled orders stop redeeming. The order item keeps only what was sold and a count; birth details and the report are never stored.
 - **Zero client side secrets.** All calls run in PHP. The API key never reaches the browser.
 
 ## Ship this weekend

@@ -9,8 +9,8 @@
  * That page renders the report's visitor form, which posts to `ReportRoute`
  * under an order item placement, the way `[roxy_report]` posts under a post
  * placement. An item redeems as many times as its quantity, less any refunded.
- * The only thing stored is a count on the order item: birth details and the
- * document live for the length of the request, as on every report.
+ * The order item keeps only what was sold and a count: birth details and
+ * the document live for the length of the request, as on every report.
  *
  * @package RoxyAPI
  */
@@ -23,8 +23,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use RoxyAPI\Api\ReportRoute;
+use WC_Cache_Helper;
 use WC_Order;
 use WC_Order_Item_Product;
+use WC_Order_Item_Product_Data_Store;
 
 class Redemption {
 
@@ -39,6 +41,7 @@ class Redemption {
 
 	public static function register(): void {
 		add_action( 'before_woocommerce_init', array( self::class, 'declare_compatibility' ) );
+		add_action( 'woocommerce_checkout_create_order_line_item', array( self::class, 'snapshot' ), 10, 4 );
 		add_action( 'woocommerce_order_details_after_order_table', array( self::class, 'order_page' ) );
 		add_action( 'woocommerce_email_after_order_table', array( self::class, 'email' ), 10, 3 );
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( self::class, 'account_actions' ), 10, 2 );
@@ -60,7 +63,7 @@ class Redemption {
 	public static function items( WC_Order $order ): array {
 		$out = array();
 		foreach ( $order->get_items() as $item_id => $item ) {
-			$sells = $item instanceof WC_Order_Item_Product ? ReportProduct::report_for( $item->get_product() ) : null;
+			$sells = $item instanceof WC_Order_Item_Product ? self::sold( $item ) : null;
 			if ( $sells !== null && $item instanceof WC_Order_Item_Product ) {
 				$out[ (int) $item_id ] = $sells + array(
 					'item' => $item,
@@ -69,6 +72,39 @@ class Redemption {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Keep what the buyer paid for on the line item, so editing or deleting
+	 * the product later never changes or strands it. Classic checkout fires
+	 * this from `WC_Checkout::create_order_line_items()`, and the block
+	 * checkout (Store API) calls that same method.
+	 *
+	 * @param mixed $item          The new line item, saved with the order.
+	 * @param mixed $cart_item_key Cart key.
+	 * @param mixed $values        Cart item.
+	 * @param mixed $order         The order.
+	 */
+	public static function snapshot( $item, $cart_item_key, $values, $order ): void {
+		$sells = $item instanceof WC_Order_Item_Product ? ReportProduct::report_for( $item->get_product() ) : null;
+		if ( $sells !== null ) {
+			$item->add_meta_data( ReportProduct::META_REPORT, $sells['report'], true );
+			$item->add_meta_data( ReportProduct::META_FORMAT, $sells['format'], true );
+		}
+	}
+
+	/**
+	 * The report an item sold: its checkout snapshot, else (an order made
+	 * without checkout, or before the snapshot existed) what the product sells now.
+	 *
+	 * @param WC_Order_Item_Product $item A line item.
+	 * @return array{report: string, format: string}|null
+	 */
+	public static function sold( WC_Order_Item_Product $item ): ?array {
+		$report = (string) $item->get_meta( ReportProduct::META_REPORT );
+		return $report !== ''
+			? ReportProduct::sellable( $report, (string) $item->get_meta( ReportProduct::META_FORMAT ) )
+			: ReportProduct::report_for( $item->get_product() );
 	}
 
 	/**
@@ -262,8 +298,7 @@ class Redemption {
 		if ( $found === null || ! $found['order']->is_paid() || self::left( $found['order'], $found['item'] ) === 0 ) {
 			return null;
 		}
-		$sells = ReportProduct::report_for( $found['item']->get_product() );
-		return $sells === array(
+		return self::sold( $found['item'] ) === array(
 			'report' => $report,
 			'format' => $format,
 		) ? $found : null;
@@ -304,8 +339,8 @@ class Redemption {
 	/**
 	 * Count one report against the item before the API is called, so a second
 	 * post finds it spent; `release()` gives it back when no document came.
-	 * Two posts landing in the same instant can both pass: the count is one
-	 * meta value, written through the item API rather than a locked query.
+	 * One conditional UPDATE does the check and the count together, so two
+	 * posts landing in the same instant cannot both pass.
 	 *
 	 * @param string $binding `order.{order id}.{item id}`.
 	 * @param string $report  Report id.
@@ -317,9 +352,10 @@ class Redemption {
 		if ( $found === null ) {
 			return false;
 		}
-		$found['item']->update_meta_data( self::META_CREATED, (string) ( (int) $found['item']->get_meta( self::META_CREATED ) + 1 ) );
-		$found['item']->save();
-		return true;
+		$item  = $found['item'];
+		$limit = (int) $item->get_quantity() - absint( $found['order']->get_qty_refunded_for_item( $item->get_id() ) );
+		add_metadata( 'order_item', $item->get_id(), self::META_CREATED, '0', true );
+		return $limit > 0 && self::count( $item, $limit );
 	}
 
 	/**
@@ -330,8 +366,30 @@ class Redemption {
 	public static function release( string $binding ): void {
 		$found = self::lookup( $binding );
 		if ( $found !== null ) {
-			$found['item']->update_meta_data( self::META_CREATED, (string) max( 0, (int) $found['item']->get_meta( self::META_CREATED ) - 1 ) );
-			$found['item']->save();
+			self::count( $found['item'], 0 );
 		}
+	}
+
+	/**
+	 * Move an item's report count in one guarded UPDATE, then drop the caches
+	 * WooCommerce drops when it saves an item and its meta, so the next read
+	 * sees it. Item meta stays in this table under High-Performance Order
+	 * Storage, which moves orders and not their items.
+	 *
+	 * @param WC_Order_Item_Product $item  The item.
+	 * @param int                   $limit Up to this many when counting one; 0 gives one back.
+	 * @return bool Whether the count moved.
+	 */
+	private static function count( WC_Order_Item_Product $item, int $limit ): bool {
+		global $wpdb;
+		$item_id = $item->get_id();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The check and the write must be one statement or two posts both pass; the cache is cleared below.
+		$moved = $limit > 0
+			? $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value + 1 WHERE order_item_id = %d AND meta_key = %s AND meta_value + 0 < %d", $item_id, self::META_CREATED, $limit ) )
+			: $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}woocommerce_order_itemmeta SET meta_value = meta_value - 1 WHERE order_item_id = %d AND meta_key = %s AND meta_value + 0 > 0", $item_id, self::META_CREATED ) );
+		// phpcs:enable
+		( new WC_Order_Item_Product_Data_Store() )->clear_cache( $item );
+		WC_Cache_Helper::invalidate_cache_group( 'object_' . $item_id );
+		return $moved === 1;
 	}
 }
