@@ -47,11 +47,21 @@ Every chart is calculated by Roxy Ephemeris and verified against NASA JPL Horizo
 
 Every reading works the moment you activate the plugin, with no account. A free daily allowance covers casual traffic so you can build and preview complete pages at no cost. When you are ready for production, add a RoxyAPI API key and the daily limit is removed. There is no separate paid plugin and no locked reading types: the same blocks and shortcodes cover every domain whether or not a key is set. A key simply lifts the daily cap, covers production traffic, and keeps all 18+ domains live under one key. Pick a plan at https://roxyapi.com/pricing.
 
+**Sell astrology reports in your WooCommerce shop**
+
+RoxyAPI turns a reading into a product. Tick Sell a report on a WooCommerce product, choose the report and how it arrives, set your price, and the plugin delivers it after payment. WooCommerce and RoxyAPI are all you need: no other plugin, no files to upload.
+
+* Nine reports to sell: natal chart, synastry, kundli, kundli matching, yearly forecast, Human Design, BaZi, numerology and tarot
+* Delivered as a PDF download or a page in the browser, under your brand name, logo, colours and typeface
+* After payment the buyer sees Get your report on the thank-you page, in the order email and under My Account, enters their birth details and receives the report
+* One report for each one bought. A refund or cancellation closes the link
+* Works with the classic and block checkout and with WooCommerce High-Performance Order Storage
+* Your site keeps only what was sold and a count. Birth details and documents are never stored
+
 **Also built in:**
 
 * Gutenberg blocks and shortcodes for every reading, plus a visitor form mode for interactive inputs like birth details
 * Branded reports: a visitor fills in their details and downloads a finished PDF under your name, logo, colours and typeface
-* Sell a branded report in your WooCommerce shop: the buyer pays, enters their birth details and downloads it, with no other plugin
 * Pythagorean numerology, full 78 card tarot, and a 2,200+ entry dream symbol dictionary
 * Interactive SVG charts and cards that follow your light or dark theme automatically
 * Readings in English, German, Hindi, Spanish, Turkish, Portuguese, French, and Russian, following the site language or one setting
@@ -215,11 +225,15 @@ Register it with `10, 2` instead and the callback also receives the connecting a
 
 Yes, and you do not need a separate integration. Place any RoxyAPI shortcode or block on a page, then gate that page with a membership or paywall plugin such as Paid Memberships Pro, Restrict Content, or WP-Members, or sell access as a WooCommerce product through a memberships add-on. Members and buyers who reach the page see the reading; everyone else sees your paywall. Because the chart renders exactly where you place the shortcode, you decide what stays free, like a teaser daily horoscope, and what is paid, like a full natal chart, a compatibility score, or a Vedic kundli. RoxyAPI keeps no birth data, so your client list and their details stay entirely yours.
 
-To sell a branded report, install WooCommerce, add a product, open its RoxyAPI report tab and tick Sell a report. Once a buyer pays, their thank-you page, order email and account show Get your report. They enter their birth details and download the report under your name, one for each they bought. A refund or cancellation closes the link, and your site keeps neither their details nor the document.
+To sell a finished report instead of access to a page, see the WooCommerce answer below.
+
+= Can I sell astrology reports with WooCommerce? =
+
+Yes. Install WooCommerce, add a simple product, open its RoxyAPI report tab, tick Sell a report, then pick the report (natal chart, synastry, kundli, kundli matching, yearly forecast, Human Design, BaZi, numerology or tarot) and the delivery (PDF download or a page in the browser). Tick Virtual too, since nothing ships. Once a buyer pays, their thank-you page, order email and account show Get your report. They enter their birth details and receive the report under your name, one for each they bought. A refund or cancellation closes the link. A buyer who paid at checkout keeps the report they bought even if you later edit or delete the product. Your site keeps neither their details nor the document.
 
 = Can visitors download a branded report? =
 
-Yes. Place `[roxy_report report="natal"]` or the Branded report block on a page. Your visitor fills in their details and downloads a finished PDF with your brand name, logo and footer, set once under RoxyAPI, Reports, in the palette and font of your readings. Until you set them, a report carries your site title, site logo and site address. To sell it, tick Sell a report on a WooCommerce product, and each buyer downloads their report after paying. The report is built when the visitor asks for it, and your site keeps neither their details nor the document.
+Yes. Place `[roxy_report report="natal"]` or the Branded report block on a page. Your visitor fills in their details and downloads a finished PDF with your brand name, logo and footer, set once under RoxyAPI, Reports, in the palette and font of your readings. Until you set them, a report carries your site title, site logo and site address. To sell it, tick Sell a report on a WooCommerce product. The report is built when the visitor asks for it, and your site keeps neither their details nor the document.
 
 = Is the API key safe? =
 
