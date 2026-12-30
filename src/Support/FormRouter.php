@@ -381,22 +381,9 @@ class FormRouter {
 				$value = sanitize_text_field( $raw );
 				return preg_match( '/^\d{2}:\d{2}(:\d{2})?$/', $value ) === 1 ? $value : '';
 			case 'number':
-				if ( $raw === '' || ! is_numeric( $raw ) ) {
-					return '';
-				}
-				$f = (float) $raw;
-				if ( isset( $field['min'] ) && $f < (float) $field['min'] ) {
-					return '';
-				}
-				if ( isset( $field['max'] ) && $f > (float) $field['max'] ) {
-					return '';
-				}
-				return $f;
+				return is_numeric( $raw ) && self::within( (float) $raw, $field ) ? (float) $raw : '';
 			case 'integer':
-				if ( $raw === '' || ! is_numeric( $raw ) ) {
-					return '';
-				}
-				return (int) $raw;
+				return preg_match( '/^-?\d+$/', trim( $raw ) ) === 1 && self::within( (float) $raw, $field ) ? (int) $raw : '';
 			case 'timezone':
 				$value = sanitize_text_field( $raw );
 				if ( in_array( $value, \DateTimeZone::listIdentifiers(), true ) ) {
@@ -411,6 +398,16 @@ class FormRouter {
 			default:
 				return sanitize_text_field( $raw );
 		}
+	}
+
+	/**
+	 * Whether a posted number sits inside the field's `min` and `max`.
+	 *
+	 * @param float               $value Posted value.
+	 * @param array<string,mixed> $field Field spec.
+	 */
+	private static function within( float $value, array $field ): bool {
+		return ! ( isset( $field['min'] ) && $value < (float) $field['min'] ) && ! ( isset( $field['max'] ) && $value > (float) $field['max'] );
 	}
 
 	/**

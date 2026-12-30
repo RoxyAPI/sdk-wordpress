@@ -119,6 +119,27 @@ class Test_Form_Router extends \WP_UnitTestCase {
 		return is_array( $data ) && empty( $data['expired'] ) ? $data : null;
 	}
 
+	public function test_an_integer_outside_its_range_or_not_whole_is_refused(): void {
+		$person = static fn( $month ) => array(
+			'fullName' => 'Jane Doe',
+			'year'     => '1990',
+			'month'    => $month,
+			'day'      => '4',
+		);
+		$form   = \RoxyAPI\Generated\Forms\CalculateNumCompatibilityForm::class;
+		$post   = static fn( $month ) => array(
+			'person1' => $person( $month ),
+			'person2' => $person( '5' ),
+		);
+
+		$this->assertSame( 7, FormRouter::prepare( $form, $post( '7' ) )['body']['person1']['month'] );
+		foreach ( array( '99', '0', '1.5', '7e0', ' ' ) as $month ) {
+			$prepared = FormRouter::prepare( $form, $post( $month ) );
+			$this->assertArrayHasKey( 'validation_errors', $prepared, $month );
+			$this->assertArrayNotHasKey( 'body', $prepared, $month );
+		}
+	}
+
 	public function test_missing_form_id_is_a_noop(): void {
 		$this->dispatch( array() );
 		$this->assertNull( $this->redirect_url );
