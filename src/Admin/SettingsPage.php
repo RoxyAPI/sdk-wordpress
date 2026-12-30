@@ -18,26 +18,8 @@ use RoxyAPI\Support\Templates;
 class SettingsPage {
 
 	public const PAGE_SLUG    = 'roxyapi';
-	public const OPTION_NAME  = 'roxyapi_settings';
 	public const OPTION_GROUP = 'roxyapi';
 	public const HELP_SLUG    = 'roxyapi-help';
-
-	public static function register(): void {
-		add_action( 'admin_menu', array( self::class, 'add_menu' ) );
-		// register_setting must fire on both admin_init and rest_api_init so the
-		// option is recognised in both contexts. add_settings_section / field()
-		// are admin-only and must NOT run during REST requests; calling them
-		// there fatals because wp-admin/includes/template.php is not loaded.
-		add_action( 'admin_init', array( self::class, 'register_setting' ) );
-		add_action( 'rest_api_init', array( self::class, 'register_setting' ) );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-		// Clear the response cache whenever the stored key changes. Cached reads
-		// are keyed only by endpoint plus args, not by auth state, so a free-tier
-		// or wrong-key response would otherwise keep serving after the owner
-		// connects or rotates a key until each transient expires.
-		add_action( 'add_option_' . self::OPTION_NAME, array( self::class, 'flush_cache_on_key_added' ), 10, 2 );
-		add_action( 'update_option_' . self::OPTION_NAME, array( self::class, 'flush_cache_on_key_changed' ), 10, 2 );
-	}
 
 	/**
 	 * Flush the response cache the first time settings are saved with a key present. `add_option` fires instead of `update_option` when the option row did not exist yet, which is exactly the fresh-site case where the owner rendered free-tier shortcodes before connecting a key.
@@ -151,7 +133,7 @@ class SettingsPage {
 	public static function register_setting(): void {
 		register_setting(
 			self::OPTION_GROUP,
-			self::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'type'              => 'object',
 				'sanitize_callback' => array( SettingsFields::class, 'sanitize' ),
@@ -198,11 +180,11 @@ class SettingsPage {
 		// The string carries OUR text domain even though core ships the same one:
 		// borrowing `default` would leave it untranslated the day core reworded it.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag, set by options.php on its own redirect after it has verified the nonce.
-		if ( isset( $_GET['settings-updated'] ) && count( get_settings_errors( self::OPTION_NAME ) ) === 0 ) {
-			add_settings_error( self::OPTION_NAME, 'roxyapi_settings_updated', __( 'Settings saved.', 'roxyapi' ), 'success' );
+		if ( isset( $_GET['settings-updated'] ) && count( get_settings_errors( SettingsSchema::OPTION_NAME ) ) === 0 ) {
+			add_settings_error( SettingsSchema::OPTION_NAME, 'roxyapi_settings_updated', __( 'Settings saved.', 'roxyapi' ), 'success' );
 		}
 
-		settings_errors( self::OPTION_NAME );
+		settings_errors( SettingsSchema::OPTION_NAME );
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab selector on a manage_options page.
 		$active_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'connect';

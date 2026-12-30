@@ -27,7 +27,7 @@
 
 namespace RoxyAPI\Tests;
 
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 use RoxyAPI\Generated\Shortcodes\GetMonthlyTropicalEphemeris;
 use RoxyAPI\Shortcodes\Registrar;
@@ -46,7 +46,7 @@ class Test_Painted_Surfaces extends Mock_Http_TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 
 		$listed        = $this->listed();
@@ -58,11 +58,11 @@ class Test_Painted_Surfaces extends Mock_Http_TestCase {
 		// The pager rides `do_shortcode_tag`, so it only appears in rendered
 		// output once the filters are attached. It is also the container this
 		// whole check exists for, so a sweep that never sees it is worthless.
-		EphemerisNav::register();
+		\RoxyAPI\Plugin::add_hooks( EphemerisNav::class );
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		parent::tearDown();
 	}
@@ -159,7 +159,7 @@ class Test_Painted_Surfaces extends Mock_Http_TestCase {
 	 */
 	public function test_a_rendered_reading_and_its_trailing_block(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'disclaimer_show'  => 1,
 				'attribution_show' => 1,

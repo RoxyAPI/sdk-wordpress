@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T18:52:08+00:00\n"
+"PO-Revision-Date: 2026-12-30T20:07:29+00:00\n"
 "POT-Creation-Date: 2026-08-09T20:56:28+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: RoxyAPI\n"
@@ -29,8 +29,7 @@ msgid "Add Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng 
 msgstr "किसी भी WordPress पोस्ट, पेज या विजेट में ज्योतिष, वैदिक ज्योतिष, फोरकास्ट, ह्यूमन डिज़ाइन, चीनी ज्योतिष और फेंग शुई रीडिंग जोड़ें, Gutenberg ब्लॉक और शॉर्टकोड के रूप में। एक की पर 18 से अधिक क्षेत्र, आपकी साइट की भाषा में रीडिंग, और NASA JPL Horizons एफ़ेमेरिस से सत्यापित चार्ट।"
 
 #. Author of the plugin
-#: roxyapi.php:9
-#: src/Admin/Notice.php:106
+#: roxyapi.php:11
 #: src/Admin/SettingsPage.php:79
 #: src/Admin/SettingsPage.php:80
 #: src/Blocks/Category.php:36
@@ -39,7 +38,7 @@ msgid "RoxyAPI"
 msgstr "RoxyAPI"
 
 #. Author URI of the plugin
-#: roxyapi.php:10
+#: roxyapi.php:12
 msgid "https://roxyapi.com"
 msgstr ""
 
@@ -105,7 +104,7 @@ msgid "Testing..."
 msgstr "जांच हो रही है..."
 
 #: src/Admin/Assets.php:57
-#: src/Api/TestKeyRoute.php:83
+#: src/Api/TestKeyRoute.php:85
 msgid "Connected."
 msgstr "कनेक्ट हो गया।"
 
@@ -126,18 +125,18 @@ msgid "Connection test failed. Try again in a moment."
 msgstr "कनेक्शन जांच विफल रही। कुछ देर बाद फिर कोशिश करें।"
 
 #: src/Admin/Assets.php:62
-#: src/Admin/ShortcodesPage.php:114
+#: src/Admin/ShortcodesPage.php:106
 msgid "Copied"
 msgstr "कॉपी हो गया"
 
 #: src/Admin/Assets.php:63
-#: src/Admin/ShortcodesPage.php:115
+#: src/Admin/ShortcodesPage.php:107
 msgid "Copy failed"
 msgstr "कॉपी विफल रही"
 
 #: src/Admin/Assets.php:64
 #: src/Admin/DashboardWidget.php:132
-#: src/Admin/ShortcodesPage.php:116
+#: src/Admin/ShortcodesPage.php:108
 #: templates/admin-quick-start.php:37
 #: templates/admin-shortcodes.php:143
 msgid "Copy"
@@ -208,19 +207,11 @@ msgstr "चलाएँ"
 msgid "Click Run above to render this shortcode live."
 msgstr "इस शॉर्टकोड को लाइव दिखाने के लिए ऊपर \"चलाएँ\" पर क्लिक करें।"
 
-#: src/Admin/Notice.php:107
-msgid "is installed but not yet connected."
-msgstr "स्थापित है, लेकिन अभी कनेक्ट नहीं हुआ है।"
-
-#: src/Admin/Notice.php:109
-msgid "Add your API key"
-msgstr "अपनी API कुंजी जोड़ें"
-
-#: src/Admin/Notice.php:189
+#: src/Admin/Notice.php:56
 msgid "RoxyAPI has used up its free daily allowance for now, so readings will return shortly. To keep every reading live without interruption,"
 msgstr "RoxyAPI का निःशुल्क दैनिक कोटा फिलहाल समाप्त हो गया है, इसलिए रीडिंग जल्द ही वापस आ जाएँगी। हर रीडिंग को बिना रुकावट लाइव रखने के लिए,"
 
-#: src/Admin/Notice.php:194
+#: src/Admin/Notice.php:61
 msgid "add your API key"
 msgstr "अपनी API कुंजी जोड़ें"
 
@@ -700,12 +691,12 @@ msgstr "उन्नत"
 msgid "Settings saved."
 msgstr "सेटिंग्स सहेज ली गईं।"
 
-#: src/Admin/ShortcodesPage.php:117
+#: src/Admin/ShortcodesPage.php:109
 #: templates/admin-shortcodes.php:166
 msgid "No shortcodes match. Try a different domain or clear the search."
 msgstr "कोई शॉर्टकोड मेल नहीं खाता। कोई अलग डोमेन आज़माएँ या खोज हटाएँ।"
 
-#: src/Admin/ShortcodesPage.php:118
+#: src/Admin/ShortcodesPage.php:110
 #: templates/admin-shortcodes.php:53
 #: templates/admin-shortcodes.php:60
 msgid "Search shortcodes"
@@ -833,63 +824,41 @@ msgid "The reading service is temporarily unavailable. Please try again in a few
 msgstr "विश्लेषण सेवा अभी अस्थायी रूप से उपलब्ध नहीं है। कृपया कुछ मिनट बाद फिर कोशिश करें।"
 
 #: src/Api/Client.php:275
-#: src/Api/ReportRoute.php:237
+#: src/Api/ReportRoute.php:250
 msgid "This reading could not be loaded right now. Please try again."
 msgstr "यह विश्लेषण अभी लोड नहीं हो सका। कृपया फिर कोशिश करें।"
 
-#: src/Api/GeocodeRoute.php:87
-#: src/Api/SearchRoute.php:101
+#: src/Api/GeocodeRoute.php:92
 msgid "Query is too short."
 msgstr "क्वेरी बहुत छोटी है।"
 
-#: src/Api/GeocodeRoute.php:90
-#: src/Api/SearchRoute.php:104
+#: src/Api/GeocodeRoute.php:95
 msgid "Query is too long."
 msgstr "क्वेरी बहुत लंबी है।"
 
-#: src/Api/GeocodeRoute.php:94
+#: src/Api/GeocodeRoute.php:124
 msgid "Too many city lookups. Try again shortly."
 msgstr "बहुत ज़्यादा शहर खोजे गए। थोड़ी देर बाद फिर कोशिश करें।"
 
-#: src/Api/GeocodeRoute.php:110
-#: src/Api/SearchRoute.php:113
-#: src/Api/SearchRoute.php:119
+#: src/Api/GeocodeRoute.php:132
+#: src/Api/SearchRoute.php:101
+#: src/Api/SearchRoute.php:107
 msgid "Search is temporarily unavailable."
 msgstr "खोज अभी अस्थायी रूप से उपलब्ध नहीं है।"
 
-#: src/Api/ReportRoute.php:182
-#: src/Support/FormRouter.php:74
-msgid "Could not verify the form. Reload the page and try again."
-msgstr "फ़ॉर्म सत्यापित नहीं हो सका। पेज दोबारा लोड करें और फिर से प्रयास करें।"
-
-#: src/Api/ReportRoute.php:185
-#: src/Support/FormRouter.php:82
-msgid "Too many submissions. Please wait a minute and try again."
-msgstr "बहुत अधिक अनुरोध। कृपया एक मिनट प्रतीक्षा करें और फिर से प्रयास करें।"
-
-#: src/Api/ReportRoute.php:188
-#: src/Support/FormRouter.php:96
-msgid "Please confirm consent before submitting."
-msgstr "भेजने से पहले कृपया सहमति की पुष्टि करें।"
-
-#: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:210
-msgid "All reports for this purchase have been created."
-msgstr "इस खरीद की सभी रिपोर्ट बन चुकी हैं।"
-
-#: src/Api/SearchRoute.php:107
+#: src/Api/SearchRoute.php:95
 msgid "Too many searches. Try again shortly."
 msgstr "बहुत ज़्यादा खोजें की गईं। थोड़ी देर बाद फिर कोशिश करें।"
 
-#: src/Api/TestKeyRoute.php:52
+#: src/Api/TestKeyRoute.php:54
 msgid "No API key configured."
 msgstr "कोई API कुंजी कॉन्फ़िगर नहीं है।"
 
-#: src/Api/TestKeyRoute.php:64
+#: src/Api/TestKeyRoute.php:66
 msgid "Too many connection tests. Try again in an hour."
 msgstr "बहुत ज़्यादा कनेक्शन जांच हो चुकी हैं। एक घंटे बाद फिर कोशिश करें।"
 
-#: src/Blocks/Bindings.php:44
+#: src/Blocks/Bindings.php:41
 msgid "RoxyAPI Daily Horoscope"
 msgstr "RoxyAPI दैनिक राशिफल"
 
@@ -3239,8 +3208,8 @@ msgid "The number attribute is required. Example: %s"
 msgstr "number विशेषता आवश्यक है। उदाहरण: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Biorhythm.php:62
-#: src/Generated/Heroes/Biorhythm.php:97
+#: src/Generated/Heroes/Biorhythm.php:64
+#: src/Generated/Heroes/Biorhythm.php:100
 #: src/Generated/Heroes/LifePath.php:61
 #: src/Generated/Heroes/LifePath.php:96
 #, php-format
@@ -3248,10 +3217,10 @@ msgid "The birth_date attribute is required. Example: %s"
 msgstr "birth_date विशेषता आवश्यक है। उदाहरण: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Bodygraph.php:65
-#: src/Generated/Heroes/Bodygraph.php:102
-#: src/Generated/Heroes/NatalChart.php:65
-#: src/Generated/Heroes/NatalChart.php:102
+#: src/Generated/Heroes/Bodygraph.php:67
+#: src/Generated/Heroes/Bodygraph.php:105
+#: src/Generated/Heroes/NatalChart.php:67
+#: src/Generated/Heroes/NatalChart.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to UTC; pass an IANA name or decimal hours for accuracy). Example: %s"
 msgstr "birth_date, birth_time, lat और lon विशेषताएँ आवश्यक हैं (tz का डिफ़ॉल्ट UTC है; सटीकता के लिए IANA नाम या दशमलव घंटे दें)। उदाहरण: %s"
@@ -3264,17 +3233,17 @@ msgid "The sign attribute is required. Example: %s"
 msgstr "sign विशेषता आवश्यक है। उदाहरण: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/KpChart.php:65
-#: src/Generated/Heroes/KpChart.php:102
-#: src/Generated/Heroes/MangalDosha.php:65
-#: src/Generated/Heroes/MangalDosha.php:102
+#: src/Generated/Heroes/KpChart.php:67
+#: src/Generated/Heroes/KpChart.php:105
+#: src/Generated/Heroes/MangalDosha.php:67
+#: src/Generated/Heroes/MangalDosha.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "birth_date, birth_time, lat और lon विशेषताएँ आवश्यक हैं (tz का डिफ़ॉल्ट 5.5 IST है)। उदाहरण: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Kundli.php:65
-#: src/Generated/Heroes/Kundli.php:102
+#: src/Generated/Heroes/Kundli.php:67
+#: src/Generated/Heroes/Kundli.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST; pass an IANA name like Asia/Kolkata for DST-correct results). Example: %s"
 msgstr "birth_date, birth_time, lat और lon विशेषताएँ आवश्यक हैं (tz का डिफ़ॉल्ट 5.5 IST है; डेलाइट सेविंग के अनुसार सही परिणामों के लिए Asia/Kolkata जैसा IANA नाम दें)। उदाहरण: %s"
@@ -3376,35 +3345,39 @@ msgid "The name and birth_date attributes are required. Example: %s"
 msgstr "name और birth_date विशेषताएँ आवश्यक हैं। उदाहरण: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Panchang.php:64
-#: src/Generated/Heroes/Panchang.php:99
+#: src/Generated/Heroes/Panchang.php:66
+#: src/Generated/Heroes/Panchang.php:102
 #, php-format
 msgid "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "date, lat और lon विशेषताएँ आवश्यक हैं (tz का डिफ़ॉल्ट 5.5 IST है)। उदाहरण: %s"
 
-#: src/Plugin.php:264
+#: src/Plugin.php:266
 msgid "Searching cities…"
 msgstr "शहर खोजे जा रहे हैं…"
 
-#: src/Plugin.php:265
+#: src/Plugin.php:267
 msgid "No matching cities. Try a different spelling."
 msgstr "कोई मिलता शहर नहीं मिला। वर्तनी बदलकर पुनः प्रयास करें।"
 
-#: src/Plugin.php:266
+#: src/Plugin.php:268
 msgid "City selected."
 msgstr "शहर चुना गया।"
 
-#: src/Plugin.php:267
+#: src/Plugin.php:269
 msgid "City search is unavailable right now. Please try again in a moment."
 msgstr "शहर खोज अभी उपलब्ध नहीं है। कृपया थोड़ी देर में फिर से प्रयास करें।"
 
-#: src/Shortcodes/Horoscope.php:106
+#: src/Shortcodes/Horoscope.php:107
 msgid "Security check failed. Please reload the page and try again."
 msgstr "सुरक्षा जाँच विफल रही। कृपया पृष्ठ फिर से लोड करके प्रयास करें।"
 
-#: src/Shortcodes/Horoscope.php:109
+#: src/Shortcodes/Horoscope.php:110
 msgid "Too many requests. Please try again in an hour."
 msgstr "बहुत अधिक अनुरोध हुए। कृपया एक घंटे बाद पुनः प्रयास करें।"
+
+#: src/Shortcodes/Registrar.php:106
+msgid "This reading is missing from the plugin files. Update or reinstall RoxyAPI to restore it."
+msgstr "यह विश्लेषण प्लगइन फ़ाइलों में नहीं मिला। इसे वापस लाने के लिए RoxyAPI को अपडेट करें या दोबारा इंस्टॉल करें।"
 
 #: src/Support/Attribution.php:209
 msgid "Spiritual data by RoxyAPI"
@@ -3420,19 +3393,19 @@ msgstr "RoxyAPI द्वारा %s डेटा"
 msgid "For entertainment purposes only. Not a substitute for medical, legal, or financial advice."
 msgstr "केवल मनोरंजन के लिए। यह चिकित्सा, कानूनी या वित्तीय सलाह का विकल्प नहीं है।"
 
-#: src/Support/EphemerisNav.php:252
+#: src/Support/EphemerisNav.php:263
 msgid "Ephemeris month"
 msgstr "एफ़ेमेरिस माह"
 
-#: src/Support/EphemerisNav.php:254
+#: src/Support/EphemerisNav.php:265
 msgid "Previous month"
 msgstr "पिछला माह"
 
-#: src/Support/EphemerisNav.php:256
+#: src/Support/EphemerisNav.php:267
 msgid "Next month"
 msgstr "अगला माह"
 
-#: src/Support/EphemerisNav.php:292
+#: src/Support/EphemerisNav.php:303
 #: blocks/generated/calculate-bridge-numbers/index.js:25
 #: blocks/generated/calculate-maturity/index.js:39
 #: blocks/generated/calculate-personal-day/index.js:11
@@ -3456,7 +3429,7 @@ msgstr "अगला माह"
 msgid "Month"
 msgstr "महीना"
 
-#: src/Support/EphemerisNav.php:300
+#: src/Support/EphemerisNav.php:311
 #: blocks/generated/calculate-annual-forecast/index.js:70
 #: blocks/generated/calculate-bridge-numbers/index.js:18
 #: blocks/generated/calculate-maturity/index.js:32
@@ -3486,7 +3459,7 @@ msgstr "महीना"
 msgid "Year"
 msgstr "वर्ष"
 
-#: src/Support/EphemerisNav.php:309
+#: src/Support/EphemerisNav.php:320
 msgid "Show month"
 msgstr "माह दिखाएँ"
 
@@ -3513,8 +3486,8 @@ msgstr "शहर का नाम लिखना शुरू करें"
 
 #. translators: %s: field label
 #: src/Support/FormRenderer.php:406
-#: src/Support/FormRouter.php:435
-#: src/Support/FormRouter.php:449
+#: src/Support/FormRouter.php:455
+#: src/Support/FormRouter.php:469
 #, php-format
 msgid "%s is required."
 msgstr "%s आवश्यक है।"
@@ -3544,22 +3517,39 @@ msgstr "खोज अभी उपलब्ध नहीं है। कृप�
 msgid "I consent to sending my inputs to generate this reading. See the Privacy Policy for details."
 msgstr "मैं यह विश्लेषण तैयार करने के लिए अपनी जानकारी भेजने की सहमति देता हूँ। विवरण के लिए गोपनीयता नीति देखें।"
 
+#: src/Support/FormRouter.php:238
+msgid "Could not verify the form. Reload the page and try again."
+msgstr "फ़ॉर्म सत्यापित नहीं हो सका। पेज दोबारा लोड करें और फिर से प्रयास करें।"
+
+#: src/Support/FormRouter.php:240
+msgid "Too many submissions. Please wait a minute and try again."
+msgstr "बहुत अधिक अनुरोध। कृपया एक मिनट प्रतीक्षा करें और फिर से प्रयास करें।"
+
+#: src/Support/FormRouter.php:242
+msgid "Please confirm consent before submitting."
+msgstr "भेजने से पहले कृपया सहमति की पुष्टि करें।"
+
+#: src/Support/FormRouter.php:244
+#: src/WooCommerce/Redemption.php:210
+msgid "All reports for this purchase have been created."
+msgstr "इस खरीद की सभी रिपोर्ट बन चुकी हैं।"
+
 #. translators: %s: number of table rows.
 #: src/Support/GenericRenderer.php:527
 #, php-format
 msgid "%s rows"
 msgstr "पंक्तियाँ: %s"
 
-#: src/Support/Templates.php:89
+#: src/Support/Templates.php:94
 msgid "Admin only:"
 msgstr "केवल व्यवस्थापक के लिए:"
 
-#: src/Support/Templates.php:92
+#: src/Support/Templates.php:97
 msgid "What this means"
 msgstr "इसका क्या अर्थ है"
 
 #. translators: 1: suggested HTTP method + path, 2: optional endpoint hint
-#: src/Support/Templates.php:102
+#: src/Support/Templates.php:107
 #, php-format
 msgid "Did you mean: %1$s%2$s"
 msgstr "क्या आपका मतलब था: %1$s%2$s"
@@ -4123,15 +4113,15 @@ msgstr "आज़माएँ"
 msgid "Customize"
 msgstr "अपनी पसंद से बदलें"
 
-#: templates/horoscope-form.php:47
+#: templates/horoscope-form.php:35
 msgid "Your zodiac sign"
 msgstr "आपकी राशि"
 
-#: templates/horoscope-form.php:50
+#: templates/horoscope-form.php:38
 msgid "Pick a sign"
 msgstr "राशि चुनें"
 
-#: templates/horoscope-form.php:61
+#: templates/horoscope-form.php:49
 msgid "Read my horoscope"
 msgstr "मेरा राशिफल पढ़ें"
 

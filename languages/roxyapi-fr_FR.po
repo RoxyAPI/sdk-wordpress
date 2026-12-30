@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T18:52:08+00:00\n"
+"PO-Revision-Date: 2026-12-30T20:07:29+00:00\n"
 "POT-Creation-Date: 2026-08-09T20:56:28+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: RoxyAPI\n"
@@ -29,8 +29,7 @@ msgid "Add Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng 
 msgstr "Ajoutez des lectures d'astrologie, d'astrologie védique, de prévisions, de Human Design, d'astrologie chinoise et de Feng Shui à n'importe quel article, page ou widget WordPress, sous forme de blocs Gutenberg et de shortcodes. Plus de 18 domaines avec une seule clé, des lectures dans la langue de votre site et des thèmes vérifiés avec l'éphéméride NASA JPL Horizons."
 
 #. Author of the plugin
-#: roxyapi.php:9
-#: src/Admin/Notice.php:106
+#: roxyapi.php:11
 #: src/Admin/SettingsPage.php:79
 #: src/Admin/SettingsPage.php:80
 #: src/Blocks/Category.php:36
@@ -39,7 +38,7 @@ msgid "RoxyAPI"
 msgstr "RoxyAPI"
 
 #. Author URI of the plugin
-#: roxyapi.php:10
+#: roxyapi.php:12
 msgid "https://roxyapi.com"
 msgstr ""
 
@@ -105,7 +104,7 @@ msgid "Testing..."
 msgstr "Test en cours..."
 
 #: src/Admin/Assets.php:57
-#: src/Api/TestKeyRoute.php:83
+#: src/Api/TestKeyRoute.php:85
 msgid "Connected."
 msgstr "Connecté."
 
@@ -126,18 +125,18 @@ msgid "Connection test failed. Try again in a moment."
 msgstr "Le test de connexion a échoué. Réessayez dans un instant."
 
 #: src/Admin/Assets.php:62
-#: src/Admin/ShortcodesPage.php:114
+#: src/Admin/ShortcodesPage.php:106
 msgid "Copied"
 msgstr "Copié"
 
 #: src/Admin/Assets.php:63
-#: src/Admin/ShortcodesPage.php:115
+#: src/Admin/ShortcodesPage.php:107
 msgid "Copy failed"
 msgstr "Échec de la copie"
 
 #: src/Admin/Assets.php:64
 #: src/Admin/DashboardWidget.php:132
-#: src/Admin/ShortcodesPage.php:116
+#: src/Admin/ShortcodesPage.php:108
 #: templates/admin-quick-start.php:37
 #: templates/admin-shortcodes.php:143
 msgid "Copy"
@@ -208,19 +207,11 @@ msgstr "Exécuter"
 msgid "Click Run above to render this shortcode live."
 msgstr "Cliquez sur Exécuter ci-dessus pour afficher ce shortcode en direct."
 
-#: src/Admin/Notice.php:107
-msgid "is installed but not yet connected."
-msgstr "est installé mais pas encore connecté."
-
-#: src/Admin/Notice.php:109
-msgid "Add your API key"
-msgstr "Ajoutez votre clé API"
-
-#: src/Admin/Notice.php:189
+#: src/Admin/Notice.php:56
 msgid "RoxyAPI has used up its free daily allowance for now, so readings will return shortly. To keep every reading live without interruption,"
 msgstr "RoxyAPI a épuisé pour le moment son quota quotidien gratuit, les lectures reviendront donc sous peu. Pour garder toutes les lectures actives sans interruption,"
 
-#: src/Admin/Notice.php:194
+#: src/Admin/Notice.php:61
 msgid "add your API key"
 msgstr "ajoutez votre clé API"
 
@@ -700,12 +691,12 @@ msgstr "Avancé"
 msgid "Settings saved."
 msgstr "Réglages enregistrés."
 
-#: src/Admin/ShortcodesPage.php:117
+#: src/Admin/ShortcodesPage.php:109
 #: templates/admin-shortcodes.php:166
 msgid "No shortcodes match. Try a different domain or clear the search."
 msgstr "Aucun shortcode ne correspond. Essayez un autre domaine ou effacez la recherche."
 
-#: src/Admin/ShortcodesPage.php:118
+#: src/Admin/ShortcodesPage.php:110
 #: templates/admin-shortcodes.php:53
 #: templates/admin-shortcodes.php:60
 msgid "Search shortcodes"
@@ -833,63 +824,41 @@ msgid "The reading service is temporarily unavailable. Please try again in a few
 msgstr "Le service de lecture est temporairement indisponible. Merci de réessayer dans quelques minutes."
 
 #: src/Api/Client.php:275
-#: src/Api/ReportRoute.php:237
+#: src/Api/ReportRoute.php:250
 msgid "This reading could not be loaded right now. Please try again."
 msgstr "Cette lecture n'a pas pu être chargée pour le moment. Merci de réessayer."
 
-#: src/Api/GeocodeRoute.php:87
-#: src/Api/SearchRoute.php:101
+#: src/Api/GeocodeRoute.php:92
 msgid "Query is too short."
 msgstr "La requête est trop courte."
 
-#: src/Api/GeocodeRoute.php:90
-#: src/Api/SearchRoute.php:104
+#: src/Api/GeocodeRoute.php:95
 msgid "Query is too long."
 msgstr "La requête est trop longue."
 
-#: src/Api/GeocodeRoute.php:94
+#: src/Api/GeocodeRoute.php:124
 msgid "Too many city lookups. Try again shortly."
 msgstr "Trop de recherches de ville. Réessayez dans un instant."
 
-#: src/Api/GeocodeRoute.php:110
-#: src/Api/SearchRoute.php:113
-#: src/Api/SearchRoute.php:119
+#: src/Api/GeocodeRoute.php:132
+#: src/Api/SearchRoute.php:101
+#: src/Api/SearchRoute.php:107
 msgid "Search is temporarily unavailable."
 msgstr "La recherche est temporairement indisponible."
 
-#: src/Api/ReportRoute.php:182
-#: src/Support/FormRouter.php:74
-msgid "Could not verify the form. Reload the page and try again."
-msgstr "Le formulaire n'a pas pu être vérifié. Rechargez la page et réessayez."
-
-#: src/Api/ReportRoute.php:185
-#: src/Support/FormRouter.php:82
-msgid "Too many submissions. Please wait a minute and try again."
-msgstr "Trop d'envois. Veuillez patienter une minute et réessayer."
-
-#: src/Api/ReportRoute.php:188
-#: src/Support/FormRouter.php:96
-msgid "Please confirm consent before submitting."
-msgstr "Veuillez confirmer votre consentement avant d'envoyer."
-
-#: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:210
-msgid "All reports for this purchase have been created."
-msgstr "Tous les rapports de cet achat ont été créés."
-
-#: src/Api/SearchRoute.php:107
+#: src/Api/SearchRoute.php:95
 msgid "Too many searches. Try again shortly."
 msgstr "Trop de recherches. Réessayez dans un instant."
 
-#: src/Api/TestKeyRoute.php:52
+#: src/Api/TestKeyRoute.php:54
 msgid "No API key configured."
 msgstr "Aucune clé API configurée."
 
-#: src/Api/TestKeyRoute.php:64
+#: src/Api/TestKeyRoute.php:66
 msgid "Too many connection tests. Try again in an hour."
 msgstr "Trop de tests de connexion. Réessayez dans une heure."
 
-#: src/Blocks/Bindings.php:44
+#: src/Blocks/Bindings.php:41
 msgid "RoxyAPI Daily Horoscope"
 msgstr "Horoscope du jour RoxyAPI"
 
@@ -3239,8 +3208,8 @@ msgid "The number attribute is required. Example: %s"
 msgstr "L'attribut number est obligatoire. Exemple : %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Biorhythm.php:62
-#: src/Generated/Heroes/Biorhythm.php:97
+#: src/Generated/Heroes/Biorhythm.php:64
+#: src/Generated/Heroes/Biorhythm.php:100
 #: src/Generated/Heroes/LifePath.php:61
 #: src/Generated/Heroes/LifePath.php:96
 #, php-format
@@ -3248,10 +3217,10 @@ msgid "The birth_date attribute is required. Example: %s"
 msgstr "L'attribut birth_date est obligatoire. Exemple : %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Bodygraph.php:65
-#: src/Generated/Heroes/Bodygraph.php:102
-#: src/Generated/Heroes/NatalChart.php:65
-#: src/Generated/Heroes/NatalChart.php:102
+#: src/Generated/Heroes/Bodygraph.php:67
+#: src/Generated/Heroes/Bodygraph.php:105
+#: src/Generated/Heroes/NatalChart.php:67
+#: src/Generated/Heroes/NatalChart.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to UTC; pass an IANA name or decimal hours for accuracy). Example: %s"
 msgstr "Les attributs birth_date, birth_time, lat et lon sont obligatoires (tz par défaut UTC ; utilisez un nom IANA ou des heures décimales pour plus de précision). Exemple : %s"
@@ -3264,17 +3233,17 @@ msgid "The sign attribute is required. Example: %s"
 msgstr "L'attribut sign est obligatoire. Exemple : %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/KpChart.php:65
-#: src/Generated/Heroes/KpChart.php:102
-#: src/Generated/Heroes/MangalDosha.php:65
-#: src/Generated/Heroes/MangalDosha.php:102
+#: src/Generated/Heroes/KpChart.php:67
+#: src/Generated/Heroes/KpChart.php:105
+#: src/Generated/Heroes/MangalDosha.php:67
+#: src/Generated/Heroes/MangalDosha.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "Les attributs birth_date, birth_time, lat et lon sont obligatoires (tz par défaut 5.5 IST). Exemple : %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Kundli.php:65
-#: src/Generated/Heroes/Kundli.php:102
+#: src/Generated/Heroes/Kundli.php:67
+#: src/Generated/Heroes/Kundli.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST; pass an IANA name like Asia/Kolkata for DST-correct results). Example: %s"
 msgstr "Les attributs birth_date, birth_time, lat et lon sont obligatoires (tz par défaut 5.5 IST ; utilisez un nom IANA tel que Asia/Kolkata pour des résultats corrects avec l'heure d'été). Exemple : %s"
@@ -3376,35 +3345,39 @@ msgid "The name and birth_date attributes are required. Example: %s"
 msgstr "Les attributs name et birth_date sont obligatoires. Exemple : %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Panchang.php:64
-#: src/Generated/Heroes/Panchang.php:99
+#: src/Generated/Heroes/Panchang.php:66
+#: src/Generated/Heroes/Panchang.php:102
 #, php-format
 msgid "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "Les attributs date, lat et lon sont obligatoires (tz par défaut 5.5 IST). Exemple : %s"
 
-#: src/Plugin.php:264
+#: src/Plugin.php:266
 msgid "Searching cities…"
 msgstr "Recherche de villes en cours…"
 
-#: src/Plugin.php:265
+#: src/Plugin.php:267
 msgid "No matching cities. Try a different spelling."
 msgstr "Aucune ville trouvée. Essayez une autre orthographe."
 
-#: src/Plugin.php:266
+#: src/Plugin.php:268
 msgid "City selected."
 msgstr "Ville sélectionnée."
 
-#: src/Plugin.php:267
+#: src/Plugin.php:269
 msgid "City search is unavailable right now. Please try again in a moment."
 msgstr "La recherche de villes est momentanément indisponible. Veuillez réessayer dans un instant."
 
-#: src/Shortcodes/Horoscope.php:106
+#: src/Shortcodes/Horoscope.php:107
 msgid "Security check failed. Please reload the page and try again."
 msgstr "La vérification de sécurité a échoué. Rechargez la page et réessayez."
 
-#: src/Shortcodes/Horoscope.php:109
+#: src/Shortcodes/Horoscope.php:110
 msgid "Too many requests. Please try again in an hour."
 msgstr "Trop de requêtes. Réessayez dans une heure."
+
+#: src/Shortcodes/Registrar.php:106
+msgid "This reading is missing from the plugin files. Update or reinstall RoxyAPI to restore it."
+msgstr "Cette lecture est absente des fichiers de l'extension. Mettez à jour ou réinstallez RoxyAPI pour la rétablir."
 
 #: src/Support/Attribution.php:209
 msgid "Spiritual data by RoxyAPI"
@@ -3420,19 +3393,19 @@ msgstr "Données %s par RoxyAPI"
 msgid "For entertainment purposes only. Not a substitute for medical, legal, or financial advice."
 msgstr "À des fins de divertissement uniquement. Ne remplace pas un avis médical, juridique ou financier."
 
-#: src/Support/EphemerisNav.php:252
+#: src/Support/EphemerisNav.php:263
 msgid "Ephemeris month"
 msgstr "Mois des éphémérides"
 
-#: src/Support/EphemerisNav.php:254
+#: src/Support/EphemerisNav.php:265
 msgid "Previous month"
 msgstr "Mois précédent"
 
-#: src/Support/EphemerisNav.php:256
+#: src/Support/EphemerisNav.php:267
 msgid "Next month"
 msgstr "Mois suivant"
 
-#: src/Support/EphemerisNav.php:292
+#: src/Support/EphemerisNav.php:303
 #: blocks/generated/calculate-bridge-numbers/index.js:25
 #: blocks/generated/calculate-maturity/index.js:39
 #: blocks/generated/calculate-personal-day/index.js:11
@@ -3456,7 +3429,7 @@ msgstr "Mois suivant"
 msgid "Month"
 msgstr "Mois"
 
-#: src/Support/EphemerisNav.php:300
+#: src/Support/EphemerisNav.php:311
 #: blocks/generated/calculate-annual-forecast/index.js:70
 #: blocks/generated/calculate-bridge-numbers/index.js:18
 #: blocks/generated/calculate-maturity/index.js:32
@@ -3486,7 +3459,7 @@ msgstr "Mois"
 msgid "Year"
 msgstr "Année"
 
-#: src/Support/EphemerisNav.php:309
+#: src/Support/EphemerisNav.php:320
 msgid "Show month"
 msgstr "Afficher le mois"
 
@@ -3513,8 +3486,8 @@ msgstr "Commencez à saisir le nom d'une ville"
 
 #. translators: %s: field label
 #: src/Support/FormRenderer.php:406
-#: src/Support/FormRouter.php:435
-#: src/Support/FormRouter.php:449
+#: src/Support/FormRouter.php:455
+#: src/Support/FormRouter.php:469
 #, php-format
 msgid "%s is required."
 msgstr "%s est obligatoire."
@@ -3544,22 +3517,39 @@ msgstr "La recherche est momentanément indisponible. Veuillez réessayer dans u
 msgid "I consent to sending my inputs to generate this reading. See the Privacy Policy for details."
 msgstr "J'accepte l'envoi de mes informations pour générer cette lecture. Consultez la politique de confidentialité pour plus de détails."
 
+#: src/Support/FormRouter.php:238
+msgid "Could not verify the form. Reload the page and try again."
+msgstr "Le formulaire n'a pas pu être vérifié. Rechargez la page et réessayez."
+
+#: src/Support/FormRouter.php:240
+msgid "Too many submissions. Please wait a minute and try again."
+msgstr "Trop d'envois. Veuillez patienter une minute et réessayer."
+
+#: src/Support/FormRouter.php:242
+msgid "Please confirm consent before submitting."
+msgstr "Veuillez confirmer votre consentement avant d'envoyer."
+
+#: src/Support/FormRouter.php:244
+#: src/WooCommerce/Redemption.php:210
+msgid "All reports for this purchase have been created."
+msgstr "Tous les rapports de cet achat ont été créés."
+
 #. translators: %s: number of table rows.
 #: src/Support/GenericRenderer.php:527
 #, php-format
 msgid "%s rows"
 msgstr "%s lignes"
 
-#: src/Support/Templates.php:89
+#: src/Support/Templates.php:94
 msgid "Admin only:"
 msgstr "Administrateurs uniquement :"
 
-#: src/Support/Templates.php:92
+#: src/Support/Templates.php:97
 msgid "What this means"
 msgstr "Ce que cela signifie"
 
 #. translators: 1: suggested HTTP method + path, 2: optional endpoint hint
-#: src/Support/Templates.php:102
+#: src/Support/Templates.php:107
 #, php-format
 msgid "Did you mean: %1$s%2$s"
 msgstr "Vouliez-vous dire : %1$s%2$s"
@@ -4123,15 +4113,15 @@ msgstr "Essayer"
 msgid "Customize"
 msgstr "Personnaliser"
 
-#: templates/horoscope-form.php:47
+#: templates/horoscope-form.php:35
 msgid "Your zodiac sign"
 msgstr "Votre signe du zodiaque"
 
-#: templates/horoscope-form.php:50
+#: templates/horoscope-form.php:38
 msgid "Pick a sign"
 msgstr "Choisissez un signe"
 
-#: templates/horoscope-form.php:61
+#: templates/horoscope-form.php:49
 msgid "Read my horoscope"
 msgstr "Lire mon horoscope"
 

@@ -98,7 +98,7 @@ class Test_Builder_Manifest extends \WP_UnitTestCase {
 		$entries   = $this->entries();
 		$utilities = $this->utility_tags();
 		$tags      = array();
-		foreach ( $shortcode_tags as $tag => $callback ) {
+		foreach ( array_keys( $shortcode_tags ) as $tag ) {
 			if ( strpos( $tag, 'roxy_' ) !== 0 ) {
 				continue;
 			}
@@ -108,8 +108,7 @@ class Test_Builder_Manifest extends \WP_UnitTestCase {
 			}
 			$tags[] = $tag;
 			$this->assertArrayHasKey( $tag, $entries, $tag );
-			$class = Registrar::HERO_SHORTCODES[ $tag ] ?? $callback[0];
-			$class = is_object( $class ) ? get_class( $class ) : $class;
+			$class = (string) Registrar::class_for( $tag );
 			$this->assertTrue( defined( $class . '::DEFAULTS' ), $tag );
 			$expected = array_diff( array_keys( $class::DEFAULTS ), ComponentRenderer::RESERVED_ATTS, $excluded );
 			$actual   = array_column( $entries[ $tag ]['attributes'], 'att' );

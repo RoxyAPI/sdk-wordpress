@@ -19,6 +19,7 @@ namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\BuilderPage;
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Admin\ShortcodesPage;
 use RoxyAPI\Support\ApiKey;
 
@@ -39,7 +40,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 
 	public function tearDown(): void {
 		unset( $_GET['tab'] );
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		parent::tearDown();
 	}
 
@@ -213,7 +214,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	/** Store a key the same way the settings form does, through the sanitiser. */
 	private function connect(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			\RoxyAPI\Admin\SettingsFields::sanitize( array( 'api_key' => self::VALID_KEY ) )
 		);
 		$this->assertTrue( ApiKey::is_configured(), 'Fixture failed: the key did not store.' );
@@ -294,12 +295,12 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	/** A setting saved with no key must persist, not be discarded as premature. */
 	public function test_a_setting_saves_without_a_key(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			\RoxyAPI\Admin\SettingsFields::sanitize( array( 'display_language' => 'es' ) )
 		);
 
 		$this->assertFalse( ApiKey::is_configured() );
-		$this->assertSame( 'es', get_option( SettingsPage::OPTION_NAME )['display_language'] );
+		$this->assertSame( 'es', get_option( SettingsSchema::OPTION_NAME )['display_language'] );
 	}
 
 	/** Connect is the one tab whose body depends on the key: setup steps before. */
@@ -369,7 +370,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	/** A rejected key is an error, not a success, and must not report both. */
 	public function test_a_save_that_errored_is_not_confirmed(): void {
 		$_GET['settings-updated'] = 'true';
-		add_settings_error( SettingsPage::OPTION_NAME, 'roxyapi_invalid_api_key', 'API key format is invalid.', 'error' );
+		add_settings_error( SettingsSchema::OPTION_NAME, 'roxyapi_invalid_api_key', 'API key format is invalid.', 'error' );
 
 		$html = $this->render( 'connect' );
 
@@ -386,7 +387,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	 * @param array<string,mixed> $fields Just the fields that tab renders.
 	 */
 	private function save_tab( array $fields ): void {
-		update_option( SettingsPage::OPTION_NAME, \RoxyAPI\Admin\SettingsFields::sanitize( $fields ) );
+		update_option( SettingsSchema::OPTION_NAME, \RoxyAPI\Admin\SettingsFields::sanitize( $fields ) );
 	}
 
 	/**
@@ -397,7 +398,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	 */
 	public function test_saving_branding_does_not_destroy_the_stored_key(): void {
 		$this->connect();
-		$before = get_option( SettingsPage::OPTION_NAME )['api_key_encrypted'];
+		$before = get_option( SettingsSchema::OPTION_NAME )['api_key_encrypted'];
 
 		// Exactly what the Branding form posts: no api_key field anywhere in it.
 		$this->save_tab(
@@ -407,7 +408,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 			)
 		);
 
-		$after = get_option( SettingsPage::OPTION_NAME );
+		$after = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertSame( $before, $after['api_key_encrypted'], 'A branding save must not touch the key.' );
 		$this->assertTrue( ApiKey::is_configured(), 'The key must still resolve after an unrelated tab is saved.' );
 		$this->assertSame( 'practitioner', $after['palette_preset'] );
@@ -421,7 +422,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 
 		$this->connect();
 
-		$opt = get_option( SettingsPage::OPTION_NAME );
+		$opt = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertSame( 'es', $opt['display_language'], 'Connecting a key must not reset the language.' );
 		$this->assertTrue( (bool) $opt['hide_readings'] );
 		$this->assertSame( 'Solo con fines de entretenimiento.', $opt['disclaimer_text'] );
@@ -436,7 +437,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	public function test_a_preset_leaves_the_custom_colours_alone(): void {
 		$this->save_tab( array( 'palette_preset' => '', 'accent_color' => '#123456' ) );
 		$this->save_tab( array( 'palette_preset' => 'kiln' ) );
-		$this->assertSame( '#123456', get_option( SettingsPage::OPTION_NAME )['accent_color'] );
+		$this->assertSame( '#123456', get_option( SettingsSchema::OPTION_NAME )['accent_color'] );
 		$this->assertSame( '#123456', \RoxyAPI\Support\Theming::custom()['light']['accent'] );
 		$this->assertNotSame( '#123456', \RoxyAPI\Support\Theming::palette()['light']['accent'], 'The preset answers the page while it is chosen.' );
 
@@ -450,7 +451,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 		$this->save_tab( array( 'cache_preset' => 'quota_saver' ) );
 		$this->save_tab( array( 'palette_preset' => 'kiln' ) );
 
-		$opt = get_option( SettingsPage::OPTION_NAME );
+		$opt = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertSame( 'de', $opt['display_language'] );
 		$this->assertSame( 'quota_saver', $opt['cache_preset'] );
 		$this->assertSame( 'kiln', $opt['palette_preset'] );
@@ -465,13 +466,13 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	 */
 	public function test_an_unticked_box_clears_on_its_own_tab(): void {
 		$this->save_tab( array( 'hide_readings' => '1' ) );
-		$this->assertTrue( (bool) get_option( SettingsPage::OPTION_NAME )['hide_readings'] );
+		$this->assertTrue( (bool) get_option( SettingsSchema::OPTION_NAME )['hide_readings'] );
 
 		// The Display form posted with the box unticked: the hidden field carries 0.
 		$this->save_tab( array( 'display_language' => 'es', 'hide_readings' => '0' ) );
 
 		$this->assertFalse(
-			(bool) get_option( SettingsPage::OPTION_NAME )['hide_readings'],
+			(bool) get_option( SettingsSchema::OPTION_NAME )['hide_readings'],
 			'An unticked box on the submitted form must clear.'
 		);
 	}
@@ -483,7 +484,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 		// The Branding form: no toggle lives on it, so it posts none of them.
 		$this->save_tab( array( 'palette_preset' => 'kiln', 'theme_mode' => 'dark' ) );
 
-		$opt = get_option( SettingsPage::OPTION_NAME );
+		$opt = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertTrue( (bool) $opt['hide_readings'], 'Saving Branding must not switch off hide-written-readings.' );
 		$this->assertTrue( (bool) $opt['attribution_show'] );
 		$this->assertTrue( (bool) $opt['disclaimer_show'] );
@@ -521,7 +522,7 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 
 		$this->save_tab( array( 'api_key' => 'not-a-valid-key' ) );
 
-		$opt = get_option( SettingsPage::OPTION_NAME );
+		$opt = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertSame( '', $opt['api_key_encrypted'], 'A malformed key must not be stored.' );
 		$this->assertSame( 'es', $opt['display_language'], 'A rejected key must not reset unrelated settings.' );
 		$this->assertSame( 'kiln', $opt['palette_preset'] );
@@ -535,8 +536,8 @@ class Test_Settings_Screen extends Mock_Http_TestCase {
 	public function test_a_constant_defined_key_survives_a_settings_save(): void {
 		$this->save_tab( array( 'theme_mode' => 'dark' ) );
 
-		$this->assertSame( 'dark', get_option( SettingsPage::OPTION_NAME )['theme_mode'] );
-		$this->assertSame( '', get_option( SettingsPage::OPTION_NAME )['api_key_encrypted'] );
+		$this->assertSame( 'dark', get_option( SettingsSchema::OPTION_NAME )['theme_mode'] );
+		$this->assertSame( '', get_option( SettingsSchema::OPTION_NAME )['api_key_encrypted'] );
 		// The constant path is read at ApiKey::get(), not from the option, so a
 		// save that stores no ciphertext is the correct end state here.
 		$this->assertTrue( ApiKey::is_defined_via_constant() === defined( 'ROXYAPI_KEY' ) );

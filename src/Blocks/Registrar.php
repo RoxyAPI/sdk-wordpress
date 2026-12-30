@@ -19,21 +19,17 @@ class Registrar {
 	/** The Astrology Section wrapper, which shares a sign and birth date with the hero blocks inside it. */
 	public const SECTION = 'roxyapi/astrology-wrapper';
 
-	/**
-	 * Hook block registration.
-	 *
-	 * @remarks No editor globals are published. Block editors used to read a `RoxyAPIEditor.hasKey` flag and refuse to preview without a key, which hid blocks that render perfectly well without one. Dropping the gate also stops broadcasting whether a key is configured to every editor session.
-	 */
-	public static function register(): void {
-		add_action( 'init', array( self::class, 'register_blocks' ) );
-	}
+	/** The one editor script every generated block names in its block.json (`bin/generate.mjs` GENERATED_EDITOR_HANDLE). */
+	public const GENERATED_EDITOR = 'roxyapi-generated-blocks';
 
 	public static function register_blocks(): void {
 		$blocks_dir = plugin_dir_path( ROXYAPI_PLUGIN_FILE ) . 'build/blocks';
 		if ( ! is_dir( $blocks_dir ) ) {
 			return;
 		}
+		self::register_generated_editor( $blocks_dir . '/roxyapi-generated' );
 		$block_files = glob( $blocks_dir . '/*/block.json' );
+		$handles     = array();
 		if ( $block_files ) {
 			foreach ( $block_files as $block_json ) {
 				$block_dir  = dirname( $block_json );
@@ -62,16 +58,39 @@ class Registrar {
 				 * whichever catalogue is present.
 				 */
 				if ( $block_type instanceof \WP_Block_Type ) {
-					foreach ( $block_type->editor_script_handles as $handle ) {
-						wp_set_script_translations( $handle, 'roxyapi', self::languages_dir() );
-					}
+					$handles = array_merge( $handles, $block_type->editor_script_handles );
 				}
 			}
+		}
+		foreach ( array_unique( $handles ) as $handle ) {
+			wp_set_script_translations( $handle, 'roxyapi', self::languages_dir() );
 		}
 		$section = \WP_Block_Type_Registry::get_instance()->get_registered( self::SECTION );
 		if ( $section ) {
 			$section->allowed_blocks = self::section_children();
 		}
+	}
+
+	/**
+	 * Register the shared editor bundle once, so no generated block reads an
+	 * asset file of its own. A block.json may name a registered handle in
+	 * place of a file: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/#wpdefinedasset
+	 *
+	 * @param string $dir Built bundle directory.
+	 */
+	private static function register_generated_editor( string $dir ): void {
+		$asset_file = $dir . '/index.asset.php';
+		if ( ! is_readable( $asset_file ) ) {
+			return;
+		}
+		$asset = require $asset_file;
+		wp_register_script(
+			self::GENERATED_EDITOR,
+			plugins_url( 'build/blocks/roxyapi-generated/index.js', ROXYAPI_PLUGIN_FILE ),
+			$asset['dependencies'] ?? array(),
+			$asset['version'] ?? ROXYAPI_VERSION,
+			false
+		);
 	}
 
 	/**

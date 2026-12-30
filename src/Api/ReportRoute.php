@@ -47,12 +47,6 @@ class ReportRoute {
 	/** How long a placement token holds: as long as the REST nonce beside it. */
 	private const PLACEMENT_TTL = DAY_IN_SECONDS;
 
-	public static function register(): void {
-		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
-		add_filter( 'rest_pre_serve_request', array( self::class, 'serve' ), 10, 3 );
-		add_filter( 'rest_authentication_errors', array( self::class, 'stale_nonce' ), 101 );
-	}
-
 	/**
 	 * Core answers a stale REST nonce (a page served from a cache past the nonce
 	 * lifetime) with a JSON 403 before any route runs, which a visitor reads as

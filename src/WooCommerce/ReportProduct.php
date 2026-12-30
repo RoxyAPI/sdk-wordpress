@@ -27,12 +27,6 @@ class ReportProduct {
 
 	private const PANEL = 'roxyapi_report_product_data';
 
-	public static function register(): void {
-		add_filter( 'woocommerce_product_data_tabs', array( self::class, 'tab' ) );
-		add_action( 'woocommerce_product_data_panels', array( self::class, 'panel' ) );
-		add_action( 'woocommerce_admin_process_product_object', array( self::class, 'save' ) );
-	}
-
 	/**
 	 * Add the tab, shown for simple products only.
 	 *

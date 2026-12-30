@@ -34,10 +34,6 @@ class SiteHealth {
 	 */
 	public const PROBE_STRING = 'Birth date';
 
-	public static function register(): void {
-		add_filter( 'debug_information', array( self::class, 'add_section' ) );
-	}
-
 	/**
 	 * Append the RoxyAPI translation section.
 	 *

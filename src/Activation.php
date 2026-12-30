@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 use RoxyAPI\Support\Theming;
 
@@ -42,11 +42,11 @@ class Activation {
 	 * @return void
 	 */
 	public static function upgrade(): void {
-		$saved = get_option( SettingsPage::OPTION_NAME );
+		$saved = get_option( SettingsSchema::OPTION_NAME );
 		if ( ! is_array( $saved ) || array_key_exists( 'font', $saved ) ) {
 			return;
 		}
 		$saved['font'] = (string) ( $saved['palette_preset'] ?? '' ) !== '' ? Theming::SITE_FONT : '';
-		update_option( SettingsPage::OPTION_NAME, $saved );
+		update_option( SettingsSchema::OPTION_NAME, $saved );
 	}
 }

@@ -22,6 +22,7 @@ namespace RoxyAPI\Tests;
 use RoxyAPI\Activation;
 use RoxyAPI\Admin\SettingsFields;
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Generated\Palettes;
 use RoxyAPI\Plugin;
 use RoxyAPI\Support\Theming;
@@ -30,12 +31,12 @@ class Test_Theming extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		SettingsPage::register_setting();
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		parent::tearDown();
 	}
 
@@ -44,9 +45,9 @@ class Test_Theming extends \WP_UnitTestCase {
 	 * @return array<string, mixed>
 	 */
 	private function save( array $input ): array {
-		$value = sanitize_option( SettingsPage::OPTION_NAME, $input );
-		update_option( SettingsPage::OPTION_NAME, $value );
-		$stored = get_option( SettingsPage::OPTION_NAME );
+		$value = sanitize_option( SettingsSchema::OPTION_NAME, $input );
+		update_option( SettingsSchema::OPTION_NAME, $value );
+		$stored = get_option( SettingsSchema::OPTION_NAME );
 		return is_array( $stored ) ? $stored : array();
 	}
 
@@ -113,7 +114,7 @@ class Test_Theming extends \WP_UnitTestCase {
 	 */
 	public function test_a_hostile_value_written_straight_into_the_option_never_reaches_the_stylesheet(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'palette_preset' => '',
 				'accent_color'   => '#fff;}@import "https://evil.test/x.css";a{b:c',
@@ -282,8 +283,8 @@ class Test_Theming extends \WP_UnitTestCase {
 	public function test_the_reset_survives_the_second_sanitise_pass(): void {
 		$this->save( array( 'palette_preset' => 'kiln' ) );
 
-		$pass1 = sanitize_option( SettingsPage::OPTION_NAME, array( 'reset_palette' => '1' ) );
-		$pass2 = sanitize_option( SettingsPage::OPTION_NAME, $pass1 );
+		$pass1 = sanitize_option( SettingsSchema::OPTION_NAME, array( 'reset_palette' => '1' ) );
+		$pass2 = sanitize_option( SettingsSchema::OPTION_NAME, $pass1 );
 
 		$this->assertSame( '', $pass2['palette_preset'] );
 		$this->assertSame( '', $pass2['accent_color'] );
@@ -386,24 +387,24 @@ class Test_Theming extends \WP_UnitTestCase {
 	 */
 	public function test_a_1x_install_renders_its_widgets_byte_identical_after_the_upgrade( array $saved, string $page, string $editor ): void {
 		// Written as the 1.x row sits in the database, past today's sanitiser.
-		remove_all_filters( 'sanitize_option_' . SettingsPage::OPTION_NAME );
-		update_option( SettingsPage::OPTION_NAME, $saved );
+		remove_all_filters( 'sanitize_option_' . SettingsSchema::OPTION_NAME );
+		update_option( SettingsSchema::OPTION_NAME, $saved );
 		Activation::upgrade();
 
 		$this->assertSame( $page, Theming::inline_css() );
 		$this->assertSame( $editor, Theming::inline_css( true ) );
 		$this->assertSame( '', Theming::font_stylesheet() );
-		$upgraded = get_option( SettingsPage::OPTION_NAME );
+		$upgraded = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertSame( $saved + array( 'font' => isset( $saved['palette_preset'] ) ? Theming::SITE_FONT : '' ), $upgraded, 'Every saved key is kept; only the font is added.' );
 
 		Activation::upgrade();
-		$this->assertSame( $upgraded, get_option( SettingsPage::OPTION_NAME ), 'The step runs once.' );
+		$this->assertSame( $upgraded, get_option( SettingsSchema::OPTION_NAME ), 'The step runs once.' );
 	}
 
 	public function test_a_fresh_install_takes_the_palette_font_and_the_upgrade_leaves_it_alone(): void {
 		global $wpdb;
 		Activation::upgrade();
-		$this->assertNull( $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name = %s", SettingsPage::OPTION_NAME ) ), 'Nothing saved, nothing written.' );
+		$this->assertNull( $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name = %s", SettingsSchema::OPTION_NAME ) ), 'Nothing saved, nothing written.' );
 
 		$this->save( array( 'palette_preset' => 'practitioner' ) );
 		Activation::upgrade();
@@ -470,7 +471,7 @@ class Test_Theming extends \WP_UnitTestCase {
 
 	public function test_a_font_the_catalogue_does_not_publish_is_refused(): void {
 		$this->assertSame( '', $this->save( array( 'font' => 'comic-sans;}body{x:url(https://evil.test)' ) )['font'] );
-		update_option( SettingsPage::OPTION_NAME, array( 'font' => 'comic-sans' ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'font' => 'comic-sans' ) );
 		$this->assertSame( '', Theming::font(), 'A value written past the sanitiser never reaches the page.' );
 	}
 

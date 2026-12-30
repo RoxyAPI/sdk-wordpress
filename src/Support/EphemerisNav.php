@@ -36,6 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use DateTimeZone;
+use RoxyAPI\Generated\ShortcodeMap;
 use RoxyAPI\Generated\Shortcodes\GetMonthlyEphemeris;
 use RoxyAPI\Generated\Shortcodes\GetMonthlyTropicalEphemeris;
 use WP_Locale;
@@ -84,16 +85,26 @@ class EphemerisNav {
 	 * The two placements this pages: shortcode tag on the left, block name on
 	 * the right. One map rather than two lists, because they are the same
 	 * endpoint authored two ways and a page has to page identically whichever
-	 * one the owner reached for. The tags come from the generated classes so a
-	 * renamed shortcode cannot leave the nav pointing at a tag that is gone.
+	 * one the owner reached for. The tags come from the generated map so a
+	 * renamed shortcode cannot leave the nav pointing at a tag that is gone,
+	 * and naming `::class` compiles neither class on a page that has neither.
 	 *
 	 * @return array<string, string>
 	 */
 	private static function paged(): array {
 		return array(
-			GetMonthlyTropicalEphemeris::TAG => 'roxyapi/get-monthly-tropical-ephemeris',
-			GetMonthlyEphemeris::TAG         => 'roxyapi/get-monthly-ephemeris',
+			self::tag( GetMonthlyTropicalEphemeris::class ) => 'roxyapi/get-monthly-tropical-ephemeris',
+			self::tag( GetMonthlyEphemeris::class ) => 'roxyapi/get-monthly-ephemeris',
 		);
+	}
+
+	/**
+	 * The tag a generated class is registered under.
+	 *
+	 * @param string $shortcode_class Generated shortcode class.
+	 */
+	private static function tag( string $shortcode_class ): string {
+		return (string) array_search( $shortcode_class, ShortcodeMap::TAGS, true );
 	}
 
 	/**
@@ -115,18 +126,18 @@ class EphemerisNav {
 	}
 
 	/**
-	 * Hook both pairs.
+	 * Point a paged tag's attributes at the visitor's month, hooked as the tag
+	 * starts rendering so the class loads only on a page that renders one.
 	 *
-	 * @return void
+	 * @param mixed  $output Short-circuit value, passed through unchanged.
+	 * @param string $tag    Tag about to render.
+	 * @return mixed
 	 */
-	public static function register(): void {
-		foreach ( self::tags() as $tag ) {
+	public static function attach( $output, $tag ) {
+		if ( in_array( (string) $tag, self::tags(), true ) && ! has_filter( 'shortcode_atts_' . $tag, array( self::class, 'filter_atts' ) ) ) {
 			add_filter( 'shortcode_atts_' . $tag, array( self::class, 'filter_atts' ) );
 		}
-		add_filter( 'do_shortcode_tag', array( self::class, 'append_nav' ), 10, 3 );
-
-		add_filter( 'render_block_data', array( self::class, 'filter_block_data' ) );
-		add_filter( 'render_block', array( self::class, 'append_block_nav' ), 10, 2 );
+		return $output;
 	}
 
 	/**

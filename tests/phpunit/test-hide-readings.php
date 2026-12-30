@@ -14,7 +14,7 @@
 namespace RoxyAPI\Tests;
 
 use RoxyAPI\Api\Cache;
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Support\ComponentRenderer;
 use RoxyAPI\Support\GenericRenderer;
 
@@ -63,12 +63,12 @@ class Test_Hide_Readings extends Mock_Http_TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		parent::tearDown();
 	}
@@ -77,7 +77,7 @@ class Test_Hide_Readings extends Mock_Http_TestCase {
 	 * Turn the setting on or off without going through the admin form.
 	 */
 	private function set_hide_readings( bool $on ): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'hide_readings' => $on ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'hide_readings' => $on ) );
 	}
 
 	/**

@@ -56,10 +56,6 @@ class FormRouter {
 	 */
 	private static array $consumed = array();
 
-	public static function register(): void {
-		add_action( 'init', array( self::class, 'maybe_handle' ), 5 );
-	}
-
 	/**
 	 * Inspect the current request and dispatch to the right form handler.
 	 *

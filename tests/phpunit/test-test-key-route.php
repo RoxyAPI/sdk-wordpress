@@ -9,6 +9,7 @@ namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\SettingsFields;
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\TestKeyRoute;
 use RoxyAPI\Support\Encryption;
 use WP_REST_Request;
@@ -37,7 +38,7 @@ class Test_Test_Key_Route extends Mock_Http_TestCase {
 		// (see SettingsPage::register_setting). When tests update the option
 		// directly with api_key_encrypted, that callback strips the value back
 		// out. Detach it for the duration of the test.
-		remove_filter( 'sanitize_option_' . SettingsPage::OPTION_NAME, array( SettingsFields::class, 'sanitize' ) );
+		remove_filter( 'sanitize_option_' . SettingsSchema::OPTION_NAME, array( SettingsFields::class, 'sanitize' ) );
 	}
 
 	public function tearDown(): void {

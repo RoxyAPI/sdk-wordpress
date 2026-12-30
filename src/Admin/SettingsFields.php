@@ -549,7 +549,7 @@ class SettingsFields {
 	 * @return string
 	 */
 	public static function attribution_checkbox_html(): string {
-		$opts    = get_option( SettingsPage::OPTION_NAME, array() );
+		$opts    = get_option( SettingsSchema::OPTION_NAME, array() );
 		$current = is_array( $opts ) && ! empty( $opts['attribution_show'] );
 		return sprintf(
 			'%s<label class="roxyapi-attribution-toggle">'
@@ -625,7 +625,7 @@ class SettingsFields {
 		if ( ! is_array( $input ) ) {
 			$input = array();
 		}
-		$existing = get_option( SettingsPage::OPTION_NAME, array() );
+		$existing = get_option( SettingsSchema::OPTION_NAME, array() );
 		if ( ! is_array( $existing ) ) {
 			$existing = array();
 		}
@@ -879,11 +879,11 @@ class SettingsFields {
 	 * @return void
 	 */
 	private static function add_settings_error_once( string $code, string $message, string $type = 'error' ): void {
-		foreach ( get_settings_errors( SettingsPage::OPTION_NAME ) as $existing ) {
+		foreach ( get_settings_errors( SettingsSchema::OPTION_NAME ) as $existing ) {
 			if ( isset( $existing['code'] ) && $existing['code'] === $code ) {
 				return;
 			}
 		}
-		add_settings_error( SettingsPage::OPTION_NAME, $code, $message, $type );
+		add_settings_error( SettingsSchema::OPTION_NAME, $code, $message, $type );
 	}
 }

@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use RoxyAPI\Admin\ActionLinks;
 use RoxyAPI\Admin\BuilderPage;
 use RoxyAPI\Admin\DashboardWidget;
@@ -18,6 +19,7 @@ use RoxyAPI\Admin\DemoPage;
 use RoxyAPI\Admin\Notice;
 use RoxyAPI\Admin\PrivacyPolicy;
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Admin\ShortcodesPage;
 use RoxyAPI\Admin\SiteHealth;
 use RoxyAPI\Api\GeocodeRoute;
@@ -104,48 +106,139 @@ class Plugin {
 	}
 
 	public static function boot(): void {
-		SettingsPage::register();
-		ShortcodesPage::register();
-		BuilderPage::register();
-		DemoPage::register();
-		Notice::register();
-		PrivacyPolicy::register();
-		SiteHealth::register();
-		ActionLinks::register();
-		DashboardWidget::register();
-		TestKeyRoute::register();
-		GeocodeRoute::register();
-		SearchRoute::register();
-		ReportRoute::register();
-		Category::register();
-		BlocksRegistrar::register();
-		ShortcodesRegistrar::register();
-		Bindings::register();
-		FormRouter::register();
-		EphemerisNav::register();
-		UiBundle::register();
-		Theming::register();
+		foreach ( array_keys( self::hooks() ) as $class ) {
+			self::add_hooks( $class );
+		}
+	}
+
+	/**
+	 * Add every hook one class answers.
+	 *
+	 * @param class-string $owner Class named in `hooks()`.
+	 * @return void
+	 */
+	public static function add_hooks( string $owner ): void {
+		foreach ( self::hooks()[ $owner ] ?? array() as $hook ) {
+			/**
+			 * Each row names a public static method of its class, checked row
+			 * by row in `test-plugin-hooks.php`.
+			 *
+			 * @var callable $callback
+			 */
+			$callback = array( $owner, $hook[1] );
+			add_filter( $hook[0], $callback, $hook[2] ?? 10, $hook[3] ?? 1 );
+		}
+	}
+
+	/**
+	 * Every hook the plugin adds after `plugins_loaded`, by the class that
+	 * answers it: hook, method, priority, accepted arguments. A callback names
+	 * its class without loading it, so a class compiles only when one of its
+	 * hooks fires and a request loads what it uses (a WP-CLI call loads none
+	 * of the admin, REST or shop code). Order is registration order, which
+	 * decides the run order of callbacks on one hook and priority.
+	 *
+	 * @return array<class-string, array<int, array{0: string, 1: string, 2?: int, 3?: int}>>
+	 */
+	private static function hooks(): array {
+		$hooks = array(
+			// The setting registers in REST too, so the option is known there;
+			// a key change clears cached readings, whose keys omit auth state.
+			SettingsPage::class        => array(
+				array( 'admin_menu', 'add_menu' ),
+				array( 'admin_init', 'register_setting' ),
+				array( 'rest_api_init', 'register_setting' ),
+				array( 'admin_enqueue_scripts', 'enqueue' ),
+				array( 'add_option_' . SettingsSchema::OPTION_NAME, 'flush_cache_on_key_added', 10, 2 ),
+				array( 'update_option_' . SettingsSchema::OPTION_NAME, 'flush_cache_on_key_changed', 10, 2 ),
+			),
+			ShortcodesPage::class      => array( array( 'admin_enqueue_scripts', 'enqueue' ) ),
+			BuilderPage::class         => array( array( 'admin_enqueue_scripts', 'enqueue' ) ),
+			DemoPage::class            => array( array( 'admin_enqueue_scripts', 'enqueue' ) ),
+			Notice::class              => array( array( 'admin_notices', 'maybe_show_exhausted' ) ),
+			PrivacyPolicy::class       => array( array( 'admin_init', 'register_content' ) ),
+			SiteHealth::class          => array( array( 'debug_information', 'add_section' ) ),
+			ActionLinks::class         => array(
+				array( 'plugin_action_links_' . plugin_basename( ROXYAPI_PLUGIN_FILE ), 'add_settings_link' ),
+				array( 'plugin_row_meta', 'add_row_meta', 10, 2 ),
+			),
+			DashboardWidget::class     => array(
+				array( 'wp_dashboard_setup', 'maybe_add_widget' ),
+				array( 'admin_enqueue_scripts', 'enqueue' ),
+			),
+			TestKeyRoute::class        => array( array( 'rest_api_init', 'register_routes' ) ),
+			GeocodeRoute::class        => array( array( 'rest_api_init', 'register_route' ) ),
+			SearchRoute::class         => array( array( 'rest_api_init', 'register_route' ) ),
+			ReportRoute::class         => array(
+				array( 'rest_api_init', 'register_route' ),
+				array( 'rest_pre_serve_request', 'serve', 10, 3 ),
+				array( 'rest_authentication_errors', 'stale_nonce', 101 ),
+			),
+			Category::class            => array( array( 'block_categories_all', 'add_category' ) ),
+			BlocksRegistrar::class     => array( array( 'init', 'register_blocks' ) ),
+			ShortcodesRegistrar::class => array(
+				array( 'init', 'register_hero' ),
+				array( 'init', 'register_generated', 20 ),
+			),
+			Bindings::class            => array( array( 'init', 'register_sources' ) ),
+			FormRouter::class          => array( array( 'init', 'maybe_handle', 5 ) ),
+			EphemerisNav::class        => array(
+				array( 'pre_do_shortcode_tag', 'attach', 10, 2 ),
+				array( 'do_shortcode_tag', 'append_nav', 10, 3 ),
+				array( 'render_block_data', 'filter_block_data' ),
+				array( 'render_block', 'append_block_nav', 10, 2 ),
+			),
+			UiBundle::class            => array(
+				array( 'wp_enqueue_scripts', 'register_scripts', 5 ),
+				array( 'enqueue_block_assets', 'register_scripts', 5 ),
+				array( 'admin_enqueue_scripts', 'register_scripts', 5 ),
+				array( 'enqueue_block_assets', 'enqueue_in_editor' ),
+			),
+			Theming::class             => array( array( 'language_attributes', 'html_theme_attr' ) ),
+		);
+		// Priority 5 so the handles are registered BEFORE shortcodes, blocks and
+		// the Demo page enqueue them at the default 10; an enqueue of a handle
+		// not yet registered silently does nothing.
+		$hooks[ self::class ] = array(
+			array( 'wp_enqueue_scripts', 'register_frontend_style', 5 ),
+			array( 'enqueue_block_assets', 'register_frontend_style', 5 ),
+			array( 'admin_enqueue_scripts', 'register_frontend_style', 5 ),
+			array( 'enqueue_block_assets', 'enqueue_style_in_editor' ),
+			array( 'wp_enqueue_scripts', 'register_geocode_script', 5 ),
+			array( 'admin_enqueue_scripts', 'register_geocode_script', 5 ),
+			array( 'wp_enqueue_scripts', 'register_viewer_zone_script', 5 ),
+			array( 'admin_enqueue_scripts', 'register_viewer_zone_script', 5 ),
+			array( 'admin_init', 'maybe_redirect_after_activation' ),
+		);
 		// Selling a report needs WooCommerce; without it nothing is hooked.
 		if ( class_exists( 'WooCommerce' ) ) {
-			ReportProduct::register();
-			Redemption::register();
+			$hooks[ ReportProduct::class ] = array(
+				array( 'woocommerce_product_data_tabs', 'tab' ),
+				array( 'woocommerce_product_data_panels', 'panel' ),
+				array( 'woocommerce_admin_process_product_object', 'save' ),
+			);
+			$hooks[ Redemption::class ]    = array(
+				array( 'woocommerce_checkout_create_order_line_item', 'snapshot', 10, 4 ),
+				array( 'woocommerce_order_details_after_order_table', 'order_page' ),
+				array( 'woocommerce_email_after_order_table', 'email', 10, 3 ),
+				array( 'woocommerce_my_account_my_orders_actions', 'account_actions', 10, 2 ),
+			);
+			$hooks[ self::class ][]        = array( 'before_woocommerce_init', 'declare_woocommerce_compatibility' );
 		}
+		return $hooks;
+	}
 
-		// Priority 5 so the handle is registered BEFORE shortcodes / blocks /
-		// the Demo page call wp_enqueue_style('roxyapi-frontend') at the
-		// default priority 10. Otherwise the enqueue silently no-ops because
-		// the handle has not been registered yet.
-		add_action( 'wp_enqueue_scripts', array( self::class, 'register_frontend_style' ), 5 );
-		add_action( 'enqueue_block_assets', array( self::class, 'register_frontend_style' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'register_frontend_style' ), 5 );
-		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_style_in_editor' ), 10 );
-
-		add_action( 'wp_enqueue_scripts', array( self::class, 'register_geocode_script' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'register_geocode_script' ), 5 );
-		add_action( 'wp_enqueue_scripts', array( self::class, 'register_viewer_zone_script' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'register_viewer_zone_script' ), 5 );
-
-		add_action( 'admin_init', array( self::class, 'maybe_redirect_after_activation' ) );
+	/**
+	 * Order data goes through the WooCommerce order and item APIs only, so
+	 * High-Performance Order Storage is supported. Declared here, where it
+	 * costs nothing, because WooCommerce asks on every request.
+	 *
+	 * @return void
+	 */
+	public static function declare_woocommerce_compatibility(): void {
+		if ( class_exists( FeaturesUtil::class ) ) {
+			FeaturesUtil::declare_compatibility( 'custom_order_tables', ROXYAPI_PLUGIN_FILE, true );
+		}
 	}
 
 	/**

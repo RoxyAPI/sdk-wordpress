@@ -57,19 +57,12 @@ class Test_Backwards_Compat extends \WP_UnitTestCase {
 	}
 
 	public function test_every_shipped_shortcode_attribute_is_still_accepted(): void {
-		global $shortcode_tags;
-
 		$shortcodes = $this->contract()['shortcodes'];
 		$this->ensure_registered( $shortcodes );
 		foreach ( $shortcodes as $tag => $attributes ) {
 			$this->assertTrue( shortcode_exists( $tag ), 'Missing 1.20.0 shortcode tag: ' . $tag );
-			if ( isset( Registrar::HERO_SHORTCODES[ $tag ] ) ) {
-				$class = Registrar::HERO_SHORTCODES[ $tag ];
-			} else {
-				$callback = $shortcode_tags[ $tag ];
-				$this->assertIsArray( $callback, $tag . ' must expose its shortcode callback class.' );
-				$class = is_object( $callback[0] ) ? get_class( $callback[0] ) : $callback[0];
-			}
+			$class = Registrar::class_for( $tag );
+			$this->assertNotNull( $class, $tag . ' must name its shortcode class.' );
 			$this->assertTrue( defined( $class . '::DEFAULTS' ), $tag . ' is missing DEFAULTS.' );
 			$missing = array_values( array_diff( $attributes, array_keys( $class::DEFAULTS ) ) );
 

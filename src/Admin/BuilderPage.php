@@ -17,10 +17,6 @@ class BuilderPage {
 
 	public const PAGE_SLUG = 'roxyapi-builder';
 
-	public static function register(): void {
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-	}
-
 	public static function render(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;

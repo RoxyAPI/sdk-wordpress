@@ -21,15 +21,6 @@ use RoxyAPI\Support\Sanitize;
 class Bindings {
 
 	/**
-	 * Register block binding sources.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_action( 'init', array( self::class, 'register_sources' ) );
-	}
-
-	/**
 	 * Register the roxyapi/daily-text binding source.
 	 *
 	 * @return void

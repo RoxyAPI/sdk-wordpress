@@ -41,21 +41,6 @@ class UiBundle {
 	private const LOCALE_DIR = 'assets/js/locales/';
 
 	/**
-	 * Hook the registration callbacks. Registration runs at priority 5 on the
-	 * frontend so the handle exists before any shortcode or block calls
-	 * {@link UiBundle::enqueue()} at the default priority 10. Block assets and
-	 * admin contexts (editor previews, the Demo page) register too.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_action( 'wp_enqueue_scripts', array( self::class, 'register_scripts' ), 5 );
-		add_action( 'enqueue_block_assets', array( self::class, 'register_scripts' ), 5 );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'register_scripts' ), 5 );
-		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_in_editor' ), 10 );
-	}
-
-	/**
 	 * Eager-enqueue the bundle inside the block editor so ServerSideRender
 	 * previews hydrate.
 	 *

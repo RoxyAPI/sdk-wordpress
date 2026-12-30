@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T18:52:08+00:00\n"
+"PO-Revision-Date: 2026-12-30T20:07:29+00:00\n"
 "POT-Creation-Date: 2026-08-09T20:56:28+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: RoxyAPI\n"
@@ -29,8 +29,7 @@ msgid "Add Astrology, Vedic, Forecast, Human Design, Chinese Astrology and Feng 
 msgstr "Astroloji, Vedik astroloji, tahmin, Human Design, Çin astrolojisi ve Feng Shui okumalarını herhangi bir WordPress yazısına, sayfasına veya bileşenine Gutenberg blokları ve kısa kodlar olarak ekleyin. Tek anahtarla 18'den fazla alan, sitenizin dilinde okumalar ve NASA JPL Horizons efemerisiyle doğrulanmış haritalar."
 
 #. Author of the plugin
-#: roxyapi.php:9
-#: src/Admin/Notice.php:106
+#: roxyapi.php:11
 #: src/Admin/SettingsPage.php:79
 #: src/Admin/SettingsPage.php:80
 #: src/Blocks/Category.php:36
@@ -39,7 +38,7 @@ msgid "RoxyAPI"
 msgstr "RoxyAPI"
 
 #. Author URI of the plugin
-#: roxyapi.php:10
+#: roxyapi.php:12
 msgid "https://roxyapi.com"
 msgstr ""
 
@@ -105,7 +104,7 @@ msgid "Testing..."
 msgstr "Test ediliyor..."
 
 #: src/Admin/Assets.php:57
-#: src/Api/TestKeyRoute.php:83
+#: src/Api/TestKeyRoute.php:85
 msgid "Connected."
 msgstr "Bağlandı."
 
@@ -126,18 +125,18 @@ msgid "Connection test failed. Try again in a moment."
 msgstr "Bağlantı testi başarısız oldu. Birazdan tekrar deneyin."
 
 #: src/Admin/Assets.php:62
-#: src/Admin/ShortcodesPage.php:114
+#: src/Admin/ShortcodesPage.php:106
 msgid "Copied"
 msgstr "Kopyalandı"
 
 #: src/Admin/Assets.php:63
-#: src/Admin/ShortcodesPage.php:115
+#: src/Admin/ShortcodesPage.php:107
 msgid "Copy failed"
 msgstr "Kopyalama başarısız oldu"
 
 #: src/Admin/Assets.php:64
 #: src/Admin/DashboardWidget.php:132
-#: src/Admin/ShortcodesPage.php:116
+#: src/Admin/ShortcodesPage.php:108
 #: templates/admin-quick-start.php:37
 #: templates/admin-shortcodes.php:143
 msgid "Copy"
@@ -208,19 +207,11 @@ msgstr "Çalıştır"
 msgid "Click Run above to render this shortcode live."
 msgstr "Bu kısa kodu canlı olarak görüntülemek için yukarıdaki Çalıştır'a tıklayın."
 
-#: src/Admin/Notice.php:107
-msgid "is installed but not yet connected."
-msgstr "kuruldu ama henüz bağlanmadı."
-
-#: src/Admin/Notice.php:109
-msgid "Add your API key"
-msgstr "API anahtarınızı ekleyin"
-
-#: src/Admin/Notice.php:189
+#: src/Admin/Notice.php:56
 msgid "RoxyAPI has used up its free daily allowance for now, so readings will return shortly. To keep every reading live without interruption,"
 msgstr "RoxyAPI ücretsiz günlük hakkını şimdilik doldurdu, bu yüzden yorumlar kısa süre içinde geri gelecek. Tüm yorumları kesintisiz canlı tutmak için,"
 
-#: src/Admin/Notice.php:194
+#: src/Admin/Notice.php:61
 msgid "add your API key"
 msgstr "API anahtarınızı ekleyin"
 
@@ -700,12 +691,12 @@ msgstr "Gelişmiş"
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: src/Admin/ShortcodesPage.php:117
+#: src/Admin/ShortcodesPage.php:109
 #: templates/admin-shortcodes.php:166
 msgid "No shortcodes match. Try a different domain or clear the search."
 msgstr "Eşleşen kısa kod bulunamadı. Farklı bir alan deneyin veya aramayı temizleyin."
 
-#: src/Admin/ShortcodesPage.php:118
+#: src/Admin/ShortcodesPage.php:110
 #: templates/admin-shortcodes.php:53
 #: templates/admin-shortcodes.php:60
 msgid "Search shortcodes"
@@ -833,63 +824,41 @@ msgid "The reading service is temporarily unavailable. Please try again in a few
 msgstr "Okuma hizmeti geçici olarak kullanılamıyor. Lütfen birkaç dakika sonra tekrar deneyin."
 
 #: src/Api/Client.php:275
-#: src/Api/ReportRoute.php:237
+#: src/Api/ReportRoute.php:250
 msgid "This reading could not be loaded right now. Please try again."
 msgstr "Bu okuma şu anda yüklenemedi. Lütfen tekrar deneyin."
 
-#: src/Api/GeocodeRoute.php:87
-#: src/Api/SearchRoute.php:101
+#: src/Api/GeocodeRoute.php:92
 msgid "Query is too short."
 msgstr "Sorgu çok kısa."
 
-#: src/Api/GeocodeRoute.php:90
-#: src/Api/SearchRoute.php:104
+#: src/Api/GeocodeRoute.php:95
 msgid "Query is too long."
 msgstr "Sorgu çok uzun."
 
-#: src/Api/GeocodeRoute.php:94
+#: src/Api/GeocodeRoute.php:124
 msgid "Too many city lookups. Try again shortly."
 msgstr "Çok fazla şehir araması yapıldı. Kısa süre sonra tekrar deneyin."
 
-#: src/Api/GeocodeRoute.php:110
-#: src/Api/SearchRoute.php:113
-#: src/Api/SearchRoute.php:119
+#: src/Api/GeocodeRoute.php:132
+#: src/Api/SearchRoute.php:101
+#: src/Api/SearchRoute.php:107
 msgid "Search is temporarily unavailable."
 msgstr "Arama geçici olarak kullanılamıyor."
 
-#: src/Api/ReportRoute.php:182
-#: src/Support/FormRouter.php:74
-msgid "Could not verify the form. Reload the page and try again."
-msgstr "Form doğrulanamadı. Sayfayı yenileyin ve tekrar deneyin."
-
-#: src/Api/ReportRoute.php:185
-#: src/Support/FormRouter.php:82
-msgid "Too many submissions. Please wait a minute and try again."
-msgstr "Çok fazla gönderim. Lütfen bir dakika bekleyip tekrar deneyin."
-
-#: src/Api/ReportRoute.php:188
-#: src/Support/FormRouter.php:96
-msgid "Please confirm consent before submitting."
-msgstr "Göndermeden önce lütfen onayı işaretleyin."
-
-#: src/Api/ReportRoute.php:194
-#: src/WooCommerce/Redemption.php:210
-msgid "All reports for this purchase have been created."
-msgstr "Bu satın alımın tüm raporları oluşturuldu."
-
-#: src/Api/SearchRoute.php:107
+#: src/Api/SearchRoute.php:95
 msgid "Too many searches. Try again shortly."
 msgstr "Çok fazla arama yapıldı. Kısa süre sonra tekrar deneyin."
 
-#: src/Api/TestKeyRoute.php:52
+#: src/Api/TestKeyRoute.php:54
 msgid "No API key configured."
 msgstr "Yapılandırılmış bir API anahtarı yok."
 
-#: src/Api/TestKeyRoute.php:64
+#: src/Api/TestKeyRoute.php:66
 msgid "Too many connection tests. Try again in an hour."
 msgstr "Çok fazla bağlantı testi yapıldı. Bir saat sonra tekrar deneyin."
 
-#: src/Blocks/Bindings.php:44
+#: src/Blocks/Bindings.php:41
 msgid "RoxyAPI Daily Horoscope"
 msgstr "RoxyAPI Günlük Burç Yorumu"
 
@@ -3239,8 +3208,8 @@ msgid "The number attribute is required. Example: %s"
 msgstr "number özniteliği zorunludur. Örnek: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Biorhythm.php:62
-#: src/Generated/Heroes/Biorhythm.php:97
+#: src/Generated/Heroes/Biorhythm.php:64
+#: src/Generated/Heroes/Biorhythm.php:100
 #: src/Generated/Heroes/LifePath.php:61
 #: src/Generated/Heroes/LifePath.php:96
 #, php-format
@@ -3248,10 +3217,10 @@ msgid "The birth_date attribute is required. Example: %s"
 msgstr "birth_date özniteliği zorunludur. Örnek: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Bodygraph.php:65
-#: src/Generated/Heroes/Bodygraph.php:102
-#: src/Generated/Heroes/NatalChart.php:65
-#: src/Generated/Heroes/NatalChart.php:102
+#: src/Generated/Heroes/Bodygraph.php:67
+#: src/Generated/Heroes/Bodygraph.php:105
+#: src/Generated/Heroes/NatalChart.php:67
+#: src/Generated/Heroes/NatalChart.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to UTC; pass an IANA name or decimal hours for accuracy). Example: %s"
 msgstr "birth_date, birth_time, lat ve lon öznitelikleri zorunludur (tz varsayılanı UTC; daha doğru sonuçlar için bir IANA adı veya ondalık saat kullanın). Örnek: %s"
@@ -3264,17 +3233,17 @@ msgid "The sign attribute is required. Example: %s"
 msgstr "sign özniteliği zorunludur. Örnek: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/KpChart.php:65
-#: src/Generated/Heroes/KpChart.php:102
-#: src/Generated/Heroes/MangalDosha.php:65
-#: src/Generated/Heroes/MangalDosha.php:102
+#: src/Generated/Heroes/KpChart.php:67
+#: src/Generated/Heroes/KpChart.php:105
+#: src/Generated/Heroes/MangalDosha.php:67
+#: src/Generated/Heroes/MangalDosha.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "birth_date, birth_time, lat ve lon öznitelikleri zorunludur (tz varsayılanı 5.5 IST). Örnek: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Kundli.php:65
-#: src/Generated/Heroes/Kundli.php:102
+#: src/Generated/Heroes/Kundli.php:67
+#: src/Generated/Heroes/Kundli.php:105
 #, php-format
 msgid "The birth_date, birth_time, lat, and lon attributes are required (tz defaults to 5.5 IST; pass an IANA name like Asia/Kolkata for DST-correct results). Example: %s"
 msgstr "birth_date, birth_time, lat ve lon öznitelikleri zorunludur (tz varsayılanı 5.5 IST; yaz saati açısından doğru sonuçlar için Asia/Kolkata gibi bir IANA adı kullanın). Örnek: %s"
@@ -3376,35 +3345,39 @@ msgid "The name and birth_date attributes are required. Example: %s"
 msgstr "name ve birth_date öznitelikleri zorunludur. Örnek: %s"
 
 #. translators: %s is the canonical example shortcode.
-#: src/Generated/Heroes/Panchang.php:64
-#: src/Generated/Heroes/Panchang.php:99
+#: src/Generated/Heroes/Panchang.php:66
+#: src/Generated/Heroes/Panchang.php:102
 #, php-format
 msgid "The date, lat, and lon attributes are required (tz defaults to 5.5 IST). Example: %s"
 msgstr "date, lat ve lon öznitelikleri zorunludur (tz varsayılanı 5.5 IST). Örnek: %s"
 
-#: src/Plugin.php:264
+#: src/Plugin.php:266
 msgid "Searching cities…"
 msgstr "Şehirler aranıyor…"
 
-#: src/Plugin.php:265
+#: src/Plugin.php:267
 msgid "No matching cities. Try a different spelling."
 msgstr "Eşleşen şehir bulunamadı. Farklı bir yazım deneyin."
 
-#: src/Plugin.php:266
+#: src/Plugin.php:268
 msgid "City selected."
 msgstr "Şehir seçildi."
 
-#: src/Plugin.php:267
+#: src/Plugin.php:269
 msgid "City search is unavailable right now. Please try again in a moment."
 msgstr "Şehir araması şu anda kullanılamıyor. Lütfen birazdan tekrar deneyin."
 
-#: src/Shortcodes/Horoscope.php:106
+#: src/Shortcodes/Horoscope.php:107
 msgid "Security check failed. Please reload the page and try again."
 msgstr "Güvenlik doğrulaması başarısız oldu. Lütfen sayfayı yenileyip tekrar deneyin."
 
-#: src/Shortcodes/Horoscope.php:109
+#: src/Shortcodes/Horoscope.php:110
 msgid "Too many requests. Please try again in an hour."
 msgstr "Çok fazla istek gönderildi. Lütfen bir saat sonra tekrar deneyin."
+
+#: src/Shortcodes/Registrar.php:106
+msgid "This reading is missing from the plugin files. Update or reinstall RoxyAPI to restore it."
+msgstr "Bu okuma eklenti dosyalarında eksik. Geri getirmek için RoxyAPI eklentisini güncelleyin veya yeniden kurun."
 
 #: src/Support/Attribution.php:209
 msgid "Spiritual data by RoxyAPI"
@@ -3420,19 +3393,19 @@ msgstr "RoxyAPI tarafından %s verileri"
 msgid "For entertainment purposes only. Not a substitute for medical, legal, or financial advice."
 msgstr "Yalnızca eğlence amaçlıdır. Tıbbi, hukuki veya finansal tavsiye yerine geçmez."
 
-#: src/Support/EphemerisNav.php:252
+#: src/Support/EphemerisNav.php:263
 msgid "Ephemeris month"
 msgstr "Efemeris ayı"
 
-#: src/Support/EphemerisNav.php:254
+#: src/Support/EphemerisNav.php:265
 msgid "Previous month"
 msgstr "Önceki ay"
 
-#: src/Support/EphemerisNav.php:256
+#: src/Support/EphemerisNav.php:267
 msgid "Next month"
 msgstr "Sonraki ay"
 
-#: src/Support/EphemerisNav.php:292
+#: src/Support/EphemerisNav.php:303
 #: blocks/generated/calculate-bridge-numbers/index.js:25
 #: blocks/generated/calculate-maturity/index.js:39
 #: blocks/generated/calculate-personal-day/index.js:11
@@ -3456,7 +3429,7 @@ msgstr "Sonraki ay"
 msgid "Month"
 msgstr "Ay"
 
-#: src/Support/EphemerisNav.php:300
+#: src/Support/EphemerisNav.php:311
 #: blocks/generated/calculate-annual-forecast/index.js:70
 #: blocks/generated/calculate-bridge-numbers/index.js:18
 #: blocks/generated/calculate-maturity/index.js:32
@@ -3486,7 +3459,7 @@ msgstr "Ay"
 msgid "Year"
 msgstr "Yıl"
 
-#: src/Support/EphemerisNav.php:309
+#: src/Support/EphemerisNav.php:320
 msgid "Show month"
 msgstr "Ayı göster"
 
@@ -3513,8 +3486,8 @@ msgstr "Bir şehir adı yazmaya başlayın"
 
 #. translators: %s: field label
 #: src/Support/FormRenderer.php:406
-#: src/Support/FormRouter.php:435
-#: src/Support/FormRouter.php:449
+#: src/Support/FormRouter.php:455
+#: src/Support/FormRouter.php:469
 #, php-format
 msgid "%s is required."
 msgstr "%s zorunludur."
@@ -3544,22 +3517,39 @@ msgstr "Arama şu anda kullanılamıyor. Lütfen birazdan tekrar deneyin."
 msgid "I consent to sending my inputs to generate this reading. See the Privacy Policy for details."
 msgstr "Bu okumanın oluşturulması için bilgilerimin gönderilmesini onaylıyorum. Ayrıntılar için Gizlilik Politikasına bakın."
 
+#: src/Support/FormRouter.php:238
+msgid "Could not verify the form. Reload the page and try again."
+msgstr "Form doğrulanamadı. Sayfayı yenileyin ve tekrar deneyin."
+
+#: src/Support/FormRouter.php:240
+msgid "Too many submissions. Please wait a minute and try again."
+msgstr "Çok fazla gönderim. Lütfen bir dakika bekleyip tekrar deneyin."
+
+#: src/Support/FormRouter.php:242
+msgid "Please confirm consent before submitting."
+msgstr "Göndermeden önce lütfen onayı işaretleyin."
+
+#: src/Support/FormRouter.php:244
+#: src/WooCommerce/Redemption.php:210
+msgid "All reports for this purchase have been created."
+msgstr "Bu satın alımın tüm raporları oluşturuldu."
+
 #. translators: %s: number of table rows.
 #: src/Support/GenericRenderer.php:527
 #, php-format
 msgid "%s rows"
 msgstr "%s satır"
 
-#: src/Support/Templates.php:89
+#: src/Support/Templates.php:94
 msgid "Admin only:"
 msgstr "Yalnızca yöneticiler:"
 
-#: src/Support/Templates.php:92
+#: src/Support/Templates.php:97
 msgid "What this means"
 msgstr "Bu ne anlama geliyor"
 
 #. translators: 1: suggested HTTP method + path, 2: optional endpoint hint
-#: src/Support/Templates.php:102
+#: src/Support/Templates.php:107
 #, php-format
 msgid "Did you mean: %1$s%2$s"
 msgstr "Şunu mu demek istediniz: %1$s%2$s"
@@ -4123,15 +4113,15 @@ msgstr "Dene"
 msgid "Customize"
 msgstr "Özelleştir"
 
-#: templates/horoscope-form.php:47
+#: templates/horoscope-form.php:35
 msgid "Your zodiac sign"
 msgstr "Burcunuz"
 
-#: templates/horoscope-form.php:50
+#: templates/horoscope-form.php:38
 msgid "Pick a sign"
 msgstr "Bir burç seçin"
 
-#: templates/horoscope-form.php:61
+#: templates/horoscope-form.php:49
 msgid "Read my horoscope"
 msgstr "Burç yorumumu oku"
 

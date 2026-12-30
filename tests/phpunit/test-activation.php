@@ -9,7 +9,7 @@ namespace RoxyAPI\Tests;
 
 use RoxyAPI\Activation;
 use RoxyAPI\Admin\BuilderPage;
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 use RoxyAPI\Plugin;
 use RoxyAPI\Support\Encryption;
@@ -45,7 +45,7 @@ class Test_Activation extends \WP_UnitTestCase {
 	public function test_deactivate_does_not_delete_user_data(): void {
 		// Detach the sanitize callback so update_option preserves the value.
 		remove_filter(
-			'sanitize_option_' . SettingsPage::OPTION_NAME,
+			'sanitize_option_' . SettingsSchema::OPTION_NAME,
 			array( \RoxyAPI\Admin\SettingsFields::class, 'sanitize' )
 		);
 		$enc = Encryption::encrypt( 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.0123456789abcdef.deact' );

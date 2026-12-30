@@ -27,7 +27,7 @@ class Test_Upgrade_From_1_35 extends \WP_UnitTestCase {
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		parent::tearDown();
 	}
 
@@ -72,10 +72,10 @@ class Test_Upgrade_From_1_35 extends \WP_UnitTestCase {
 
 	public function test_every_1_35_setting_survives_upgrade_read_and_resave(): void {
 		$row = $this->saved_row();
-		update_option( SettingsPage::OPTION_NAME, $row );
+		update_option( SettingsSchema::OPTION_NAME, $row );
 
 		Activation::upgrade();
-		$this->assertSame( $row, get_option( SettingsPage::OPTION_NAME ), 'The upgrade rewrites nothing a 1.35.0 site saved.' );
+		$this->assertSame( $row, get_option( SettingsSchema::OPTION_NAME ), 'The upgrade rewrites nothing a 1.35.0 site saved.' );
 		$read = SettingsSchema::get_option();
 		foreach ( $row as $key => $value ) {
 			$this->assertSame( $value, $read[ $key ], $key );
@@ -84,8 +84,8 @@ class Test_Upgrade_From_1_35 extends \WP_UnitTestCase {
 
 		// The settings form posts every field back, the key field empty.
 		$post = array_diff_key( $row, array( 'api_key_encrypted' => '' ) ) + array( 'api_key' => '' );
-		update_option( SettingsPage::OPTION_NAME, sanitize_option( SettingsPage::OPTION_NAME, $post ) );
-		$saved = get_option( SettingsPage::OPTION_NAME );
+		update_option( SettingsSchema::OPTION_NAME, sanitize_option( SettingsSchema::OPTION_NAME, $post ) );
+		$saved = get_option( SettingsSchema::OPTION_NAME );
 		foreach ( $row as $key => $value ) {
 			$this->assertEquals( $value, $saved[ $key ], $key . ' after an untouched save' );
 		}

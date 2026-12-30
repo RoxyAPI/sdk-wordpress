@@ -103,7 +103,7 @@ class Test_Editor_Translations extends \WP_UnitTestCase {
 		$expected = sprintf(
 			'%s/roxyapi-es_ES-%s.json',
 			$languages,
-			md5( 'build/blocks/' . self::SAMPLE_SLUG . '/index.js' )
+			md5( 'build/blocks/roxyapi-generated/index.js' )
 		);
 		$this->assertFileExists(
 			$expected,
@@ -126,7 +126,7 @@ class Test_Editor_Translations extends \WP_UnitTestCase {
 		$this->assertArrayHasKey(
 			'Reading Settings',
 			$messages,
-			'Strings from the shared editor are bundled into every block, so they belong in every catalogue.'
+			'Every generated block and the shared editor build into one bundle, so one catalogue carries them all.'
 		);
 	}
 

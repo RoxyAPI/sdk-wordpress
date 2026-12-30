@@ -295,6 +295,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.36.0 =
+* Improved: pages load fewer files and use less memory.
+* Fixed: colours, spacing and alignment set on a block in the editor now show on the page.
+* Fixed: a form on a page whose address holds accented or non-Latin letters sends visitors back to that same page.
+* Fixed: a theme copy of the horoscope form in your-theme/roxyapi/ is used, child theme first.
+
 = 1.35.1 =
 * Fixed: today, tomorrow and yesterday follow your site clock, so a horoscope no longer shows the previous day on sites west of UTC.
 * Fixed: a birth date not written as YYYY-MM-DD asks for the date again instead of reading today.
@@ -351,13 +357,12 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 * Fixed: charts keep their own letter spacing and focus outline on any theme, so labels such as the Vastu mandala names stay readable.
 * Improved: cleaner text for every reading without a chart.
 
-= 1.26.0 =
-* Improved: every zodiac, planet and I Ching symbol in a reading draws in one dedicated symbol font, loaded from your own site, so a chart looks the same on every device.
-* New: the moon calendar shows the Moon sign of every day.
-
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.36.0 =
+Pages load fewer files and use less memory, and block styles set in the editor now show.
 
 = 1.35.1 =
 Horoscopes follow your site day, and the suggested privacy text matches what the plugin does.

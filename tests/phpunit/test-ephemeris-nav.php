@@ -55,7 +55,7 @@ class Test_Ephemeris_Nav extends Mock_Http_TestCase {
 		add_filter( 'pre_http_request', array( $this, 'record_request' ), 1, 3 );
 
 		Registrar::register_generated();
-		EphemerisNav::register();
+		\RoxyAPI\Plugin::add_hooks( EphemerisNav::class );
 
 		$_SERVER['REQUEST_URI'] = '/?page_id=70';
 		Cache::flush_all();

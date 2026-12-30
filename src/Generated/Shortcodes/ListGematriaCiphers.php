@@ -34,13 +34,6 @@ class ListGematriaCiphers {
 		'hide_sections' => 'inherit',
 	);
 
-	public static function register(): void {
-		if ( shortcode_exists( self::TAG ) ) {
-			return;
-		}
-		add_shortcode( self::TAG, array( self::class, 'render' ) );
-	}
-
 	public static function render( $atts, $content = '', $tag = '' ): string {
 		$atts = shortcode_atts(
 			self::DEFAULTS,

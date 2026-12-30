@@ -19,7 +19,7 @@
 namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\SettingsFields;
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Generated\ComponentMap;
 use RoxyAPI\Support\ComponentRenderer;
 use RoxyAPI\Support\Sanitize;
@@ -29,20 +29,20 @@ class Test_Hide_Sections extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		// Settings errors are request-global, so a notice raised by one test
 		// would otherwise satisfy the next one's assertion.
 		$GLOBALS['wp_settings_errors'] = array();
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		$GLOBALS['wp_settings_errors'] = array();
 		parent::tearDown();
 	}
 
 	private function set_hide_sections( string $value ): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'hide_sections' => $value ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'hide_sections' => $value ) );
 	}
 
 	/**
@@ -395,24 +395,24 @@ class Test_Hide_Sections extends \WP_UnitTestCase {
 	public function test_an_unrecognised_name_is_reported( string $value, string $named ): void {
 		SettingsFields::sanitize( array( 'hide_sections' => $value ) );
 
-		$codes = wp_list_pluck( get_settings_errors( SettingsPage::OPTION_NAME ), 'code' );
+		$codes = wp_list_pluck( get_settings_errors( SettingsSchema::OPTION_NAME ), 'code' );
 		$this->assertContains( 'unknown_hide_sections', $codes, "Saving \"{$value}\" must say so rather than hide nothing in silence." );
 
-		$messages = implode( ' ', wp_list_pluck( get_settings_errors( SettingsPage::OPTION_NAME ), 'message' ) );
+		$messages = implode( ' ', wp_list_pluck( get_settings_errors( SettingsSchema::OPTION_NAME ), 'message' ) );
 		$this->assertStringContainsString( $named, $messages, 'The message has to name the entry that did nothing.' );
 	}
 
 	public function test_a_recognised_name_is_not_reported(): void {
 		SettingsFields::sanitize( array( 'hide_sections' => '  Patterns , details ' ) );
 
-		$codes = wp_list_pluck( get_settings_errors( SettingsPage::OPTION_NAME ), 'code' );
+		$codes = wp_list_pluck( get_settings_errors( SettingsSchema::OPTION_NAME ), 'code' );
 		$this->assertNotContains( 'unknown_hide_sections', $codes );
 	}
 
 	public function test_an_empty_value_is_not_reported(): void {
 		SettingsFields::sanitize( array( 'hide_sections' => '' ) );
 
-		$codes = wp_list_pluck( get_settings_errors( SettingsPage::OPTION_NAME ), 'code' );
+		$codes = wp_list_pluck( get_settings_errors( SettingsSchema::OPTION_NAME ), 'code' );
 		$this->assertNotContains( 'unknown_hide_sections', $codes );
 	}
 

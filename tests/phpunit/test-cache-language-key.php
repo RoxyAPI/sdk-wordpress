@@ -21,27 +21,27 @@
 
 namespace RoxyAPI\Tests;
 
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 
 class Test_Cache_Language_Key extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		wp_cache_flush();
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		wp_cache_flush();
 		parent::tearDown();
 	}
 
 	private function set_language( string $lang ): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'display_language' => $lang ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'display_language' => $lang ) );
 	}
 
 	/**

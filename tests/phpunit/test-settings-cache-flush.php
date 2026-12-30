@@ -16,6 +16,7 @@
 namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 
 class Test_Settings_Cache_Flush extends \WP_UnitTestCase {
 
@@ -24,14 +25,14 @@ class Test_Settings_Cache_Flush extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		// Wire the add_option_/update_option_ cache-flush hooks under test
 		// (idempotent: re-adding the same static callback overwrites its slot).
-		SettingsPage::register();
+		\RoxyAPI\Plugin::add_hooks( SettingsPage::class );
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		delete_transient( 'roxyapi_probe' );
 		parent::tearDown();
 	}
@@ -55,28 +56,28 @@ class Test_Settings_Cache_Flush extends \WP_UnitTestCase {
 		$this->assertTrue( $this->probe_row_exists(), 'sanity: probe transient seeded' );
 
 		// No option row yet, so add_option_ fires rather than update_option_.
-		update_option( SettingsPage::OPTION_NAME, self::KEY_A );
+		update_option( SettingsSchema::OPTION_NAME, self::KEY_A );
 
 		$this->assertFalse( $this->probe_row_exists(), 'connecting a key must flush roxyapi_ transients' );
 	}
 
 	public function test_key_rotation_flushes_cache(): void {
-		update_option( SettingsPage::OPTION_NAME, self::KEY_A );
+		update_option( SettingsSchema::OPTION_NAME, self::KEY_A );
 		$this->seed_cache();
 
 		// Existing row, key value changes: update_option_ fires.
-		update_option( SettingsPage::OPTION_NAME, self::KEY_B );
+		update_option( SettingsSchema::OPTION_NAME, self::KEY_B );
 
 		$this->assertFalse( $this->probe_row_exists(), 'rotating the key must flush the cache' );
 	}
 
 	public function test_unrelated_setting_save_does_not_flush(): void {
-		update_option( SettingsPage::OPTION_NAME, self::KEY_A );
+		update_option( SettingsSchema::OPTION_NAME, self::KEY_A );
 		$this->seed_cache();
 
 		// Same key, a different field changes: the cache must survive.
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'api_key_encrypted' => 'cipher-aaa',
 				'cache_preset'      => 'fresh',

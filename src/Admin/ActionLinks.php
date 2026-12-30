@@ -13,14 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ActionLinks {
 
-	public static function register(): void {
-		add_filter(
-			'plugin_action_links_' . plugin_basename( ROXYAPI_PLUGIN_FILE ),
-			array( self::class, 'add_settings_link' )
-		);
-		add_filter( 'plugin_row_meta', array( self::class, 'add_row_meta' ), 10, 2 );
-	}
-
 	/**
 	 * Add settings link to the plugins list.
 	 *

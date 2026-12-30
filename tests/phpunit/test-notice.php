@@ -34,7 +34,7 @@ class Test_Notice extends \WP_UnitTestCase {
 	}
 
 	public function test_no_onboarding_notice_or_its_ajax_endpoint_ships(): void {
-		Notice::register();
+		\RoxyAPI\Plugin::add_hooks( Notice::class );
 		$this->assertFalse( has_action( 'wp_ajax_roxyapi_dismiss_notice' ) );
 		$this->assertFileDoesNotExist( dirname( ROXYAPI_PLUGIN_FILE ) . '/assets/js/admin-notice-dismiss.js' );
 	}

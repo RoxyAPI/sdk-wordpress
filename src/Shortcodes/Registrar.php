@@ -3,6 +3,9 @@
  * Shortcode registration. Hero shortcodes register first; generated shortcodes
  * skip any tag already registered. Hero always wins.
  *
+ * Every long-tail tag points at one dispatcher, so a class loads only when
+ * its tag renders: a page with no reading compiles none of them.
+ *
  * @package RoxyAPI
  */
 
@@ -11,6 +14,10 @@ namespace RoxyAPI\Shortcodes;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+use RoxyAPI\Generated\ShortcodeMap;
+use RoxyAPI\Support\Templates;
+use WP_Error;
 
 class Registrar {
 
@@ -48,11 +55,6 @@ class Registrar {
 		'roxy_report'             => \RoxyAPI\Generated\Heroes\Report::class,
 	);
 
-	public static function register(): void {
-		add_action( 'init', array( self::class, 'register_hero' ), 10 );
-		add_action( 'init', array( self::class, 'register_generated' ), 20 );
-	}
-
 	public static function register_hero(): void {
 		foreach ( self::HERO_SHORTCODES as $tag => $class ) {
 			if ( shortcode_exists( $tag ) ) {
@@ -68,6 +70,36 @@ class Registrar {
 	}
 
 	public static function register_generated(): void {
-		\RoxyAPI\Generated\ShortcodeBootstrap::register();
+		foreach ( ShortcodeMap::TAGS as $tag => $class ) {
+			if ( ! shortcode_exists( $tag ) ) {
+				add_shortcode( $tag, array( self::class, 'render_generated' ) );
+			}
+		}
+	}
+
+	/**
+	 * The class behind a registered tag, hero or long tail.
+	 *
+	 * @param string $tag Shortcode tag.
+	 * @return class-string|null
+	 */
+	public static function class_for( string $tag ): ?string {
+		return self::HERO_SHORTCODES[ $tag ] ?? ShortcodeMap::TAGS[ $tag ] ?? null;
+	}
+
+	/**
+	 * The one callback for every long-tail tag. A class missing from disk (a
+	 * half-copied update) tells the site owner and shows visitors nothing.
+	 *
+	 * @param mixed  $atts    Shortcode attributes.
+	 * @param mixed  $content Enclosed content.
+	 * @param string $tag     Shortcode tag.
+	 */
+	public static function render_generated( $atts, $content = '', $tag = '' ): string {
+		$class = ShortcodeMap::TAGS[ $tag ] ?? '';
+		if ( $class === '' || ! class_exists( $class ) ) {
+			return Templates::api_error( new WP_Error( 'roxyapi_not_configured', __( 'This reading is missing from the plugin files. Update or reinstall RoxyAPI to restore it.', 'roxyapi' ) ) );
+		}
+		return $class::render( $atts, is_string( $content ) ? $content : '', (string) $tag );
 	}
 }

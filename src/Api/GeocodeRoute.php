@@ -42,10 +42,6 @@ class GeocodeRoute {
 	/** Default page size for the upstream call. Stripped to top N for the UI. */
 	private const UPSTREAM_LIMIT = 8;
 
-	public static function register(): void {
-		add_action( 'rest_api_init', array( self::class, 'register_route' ) );
-	}
-
 	public static function register_route(): void {
 		register_rest_route(
 			Plugin::REST_NAMESPACE,

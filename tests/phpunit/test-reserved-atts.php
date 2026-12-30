@@ -35,7 +35,7 @@
 namespace RoxyAPI\Tests;
 
 use RoxyAPI\Api\Cache;
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Shortcodes\Registrar;
 use RoxyAPI\Support\ComponentRenderer;
 use RoxyAPI\Support\FormRouter;
@@ -67,12 +67,12 @@ class Test_Reserved_Atts extends Mock_Http_TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		unset( $_GET['roxyapi_r'] );
 		parent::tearDown();
@@ -221,7 +221,7 @@ class Test_Reserved_Atts extends Mock_Http_TestCase {
 	public function test_the_site_setting_reaches_the_hand_written_hero_for_every_reserved_attribute(): void {
 		foreach ( array_keys( $this->reserved_atts() ) as $att ) {
 			$sample = self::SAMPLES[ $att ];
-			update_option( SettingsPage::OPTION_NAME, array( $att => $sample['value'] ) );
+			update_option( SettingsSchema::OPTION_NAME, array( $att => $sample['value'] ) );
 			$this->mock_responses = array( '/astrology/horoscope/' => $this->horoscope_data() );
 
 			Cache::flush_all();
@@ -232,7 +232,7 @@ class Test_Reserved_Atts extends Mock_Http_TestCase {
 				"The {$att} site setting must reach [roxy_horoscope] when the placement says nothing."
 			);
 
-			delete_option( SettingsPage::OPTION_NAME );
+			delete_option( SettingsSchema::OPTION_NAME );
 		}
 	}
 

@@ -19,15 +19,6 @@ class Notice {
 	private const EXHAUSTED_TRANSIENT = 'roxyapi_free_tier_exhausted_seen';
 
 	/**
-	 * Register the notice.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_action( 'admin_notices', array( self::class, 'maybe_show_exhausted' ) );
-	}
-
-	/**
 	 * Whether the notice renders: an admin, no key, and the transient
 	 * `Client::error_from_response` sets while the allowance is used up. Its
 	 * dismiss button hides it for the page; the transient expiring ends it.

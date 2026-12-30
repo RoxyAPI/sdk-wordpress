@@ -26,10 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class PrivacyPolicy {
 
-	public static function register(): void {
-		add_action( 'admin_init', array( self::class, 'register_content' ) );
-	}
-
 	/**
 	 * Register the suggested privacy-policy section. Idempotent —
 	 * `wp_add_privacy_policy_content` deduplicates by plugin name.

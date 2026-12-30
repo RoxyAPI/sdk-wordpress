@@ -14,7 +14,7 @@
 
 namespace RoxyAPI\Tests;
 
-use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 
 class Test_Post_Language_Query extends \WP_UnitTestCase {
@@ -24,7 +24,7 @@ class Test_Post_Language_Query extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		wp_cache_flush();
 		$this->seen = array();
@@ -33,7 +33,7 @@ class Test_Post_Language_Query extends \WP_UnitTestCase {
 
 	public function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'capture' ), 10 );
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		wp_cache_flush();
 		parent::tearDown();
@@ -51,7 +51,7 @@ class Test_Post_Language_Query extends \WP_UnitTestCase {
 	}
 
 	private function set_language( string $lang ): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'display_language' => $lang ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'display_language' => $lang ) );
 	}
 
 	/** Decoded JSON body of the captured request. */

@@ -37,6 +37,9 @@ use RoxyAPI\Support\Theming;
 
 class SettingsSchema {
 
+	/** The one option every setting is stored in. */
+	public const OPTION_NAME = 'roxyapi_settings';
+
 	/**
 	 * Return every field descriptor in canonical order. Filter
 	 * `roxyapi_settings_schema` lets extensions append, override, or
@@ -184,7 +187,7 @@ class SettingsSchema {
 	 * @return array<string, mixed>
 	 */
 	public static function get_option(): array {
-		$saved = get_option( SettingsPage::OPTION_NAME, array() );
+		$saved = get_option( self::OPTION_NAME, array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}

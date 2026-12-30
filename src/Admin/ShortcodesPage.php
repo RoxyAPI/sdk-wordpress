@@ -21,17 +21,6 @@ class ShortcodesPage {
 	public const PAGE_SLUG = 'roxyapi-shortcodes';
 
 	/**
-	 * Hook the page-specific asset enqueue. The menu entry itself is
-	 * registered by SettingsPage::add_menu so the parent slug stays under
-	 * the same top-level menu.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-	}
-
-	/**
 	 * Render the library. All output goes through the shared Templates
 	 * helper which already handles escaping per-row.
 	 *

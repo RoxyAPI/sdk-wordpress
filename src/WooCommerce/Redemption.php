@@ -21,7 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use RoxyAPI\Api\ReportRoute;
 use WC_Cache_Helper;
 use WC_Order;
@@ -38,21 +37,6 @@ class Redemption {
 
 	/** How long a link holds; the order page always prints a fresh one. */
 	private const LINK_TTL = 7 * DAY_IN_SECONDS;
-
-	public static function register(): void {
-		add_action( 'before_woocommerce_init', array( self::class, 'declare_compatibility' ) );
-		add_action( 'woocommerce_checkout_create_order_line_item', array( self::class, 'snapshot' ), 10, 4 );
-		add_action( 'woocommerce_order_details_after_order_table', array( self::class, 'order_page' ) );
-		add_action( 'woocommerce_email_after_order_table', array( self::class, 'email' ), 10, 3 );
-		add_filter( 'woocommerce_my_account_my_orders_actions', array( self::class, 'account_actions' ), 10, 2 );
-	}
-
-	/** Order data goes through the WooCommerce order and item APIs only, so High-Performance Order Storage is supported. */
-	public static function declare_compatibility(): void {
-		if ( class_exists( FeaturesUtil::class ) ) {
-			FeaturesUtil::declare_compatibility( 'custom_order_tables', ROXYAPI_PLUGIN_FILE, true );
-		}
-	}
 
 	/**
 	 * Report items of an order, each with how many reports it still holds.

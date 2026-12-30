@@ -66,15 +66,6 @@ class Theming {
 	);
 
 	/**
-	 * Hook the `<html>` filter.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_filter( 'language_attributes', array( self::class, 'html_theme_attr' ) );
-	}
-
-	/**
 	 * Token names in emit order.
 	 *
 	 * @return array<int, string>
@@ -312,7 +303,6 @@ class Theming {
 		$opts = SettingsSchema::get_option();
 		return Sanitize::section_names( $opts['hide_sections'] ?? '' );
 	}
-
 
 	/**
 	 * Custom-property declarations for one mode.

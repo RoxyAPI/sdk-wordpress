@@ -9,9 +9,8 @@
  * with no build in it. Without a map, make-json would name every catalogue
  * after a source path and WordPress would never look for one.
  *
- * `_shared/generated-edit.js` is bundled into every generated block, so its
- * strings belong in every one of those catalogues; make-json takes a list of
- * destinations for exactly that case. A reference the map does not list is
+ * Every generated block, and `_shared/generated-edit.js` they all use, is built
+ * into ONE bundle, `build/blocks/roxyapi-generated/index.js`. A reference the map does not list is
  * dropped, which is also how the redundant built-bundle references stay out
  * when a POT happens to have been extracted with build/ present.
  *
@@ -27,6 +26,7 @@ const __dirname = path.dirname( fileURLToPath( import.meta.url ) );
 const ROOT = path.join( __dirname, '..' );
 const BUILT_BLOCKS = path.join( ROOT, 'build', 'blocks' );
 const SHARED_EDITOR = 'blocks/_shared/generated-edit.js';
+const GENERATED_BUNDLE = 'build/blocks/roxyapi-generated/index.js';
 const OUT = path.join( ROOT, 'build', 'i18n-map.json' );
 
 /**
@@ -56,25 +56,31 @@ for ( const file of await fs.readdir( LANGUAGES ) ) {
 
 const entries = await fs.readdir( BUILT_BLOCKS, { withFileTypes: true } );
 const map = {};
-const generatedBundles = [];
 let bundles = 0;
+
+if ( await exists( GENERATED_BUNDLE ) ) {
+	bundles++;
+	map[ SHARED_EDITOR ] = GENERATED_BUNDLE;
+	for ( const entry of await fs.readdir(
+		path.join( ROOT, 'blocks', 'generated' ),
+		{ withFileTypes: true }
+	) ) {
+		if ( entry.isDirectory() ) {
+			map[ `blocks/generated/${ entry.name }/index.js` ] =
+				GENERATED_BUNDLE;
+		}
+	}
+}
 
 for ( const entry of entries ) {
 	if ( ! entry.isDirectory() ) {
 		continue;
 	}
 	const bundle = `build/blocks/${ entry.name }/index.js`;
-	if ( ! ( await exists( bundle ) ) ) {
+	if ( bundle === GENERATED_BUNDLE || ! ( await exists( bundle ) ) ) {
 		continue;
 	}
 	bundles++;
-
-	const generated = `blocks/generated/${ entry.name }/index.js`;
-	if ( await exists( generated ) ) {
-		map[ generated ] = bundle;
-		generatedBundles.push( bundle );
-		continue;
-	}
 
 	// Hero blocks are hand-written and split their editor across two files.
 	for ( const file of [ 'index.js', 'edit.js' ] ) {
@@ -83,10 +89,6 @@ for ( const entry of entries ) {
 			map[ source ] = bundle;
 		}
 	}
-}
-
-if ( generatedBundles.length > 0 ) {
-	map[ SHARED_EDITOR ] = generatedBundles;
 }
 
 if ( bundles === 0 ) {

@@ -19,17 +19,6 @@ class DashboardWidget {
 	private const WIDGET_ID = 'roxyapi_connection_widget';
 
 	/**
-	 * Register the widget. Capability checked before adding so non-admins
-	 * never see it.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		add_action( 'wp_dashboard_setup', array( self::class, 'maybe_add_widget' ) );
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-	}
-
-	/**
 	 * Add the widget if the current user can manage options.
 	 *
 	 * @return void

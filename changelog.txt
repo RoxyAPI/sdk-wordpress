@@ -3,6 +3,12 @@
 The full release history for the RoxyAPI plugin. The most recent releases are
 also listed in readme.txt, which wordpress.org displays on the plugin page.
 
+= 1.36.0 =
+* Improved: pages load fewer files and use less memory.
+* Fixed: colours, spacing and alignment set on a block in the editor now show on the page.
+* Fixed: a form on a page whose address holds accented or non-Latin letters sends visitors back to that same page.
+* Fixed: a theme copy of the horoscope form in your-theme/roxyapi/ is used, child theme first.
+
 = 1.35.1 =
 * Fixed: today, tomorrow and yesterday follow your site clock, so a horoscope no longer shows the previous day on sites west of UTC.
 * Fixed: a birth date not written as YYYY-MM-DD asks for the date again instead of reading today.

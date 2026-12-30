@@ -14,6 +14,7 @@ namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\SettingsFields;
 use RoxyAPI\Admin\SettingsPage;
+use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Support\ApiKey;
 use RoxyAPI\Support\Encryption;
 
@@ -29,7 +30,7 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 		// Each data-provider row is its own request: clear accumulated notices so
 		// the rejection assertions only see errors raised by the call under test.
 		$GLOBALS['wp_settings_errors'] = array();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		// Re-register the option directly. We avoid `do_action('admin_init')`
 		// here because that fires every admin_init hook in the test process,
 		// some of which (`auth_redirect`, `nocache_headers`, etc.) try to send
@@ -38,7 +39,7 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 	}
 
 	public function tearDown(): void {
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		parent::tearDown();
 	}
 
@@ -49,14 +50,14 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 	 */
 	public function test_sanitize_chain_preserves_encrypted_value_through_both_passes(): void {
 		// Pass 1: explicit sanitize_option() pre-write (mirrors options.php).
-		$pass1 = sanitize_option( SettingsPage::OPTION_NAME, array( 'api_key' => self::VALID_KEY ) );
+		$pass1 = sanitize_option( SettingsSchema::OPTION_NAME, array( 'api_key' => self::VALID_KEY ) );
 		$this->assertNotEmpty( $pass1['api_key_encrypted'], 'pass 1 must produce ciphertext' );
 
 		// Pass 2: update_option() internally re-runs sanitize_option(); the
 		// DB row is still the OLD empty value at this moment.
-		update_option( SettingsPage::OPTION_NAME, $pass1 );
+		update_option( SettingsSchema::OPTION_NAME, $pass1 );
 
-		$stored = get_option( SettingsPage::OPTION_NAME );
+		$stored = get_option( SettingsSchema::OPTION_NAME );
 		$this->assertNotEmpty(
 			$stored['api_key_encrypted'],
 			'second sanitize pass must not clobber the encrypted value when the DB still holds the old empty row'
@@ -76,9 +77,9 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 			'form_title'      => 'Back\\slash',
 			'report_footer'   => 'A \\ B',
 		);
-		update_option( SettingsPage::OPTION_NAME, sanitize_option( SettingsPage::OPTION_NAME, $typed ) );
+		update_option( SettingsSchema::OPTION_NAME, sanitize_option( SettingsSchema::OPTION_NAME, $typed ) );
 
-		$stored = get_option( SettingsPage::OPTION_NAME );
+		$stored = get_option( SettingsSchema::OPTION_NAME );
 		foreach ( $typed as $key => $value ) {
 			$this->assertSame( $value, $stored[ $key ], $key );
 		}
@@ -106,7 +107,7 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 	public function test_sanitize_blank_submission_preserves_db_value(): void {
 		$encrypted = Encryption::encrypt( self::VALID_KEY );
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'api_key_encrypted' => $encrypted,
 				'cache_preset'      => 'balanced',
@@ -160,7 +161,7 @@ class Test_Settings_Fields_Sanitize extends \WP_UnitTestCase {
 		$result = SettingsFields::sanitize( array( 'api_key' => $key ) );
 		$this->assertSame( '', $result['api_key_encrypted'], "key must be rejected: {$key}" );
 
-		$codes = wp_list_pluck( get_settings_errors( SettingsPage::OPTION_NAME ), 'code' );
+		$codes = wp_list_pluck( get_settings_errors( SettingsSchema::OPTION_NAME ), 'code' );
 		$this->assertContains(
 			'invalid_api_key',
 			$codes,

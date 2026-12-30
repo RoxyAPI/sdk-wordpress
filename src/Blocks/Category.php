@@ -18,10 +18,6 @@ class Category {
 	/** The curated hero category, which block.json `category` names. */
 	public const HERO = 'roxyapi';
 
-	public static function register(): void {
-		add_filter( 'block_categories_all', array( self::class, 'add_category' ) );
-	}
-
 	/**
 	 * Prepend the hero category and append the catalogue category.
 	 *

@@ -11,7 +11,6 @@
 namespace RoxyAPI\Tests;
 
 use RoxyAPI\Admin\SettingsFields;
-use RoxyAPI\Admin\SettingsPage;
 use RoxyAPI\Admin\SettingsSchema;
 use RoxyAPI\Api\Cache;
 use RoxyAPI\Api\ReportRoute;
@@ -42,7 +41,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function setUp(): void {
 		parent::setUp();
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		global $wpdb;
 		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_roxyapi_rl_%' OR option_name LIKE '_transient_timeout_roxyapi_rl_%'" );
@@ -53,7 +52,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function tearDown(): void {
 		remove_filter( 'pre_http_request', array( $this, 'api' ), 10 );
-		delete_option( SettingsPage::OPTION_NAME );
+		delete_option( SettingsSchema::OPTION_NAME );
 		Cache::flush_all();
 		unset( $_SERVER['HTTP_REFERER'] );
 		parent::tearDown();
@@ -244,7 +243,7 @@ class Test_Reports extends \WP_UnitTestCase {
 		$brand = self::factory()->attachment->create_object( 'brand-logo.png', 0, array( 'post_mime_type' => 'image/png' ) );
 		set_theme_mod( 'custom_logo', $site );
 		$this->assertStringEndsWith( 'site-logo.png', (string) ReportRoute::request( 'pdf' )['branding']['logo'] );
-		update_option( SettingsPage::OPTION_NAME, array( 'report_logo' => $brand ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'report_logo' => $brand ) );
 		$this->assertStringEndsWith( 'brand-logo.png', (string) ReportRoute::request( 'pdf' )['branding']['logo'] );
 		remove_theme_mod( 'custom_logo' );
 		remove_filter( 'wp_get_attachment_url', $scheme );
@@ -252,7 +251,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function test_every_reports_tab_setting_and_the_branding_tab_look_reach_the_request(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'report_name'      => 'Luna Rivera Astrology',
 				'report_footer'    => 'Book a reading at example.com.',
@@ -285,7 +284,7 @@ class Test_Reports extends \WP_UnitTestCase {
 	}
 
 	public function test_a_preset_report_takes_the_preset_font_when_none_is_chosen(): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'palette_preset' => 'celeste' ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'palette_preset' => 'celeste' ) );
 		$branding = ReportRoute::request( 'pdf' )['branding'];
 		$this->assertSame( 'celeste', $branding['theme'] );
 		$this->assertSame( Palettes::all()['celeste']['font'], $branding['font'] );
@@ -293,7 +292,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function test_the_site_font_sends_no_font(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'palette_preset' => 'practitioner',
 				'font'           => Theming::SITE_FONT,
@@ -306,7 +305,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function test_custom_colours_reach_the_report_as_six_digit_light_colours(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'accent_color'      => '#b45',
 				'fg_color'          => '#1e293b',
@@ -332,7 +331,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function test_the_logo_travels_only_over_https(): void {
 		$logo = self::factory()->attachment->create_object( 'logo.png', 0, array( 'post_mime_type' => 'image/png' ) );
-		update_option( SettingsPage::OPTION_NAME, array( 'report_logo' => $logo ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'report_logo' => $logo ) );
 
 		$scheme = static fn( string $url ): string => set_url_scheme( $url, 'https' );
 		add_filter( 'wp_get_attachment_url', $scheme );
@@ -347,7 +346,7 @@ class Test_Reports extends \WP_UnitTestCase {
 
 	public function test_a_visitor_post_downloads_a_branded_pdf_and_stores_nothing(): void {
 		update_option(
-			SettingsPage::OPTION_NAME,
+			SettingsSchema::OPTION_NAME,
 			array(
 				'report_name'      => 'Luna',
 				'report_page_size' => 'A4',
@@ -521,7 +520,7 @@ class Test_Reports extends \WP_UnitTestCase {
 		add_filter( 'wp_get_attachment_url', $plain );
 		SettingsFields::sanitize( array( 'report_logo' => (string) $logo ) );
 		remove_filter( 'wp_get_attachment_url', $plain );
-		$this->assertContains( 'report_logo_https', array_column( get_settings_errors( SettingsPage::OPTION_NAME ), 'code' ) );
+		$this->assertContains( 'report_logo_https', array_column( get_settings_errors( SettingsSchema::OPTION_NAME ), 'code' ) );
 	}
 
 	public function test_the_fonts_offered_are_the_catalogue_fonts_the_api_accepts(): void {
@@ -558,7 +557,7 @@ class Test_Reports extends \WP_UnitTestCase {
 	 * @param bool                 $readings  Whether the request keeps the readings.
 	 */
 	public function test_hide_readings_reaches_the_report_request( array $settings, string $shortcode, bool $readings ): void {
-		update_option( SettingsPage::OPTION_NAME, $settings );
+		update_option( SettingsSchema::OPTION_NAME, $settings );
 		$this->answer = $this->pdf_answer();
 		$this->assertSame( 200, $this->post( $this->visitor_post(), 'natal', $this->action_query( $shortcode ) )->get_status() );
 
@@ -571,7 +570,7 @@ class Test_Reports extends \WP_UnitTestCase {
 	}
 
 	public function test_the_block_follows_the_site_setting_for_readings(): void {
-		update_option( SettingsPage::OPTION_NAME, array( 'hide_readings' => true ) );
+		update_option( SettingsSchema::OPTION_NAME, array( 'hide_readings' => true ) );
 		$html = \RoxyAPI\Generated\Heroes\Report::render( \RoxyAPI\Support\BlockOutput::to_shortcode_atts( array( 'report' => 'tarot' ) ) );
 		$this->assertStringContainsString( 'readings=0', $html );
 		$this->assertStringContainsString( 'placement=0.', $html, 'A block placement is signed like a shortcode.' );

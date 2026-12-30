@@ -52,19 +52,6 @@ class DemoPage {
 	}
 
 	/**
-	 * Register the admin_enqueue hook. The submenu entry itself is registered
-	 * by SettingsPage::add_menu so the page nests under the same top-level menu.
-	 *
-	 * @return void
-	 */
-	public static function register(): void {
-		if ( ! self::is_available() ) {
-			return;
-		}
-		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
-	}
-
-	/**
 	 * Render the demo page.
 	 *
 	 * @return void
