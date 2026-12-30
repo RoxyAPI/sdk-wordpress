@@ -59,7 +59,8 @@ class Bindings {
 		if ( ! class_exists( '\\RoxyAPI\\Generated\\Client' ) ) {
 			return '';
 		}
-		$data = \RoxyAPI\Generated\Client::getDailyHoroscope( $sign );
+		// The site day, as `[roxy_horoscope]` sends it: omitted, the API rolls over at 00:00 UTC.
+		$data = \RoxyAPI\Generated\Client::getDailyHoroscope( $sign, null, Sanitize::date_string( 'today' ) );
 		if ( is_wp_error( $data ) || ! is_array( $data ) ) {
 			return '';
 		}

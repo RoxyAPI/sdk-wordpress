@@ -43,51 +43,42 @@ class Sanitize {
 	/**
 	 * Sanitize a value to a YYYY-MM-DD date string.
 	 *
-	 * Always returns YYYY-MM-DD on the way OUT, regardless of what came IN.
-	 * Accepted inputs: an explicit YYYY-MM-DD, the named days "today",
-	 * "tomorrow", "yesterday", or empty (treated as fallback). Named days are
-	 * resolved using `wp_date()` so the site's timezone wins.
+	 * Accepted inputs: an explicit YYYY-MM-DD, or the named days "today",
+	 * "tomorrow" and "yesterday", counted on the site clock
+	 * (https://developer.wordpress.org/reference/functions/current_datetime/).
+	 * Empty or unparseable input resolves `$fallback` the same way, so a
+	 * fallback of `''` comes back as `''` for the caller to refuse.
 	 *
-	 * The RoxyAPI spec requires every `date` query param to match
-	 * `/^\d{4}-\d{2}-\d{2}$/`. Sending bare "today" causes a 400. This helper
-	 * is the single guard for every hero shortcode.
+	 * The RoxyAPI spec requires every `date` to match `/^\d{4}-\d{2}-\d{2}$/`,
+	 * so a bare "today" would 400.
 	 *
-	 * @param mixed  $value    Raw input value.
-	 * @param string $fallback Fallback name ("today", "tomorrow", "yesterday")
-	 *                         or a literal YYYY-MM-DD string used when input
-	 *                         is empty or unparseable.
-	 * @return string Always a YYYY-MM-DD string.
+	 * @param mixed                   $value    Raw input value.
+	 * @param string                  $fallback A named day, a YYYY-MM-DD, or `''`.
+	 * @param \DateTimeImmutable|null $now      The moment named days count from; now when null.
+	 * @return string YYYY-MM-DD, or `''` when neither the value nor the fallback is a date.
 	 */
-	public static function date_string( $value, string $fallback = 'today' ): string {
-		$value = sanitize_text_field( (string) $value );
-		if ( $value === '' ) {
-			$value = $fallback;
-		}
-
-		if ( in_array( $value, array( 'today', 'tomorrow', 'yesterday' ), true ) ) {
-			$ts = strtotime( $value );
-			return self::iso_date( $ts !== false ? $ts : null );
-		}
-
-		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ) {
-			return $value;
-		}
-
-		return self::iso_date( null );
+	public static function date_string( $value, string $fallback = 'today', ?\DateTimeImmutable $now = null ): string {
+		$value = self::resolve_date( sanitize_text_field( (string) $value ), $now );
+		return $value !== '' ? $value : self::resolve_date( $fallback, $now );
 	}
 
 	/**
-	 * Return today's date (or the given timestamp) as YYYY-MM-DD in the site's
-	 * timezone. Falls back to UTC `gmdate()` if `wp_date()` returns false (rare;
-	 * only when the timezone string is invalid). Always returns a real string.
+	 * A YYYY-MM-DD or named day as YYYY-MM-DD in the site timezone, else `''`.
 	 *
-	 * @param int|null $timestamp Unix timestamp, or null for now.
-	 * @return string YYYY-MM-DD
+	 * @param string                  $value Candidate date.
+	 * @param \DateTimeImmutable|null $now   The moment named days count from.
 	 */
-	private static function iso_date( ?int $timestamp ): string {
-		$ts       = null === $timestamp ? time() : $timestamp;
-		$resolved = wp_date( 'Y-m-d', $ts );
-		return is_string( $resolved ) ? $resolved : gmdate( 'Y-m-d', $ts );
+	private static function resolve_date( string $value, ?\DateTimeImmutable $now ): string {
+		$offsets = array(
+			'today'     => '+0 days',
+			'tomorrow'  => '+1 day',
+			'yesterday' => '-1 day',
+		);
+		if ( isset( $offsets[ $value ] ) ) {
+			$site_now = $now === null ? current_datetime() : $now->setTimezone( wp_timezone() );
+			return $site_now->modify( $offsets[ $value ] )->format( 'Y-m-d' );
+		}
+		return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ? $value : '';
 	}
 
 	/**

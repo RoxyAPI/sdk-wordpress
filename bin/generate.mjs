@@ -3515,7 +3515,9 @@ function renderAttrSanitisation( attributes ) {
 			continue;
 		}
 		if ( info.sanitize ) {
-			const expr = renderSanitizeCall( info.sanitize, raw );
+			const expr = isRequiredDate( info )
+				? requiredValue( name, info )
+				: renderSanitizeCall( info.sanitize, raw );
 			lines.push( `\t\t$${ name }_clean = ${ expr };` );
 			sanitisedExpr[ name ] = `$${ name }_clean`;
 		} else {
@@ -3524,6 +3526,25 @@ function renderAttrSanitisation( attributes ) {
 	}
 
 	return { lines: lines.join( '\n' ), sanitisedExpr, transformedFields };
+}
+
+/**
+ * A required date has no day to fall back to: one that does not parse is missing.
+ * @param info
+ */
+function isRequiredDate( info ) {
+	return info.required && info.sanitize === 'date_string';
+}
+
+/**
+ * The PHP value a required attribute is checked and sent as.
+ * @param name
+ * @param info
+ */
+function requiredValue( name, info ) {
+	return isRequiredDate( info )
+		? `\\RoxyAPI\\Support\\Sanitize::date_string( $atts['${ name }'], '' )`
+		: `$atts['${ name }']`;
 }
 
 /**
@@ -3546,7 +3567,7 @@ function renderRequiredCheck(
 		return '';
 	}
 	const conditions = requiredKeys
-		.map( ( k ) => `$atts['${ k }'] === ''` )
+		.map( ( k ) => `${ requiredValue( k, attributes[ k ] ) } === ''` )
 		.join( ' || ' );
 	const translatorComment = `/* translators: %s is the canonical example shortcode. */`;
 	const messagePhp = `sprintf( ${ translatorComment } __( ${ JSON.stringify(
@@ -3596,7 +3617,7 @@ function renderRequiredCheckFetch( attributes, missingMessage, example ) {
 		return '';
 	}
 	const conditions = requiredKeys
-		.map( ( k ) => `$atts['${ k }'] === ''` )
+		.map( ( k ) => `${ requiredValue( k, attributes[ k ] ) } === ''` )
 		.join( ' || ' );
 	const translatorComment = `/* translators: %s is the canonical example shortcode. */`;
 	const messagePhp = `sprintf( ${ translatorComment } __( ${ JSON.stringify(

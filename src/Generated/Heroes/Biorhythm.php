@@ -55,14 +55,14 @@ class Biorhythm {
 			return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\BiorhythmForm::class, $atts );
 		}
 
-		if ( $atts['birth_date'] === '' ) {
+		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' ) === '' ) {
 			if ( $atts['mode'] !== 'static' ) {
 				return \RoxyAPI\Support\FormRenderer::render( \RoxyAPI\Generated\Forms\BiorhythmForm::class, $atts );
 			}
 			return \RoxyAPI\Support\Templates::error( sprintf( /* translators: %s is the canonical example shortcode. */ __( "The birth_date attribute is required. Example: %s", 'roxyapi' ), "[roxy_biorhythm birth_date=\"1990-05-15\" target_date=\"today\"]" ) );
 		}
 
-		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'] );
+		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
 		$target_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['target_date'] );
 
 		$body = array(
@@ -93,11 +93,11 @@ class Biorhythm {
 	public static function fetch_for_form( array $atts ) {
 		$atts = array_merge( self::DEFAULTS, $atts );
 
-		if ( $atts['birth_date'] === '' ) {
+		if ( \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' ) === '' ) {
 			return new \WP_Error( 'roxyapi_missing_attrs', sprintf( /* translators: %s is the canonical example shortcode. */ __( "The birth_date attribute is required. Example: %s", 'roxyapi' ), "[roxy_biorhythm birth_date=\"1990-05-15\" target_date=\"today\"]" ) );
 		}
 
-		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'] );
+		$birth_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['birth_date'], '' );
 		$target_date_clean = \RoxyAPI\Support\Sanitize::date_string( $atts['target_date'] );
 
 		$body = array(
