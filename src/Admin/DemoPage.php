@@ -44,7 +44,7 @@ class DemoPage {
 	 * @return bool
 	 */
 	public static function is_available(): bool {
-		$env = function_exists( 'wp_get_environment_type' ) ? wp_get_environment_type() : 'production';
+		$env = wp_get_environment_type();
 		if ( in_array( $env, array( 'local', 'development', 'staging' ), true ) ) {
 			return true;
 		}

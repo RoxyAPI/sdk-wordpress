@@ -229,18 +229,12 @@ class Attribution {
 		// prefix-matching chain — every new endpoint already carries
 		// its tag in `Endpoints::all()` so this stays accurate without
 		// PHP edits.
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Endpoints' ) ) {
-			return '';
-		}
 		$entry = \RoxyAPI\Generated\Endpoints::get( $operation_id );
 		if ( ! is_array( $entry ) || empty( $entry['tag'] ) ) {
 			return '';
 		}
 		$tag = (string) $entry['tag'];
 
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Domains' ) ) {
-			return strtolower( $tag );
-		}
 		$domains = \RoxyAPI\Generated\Domains::all();
 		if ( isset( $domains[ $tag ]['label'] ) ) {
 			return strtolower( (string) $domains[ $tag ]['label'] );
@@ -273,9 +267,6 @@ class Attribution {
 	 * @return string
 	 */
 	private static function endpoint_url( string $operation_id ): string {
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Endpoints' ) ) {
-			return '';
-		}
 		$entry = \RoxyAPI\Generated\Endpoints::get( $operation_id );
 		if ( ! is_array( $entry ) || empty( $entry['path'] ) ) {
 			return '';

@@ -32,6 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use RoxyAPI\Generated\Palettes;
 use RoxyAPI\Generated\Reports;
+use RoxyAPI\Support\Language;
 use RoxyAPI\Support\Theming;
 
 class SettingsSchema {
@@ -84,7 +85,7 @@ class SettingsSchema {
 			'display_language'  => array(
 				'type'    => 'enum',
 				'default' => '',
-				'enum'    => array( '', 'en', 'de', 'hi', 'es', 'tr', 'pt', 'fr', 'ru' ),
+				'enum'    => array_merge( array( '' ), Language::SUPPORTED ),
 			),
 			'hide_readings'     => array(
 				'type'    => 'bool',

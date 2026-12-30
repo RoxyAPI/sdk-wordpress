@@ -102,9 +102,6 @@ class Onboarding {
 	 * @return array<int, array{title: string, code: string, description: string}>
 	 */
 	public static function hero_shortcodes(): array {
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Heroes\\Manifest' ) ) {
-			return array();
-		}
 		$out = array();
 		foreach ( \RoxyAPI\Generated\Heroes\Manifest::all() as $entry ) {
 			$out[] = array(

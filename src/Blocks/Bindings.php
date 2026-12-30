@@ -35,9 +35,6 @@ class Bindings {
 	 * @return void
 	 */
 	public static function register_sources(): void {
-		if ( ! function_exists( 'register_block_bindings_source' ) ) {
-			return;
-		}
 		register_block_bindings_source(
 			'roxyapi/daily-text',
 			array(
@@ -56,9 +53,6 @@ class Bindings {
 	 */
 	public static function daily_text_value( array $source_args ): string {
 		$sign = Sanitize::zodiac_sign( $source_args['sign'] ?? 'aries' );
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Client' ) ) {
-			return '';
-		}
 		// The site day, as `[roxy_horoscope]` sends it: omitted, the API rolls over at 00:00 UTC.
 		$data = \RoxyAPI\Generated\Client::getDailyHoroscope( $sign, null, Sanitize::date_string( 'today' ) );
 		if ( is_wp_error( $data ) || ! is_array( $data ) ) {

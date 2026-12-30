@@ -68,8 +68,6 @@ class Registrar {
 	}
 
 	public static function register_generated(): void {
-		if ( class_exists( '\\RoxyAPI\\Generated\\ShortcodeBootstrap' ) ) {
-			\RoxyAPI\Generated\ShortcodeBootstrap::register();
-		}
+		\RoxyAPI\Generated\ShortcodeBootstrap::register();
 	}
 }

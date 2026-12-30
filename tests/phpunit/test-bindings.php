@@ -104,13 +104,4 @@ class Test_Bindings extends Mock_Http_TestCase {
 		$this->assertSame( 'roxyapi/daily-text', $source->name );
 		$this->assertContains( 'roxyapi/sign', (array) $source->uses_context );
 	}
-
-	public function test_returns_empty_when_generated_client_missing(): void {
-		// We cannot un-load the generated Client class, so this branch is
-		// only reachable on installs that ship a corrupt build/. Assert the
-		// guard is at least syntactically present in source.
-		$source = file_get_contents( dirname( __DIR__, 2 ) . '/src/Blocks/Bindings.php' );
-		$this->assertIsString( $source );
-		$this->assertStringContainsString( "class_exists( '\\\\RoxyAPI\\\\Generated\\\\Client' )", $source );
-	}
 }

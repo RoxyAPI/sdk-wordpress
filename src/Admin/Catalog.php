@@ -27,9 +27,6 @@ class Catalog {
 	 * @return array<string, array{label: string, slug: string, accent: string}>
 	 */
 	private static function domain_map(): array {
-		if ( ! class_exists( '\\RoxyAPI\\Generated\\Domains' ) ) {
-			return array();
-		}
 		return \RoxyAPI\Generated\Domains::all();
 	}
 

@@ -201,6 +201,18 @@ class Test_Reports extends \WP_UnitTestCase {
 		);
 	}
 
+	public function test_a_schema_filter_that_drops_the_report_fields_still_builds_a_report(): void {
+		$drop = static function ( array $fields ): array {
+			return array_diff_key( $fields, array_flip( array( 'report_logo', 'report_name', 'report_footer', 'report_language', 'report_page_size', 'palette_preset' ) ) );
+		};
+		add_filter( 'roxyapi_settings_schema', $drop );
+		$request = ReportRoute::request( 'pdf' );
+		remove_filter( 'roxyapi_settings_schema', $drop );
+
+		$this->assertSame( 'pdf', $request['format'] );
+		$this->assertSame( get_bloginfo( 'name' ), $request['branding']['name'] );
+	}
+
 	public function test_the_site_title_is_decoded_and_held_to_the_length_a_report_prints(): void {
 		update_option( 'blogname', 'Luna &amp; Sol ' . str_repeat( 'x', 100 ) );
 		$name = ReportRoute::site_name();
