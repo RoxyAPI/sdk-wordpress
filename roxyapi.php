@@ -6,6 +6,8 @@
  * Version:           1.35.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
+ * WC requires at least: 9.4
+ * WC tested up to:     11.4
  * Author:            RoxyAPI
  * Author URI:        https://roxyapi.com
  * License:           GPL-2.0-or-later
