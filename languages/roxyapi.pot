@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T21:03:08+00:00\n"
-"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.35.1\n"
+"POT-Creation-Date: 2026-12-31T06:18:52+00:00\n"
+"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.36.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/roxyapi\n"
 "X-Domain: roxyapi\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -684,7 +684,7 @@ msgid "Privacy"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:162
-#: src/Support/FormRenderer.php:236
+#: src/Support/FormRenderer.php:245
 msgid "Advanced"
 msgstr ""
 
@@ -3464,57 +3464,57 @@ msgstr ""
 msgid "Show month"
 msgstr ""
 
-#: src/Support/FormRenderer.php:69
+#: src/Support/FormRenderer.php:74
 msgid "That reading has already been shown. Enter the details below to run it again."
 msgstr ""
 
-#: src/Support/FormRenderer.php:165
+#: src/Support/FormRenderer.php:173
 msgid "Submit"
 msgstr ""
 
-#: src/Support/FormRenderer.php:333
+#: src/Support/FormRenderer.php:343
 msgid "Start typing to search"
 msgstr ""
 
-#: src/Support/FormRenderer.php:396
+#: src/Support/FormRenderer.php:406
 msgid "Find by city"
 msgstr ""
 
-#: src/Support/FormRenderer.php:399
+#: src/Support/FormRenderer.php:409
 #: blocks/_shared/generated-edit.js:111
 msgid "Start typing a city name"
 msgstr ""
 
 #. translators: %s: field label
-#: src/Support/FormRenderer.php:406
+#: src/Support/FormRenderer.php:416
 #: src/Support/FormRouter.php:451
 #: src/Support/FormRouter.php:465
 #, php-format
 msgid "%s is required."
 msgstr ""
 
-#: src/Support/FormRenderer.php:406
+#: src/Support/FormRenderer.php:416
 #: assets/js/builder.js:66
 msgid "City"
 msgstr ""
 
-#: src/Support/FormRenderer.php:420
+#: src/Support/FormRenderer.php:430
 msgid "Searching…"
 msgstr ""
 
-#: src/Support/FormRenderer.php:421
+#: src/Support/FormRenderer.php:431
 msgid "No matches. Try a different word."
 msgstr ""
 
-#: src/Support/FormRenderer.php:422
+#: src/Support/FormRenderer.php:432
 msgid "Selected."
 msgstr ""
 
-#: src/Support/FormRenderer.php:423
+#: src/Support/FormRenderer.php:433
 msgid "Search is unavailable right now. Please try again in a moment."
 msgstr ""
 
-#: src/Support/FormRenderer.php:448
+#: src/Support/FormRenderer.php:474
 msgid "I consent to sending my inputs to generate this reading. See the Privacy Policy for details."
 msgstr ""
 
@@ -4114,15 +4114,15 @@ msgstr ""
 msgid "Customize"
 msgstr ""
 
-#: templates/horoscope-form.php:35
+#: templates/horoscope-form.php:36
 msgid "Your zodiac sign"
 msgstr ""
 
-#: templates/horoscope-form.php:38
+#: templates/horoscope-form.php:39
 msgid "Pick a sign"
 msgstr ""
 
-#: templates/horoscope-form.php:49
+#: templates/horoscope-form.php:50
 msgid "Read my horoscope"
 msgstr ""
 
