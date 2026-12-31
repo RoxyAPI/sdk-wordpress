@@ -1,0 +1,27 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "RoxyAPI readings",
+		"description": "A page of five readings: daily horoscope, natal chart, tarot, Human Design bodygraph and Vedic kundli.",
+		"author": "roxyapi",
+		"categories": [ "plugin-preview" ]
+	},
+	"landingPage": "/readings/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"login": true,
+	"plugins": [ "roxyapi" ],
+	"steps": [
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/readings.html",
+			"data": "<!-- wp:shortcode -->\n[roxy_horoscope sign=\"leo\"]\n<!-- /wp:shortcode -->\n\n<!-- wp:shortcode -->\n[roxy_natal_chart birth_date=\"1990-05-15\" birth_time=\"14:30\" lat=\"40.7128\" lon=\"-74.0060\" tz=\"America/New_York\"]\n<!-- /wp:shortcode -->\n\n<!-- wp:shortcode -->\n[roxy_tarot_card spread=\"three\" question=\"What should I focus on this week\"]\n<!-- /wp:shortcode -->\n\n<!-- wp:shortcode -->\n[roxy_bodygraph birth_date=\"1990-05-15\" birth_time=\"14:30\" lat=\"40.7128\" lon=\"-74.0060\" tz=\"America/New_York\"]\n<!-- /wp:shortcode -->\n\n<!-- wp:shortcode -->\n[roxy_kundli birth_date=\"1990-05-15\" birth_time=\"14:30\" lat=\"28.6139\" lon=\"77.2090\" tz=\"Asia/Kolkata\"]\n<!-- /wp:shortcode -->"
+		},
+		{
+			"step": "wp-cli",
+			"command": "wp post create /wordpress/wp-content/readings.html --post_type=page --post_status=publish --post_title=Readings --post_name=readings"
+		}
+	]
+}
