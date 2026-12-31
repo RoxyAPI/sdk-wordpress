@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T06:18:52+00:00\n"
-"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.36.0\n"
+"POT-Creation-Date: 2026-12-31T07:18:32+00:00\n"
+"Project-Id-Version: RoxyAPI: Astrology, Horoscope, Birth Chart, Vedic Kundli 1.36.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/roxyapi\n"
 "X-Domain: roxyapi\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -796,35 +796,35 @@ msgstr ""
 msgid "None found."
 msgstr ""
 
-#: src/Api/Client.php:128
+#: src/Api/Client.php:127
 msgid "Could not encode request body as JSON."
 msgstr ""
 
-#: src/Api/Client.php:148
+#: src/Api/Client.php:147
 msgid "Invalid JSON from RoxyAPI"
 msgstr ""
 
-#: src/Api/Client.php:197
+#: src/Api/Client.php:196
 msgid "This reading has not been set up yet. Fill in its settings to choose what it should show."
 msgstr ""
 
-#: src/Api/Client.php:258
+#: src/Api/Client.php:257
 msgid "This reading is temporarily unavailable. The site administrator needs to verify the connection."
 msgstr ""
 
-#: src/Api/Client.php:265
+#: src/Api/Client.php:264
 msgid "This reading is temporarily unavailable. Please check back later."
 msgstr ""
 
-#: src/Api/Client.php:269
+#: src/Api/Client.php:268
 msgid "Daily readings are temporarily unavailable. Please check back later."
 msgstr ""
 
-#: src/Api/Client.php:272
+#: src/Api/Client.php:271
 msgid "The reading service is temporarily unavailable. Please try again in a few minutes."
 msgstr ""
 
-#: src/Api/Client.php:275
+#: src/Api/Client.php:274
 #: src/Api/ReportRoute.php:244
 msgid "This reading could not be loaded right now. Please try again."
 msgstr ""
