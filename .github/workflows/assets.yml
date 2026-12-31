@@ -1,0 +1,27 @@
+name: Listing assets
+# Puts a new banner, icon or screenshot on wp.org without a release. Only
+# .wordpress-org/ and readme.txt reach SVN; the listing reads its readme from
+# the stable tag, so an unreleased changelog in trunk stays out of sight.
+on:
+    push:
+        branches: [main]
+        paths: ['.wordpress-org/**']
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}
+
+jobs:
+    assets:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: 10up/action-wordpress-plugin-asset-update@stable
+              env:
+                  SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+                  SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+                  SLUG: roxyapi
+                  IGNORE_OTHER_FILES: true
