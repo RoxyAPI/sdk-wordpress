@@ -68,6 +68,7 @@ class Test_Template_Override extends \WP_UnitTestCase {
 				'selected' => '',
 				'signs'    => array( 'aries' ),
 				'form_url' => '/',
+				'field_id' => 'roxyapi-horoscope-sign',
 			)
 		);
 	}

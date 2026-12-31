@@ -46,6 +46,8 @@ class Test_Block_Wrapper_Attributes extends \WP_UnitTestCase {
 	public function test_a_block_nobody_styled_renders_as_before_plus_its_class( string $name, callable $shortcode ): void {
 		$block = render_block( array( 'blockName' => $name, 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) );
 		$class = 'wp-block-' . str_replace( '/', '-', $name );
+		// The shortcode is the first placement on its own page, as the block was.
+		wp_cache_flush();
 		$this->assertSame( preg_replace( '/class="roxyapi-form-wrap"/', 'class="roxyapi-form-wrap ' . $class . '"', $shortcode(), 1 ), $block );
 	}
 

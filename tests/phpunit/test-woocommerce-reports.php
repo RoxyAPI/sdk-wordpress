@@ -361,7 +361,7 @@ class Test_WooCommerce_Reports extends \WP_UnitTestCase {
 		$product->update_meta_data( ReportProduct::META_FORMAT, 'html' );
 		$product->save();
 		$query = $this->form_query( $order, $item_id );
-		$this->assertStringContainsString( 'id="roxyapi-form-generateNatalReport"', $this->page( $order, $this->token( $order, $item_id ) ) );
+		$this->assertMatchesRegularExpression( '/id="roxyapi-form-generateNatalReport(?:-\\d+)?"/', $this->page( $order, $this->token( $order, $item_id ) ) );
 		$this->assertSame( 'pdf', $query['format'] );
 		$this->assertSame( 200, $this->redeem( $query )->get_status(), 'An edited product still delivers what was sold.' );
 

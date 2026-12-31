@@ -165,7 +165,7 @@ class Test_Option_Source extends \WP_UnitTestCase {
 		$html = GetPlanetMeaning::render( array(), '', GetPlanetMeaning::TAG );
 
 		$this->assertMatchesRegularExpression( '#<input type="text"[^>]*name="id"#', $html );
-		$this->assertStringNotContainsString( '<select id="roxyapi-field-id"', $html );
+		$this->assertDoesNotMatchRegularExpression( '#<select[^>]*name="id"#', $html );
 	}
 
 	/** An empty identifier is the owner-only setup state: nothing requested, nothing shown to visitors. */

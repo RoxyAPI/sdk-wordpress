@@ -202,25 +202,62 @@ class Test_Form_Render_Intent extends \WP_UnitTestCase {
 		$this->assertSame( '14:30', $xp->query( '//input[@name="birth[birth_time]"]' )->item( 0 )->getAttribute( 'value' ), 'Every typed field comes back.' );
 	}
 
+	public function test_forms_placed_together_repeat_no_id_and_every_label_focuses_its_own_form(): void {
+		$first = $this->render_after_post( array( 'birth_date' => '1990-05-15' ) );
+		$page  = $first
+			. FormRenderer::render( \RoxyAPI\Generated\Forms\NatalChartForm::class )
+			. FormRenderer::render( \RoxyAPI\Generated\Forms\KundliForm::class )
+			. FormRenderer::render( \RoxyAPI\Generated\Forms\GenerateRelocationChartForm::class )
+			. FormRenderer::render( \RoxyAPI\Generated\Forms\GetDreamSymbolForm::class )
+			. \RoxyAPI\Shortcodes\Horoscope::render( array(), '', 'roxyapi/horoscope' )
+			. \RoxyAPI\Shortcodes\Horoscope::render( array(), '', 'roxyapi/horoscope' );
+		$xp    = new \DOMXPath( $this->document( $page ) );
+		$this->assertSame( 7, $xp->query( '//form' )->length );
+		$this->assertGreaterThan( 0, $xp->query( '//*[@aria-describedby]' )->length, 'The refused post shows its errors.' );
+
+		$ids = array();
+		foreach ( $xp->query( '//*[@id]' ) as $node ) {
+			$ids[] = $node->getAttribute( 'id' );
+		}
+		$this->assertSame( array(), array_values( array_diff_assoc( $ids, array_unique( $ids ) ) ), 'No id repeats on the page.' );
+
+		$same_form = function ( \DOMNode $a, string $id ) use ( $xp ): void {
+			$target = $xp->query( '//*[@id="' . $id . '"]' )->item( 0 );
+			$this->assertNotNull( $target, $id );
+			$this->assertTrue( $xp->query( 'ancestor-or-self::form', $a )->item( 0 )->isSameNode( $xp->query( 'ancestor-or-self::form', $target )->item( 0 ) ), $id );
+		};
+		foreach ( $xp->query( '//label[@for]' ) as $label ) {
+			$same_form( $label, $label->getAttribute( 'for' ) );
+		}
+		foreach ( $xp->query( '//*[@aria-describedby]' ) as $control ) {
+			$same_form( $control, $control->getAttribute( 'aria-describedby' ) );
+		}
+		foreach ( $xp->query( '//input[@data-roxyapi-geocode]' ) as $search ) {
+			$scope = substr( $search->getAttribute( 'data-roxyapi-geocode' ), 1 );
+			$this->assertSame( 1, $xp->query( 'ancestor::*[@id="' . $scope . '"]', $search )->length, 'A search fills the fields of its own form: ' . $scope );
+		}
+	}
+
 	public function test_curated_hero_html_matches_the_pre_model_renderer(): void {
 		// Frozen from all 13 curated forms, re-frozen when location fields moved
-		// behind the city search as hidden fields (2026-11-04). Normalise only
+		// behind the city search as hidden fields (2026-11-04) and when field
+		// ids took the form id (2026-12-31). Normalise only
 		// request-specific markup, timezone option lists and the target
 		// metadata; labels, field order and layout remain covered.
 		$hashes = array(
-			'NatalChartForm'       => '5d9de0d8bfede51074da81c66f4988f48a0406ee83add24cf5ba8036ffd85948',
-			'KundliForm'           => '7eafd7dedb4c48dbb5c651a06e7280a1b5e5fc1e2435b08c6e47f6a4af0d0f4f',
-			'PanchangForm'         => '290e00b59d08a92dc1dcc3e9edbc863326dead4993d1f4143fac10e1bd190f43',
-			'MangalDoshaForm'      => 'd25a33de6e3b2ab2455ed26f8373029b4890352ee4db57ea82d9a7fc61b93c40',
-			'KpChartForm'          => 'baf8042ebc90e57908b0e190fac4bc50694eab3ee5889ec65242ab840d252c03',
-			'BodygraphForm'        => '4b955cf0a4184fd22c46c56d04a17612e6a3ce0e0d9478a49207d55382e1b69c',
-			'TarotYesNoForm'       => '972b01bb89f56897bd5c5aac8782aed21f1fb74495cf45d0d514b19dbae0d1bf',
-			'TarotCardForm'        => '4db9c5cabc80160f0e182c0f1e24a402218583ac9b34b134c76823cac141b987',
-			'NumerologyForm'       => '48e146257180f736f356e4b80428e595c73e48cb3d2986c02f8ba4c281965353',
-			'LifePathForm'         => 'dc1fbee18cdbf14691f0b04ace11784b7474187eb53499e114b06abeb319c599',
-			'BiorhythmForm'        => 'b0971c7255cf23ffcc6c71bf80f26efc036e7256b105dbf63a2cecc847f548fb',
-			'AngelNumberForm'      => 'c5915a1030a371cd7195d80f3070632753bb93f03967704e4412c5eed861baa4',
-			'CrystalsByZodiacForm' => '919640e23a82190cabaeb09851baf2d1fac5f1a8881c0b71eb0ad858d95f5edc',
+			'NatalChartForm'       => '4b1affffae39d02d06c2a002708ee2668e09ad516961467552651bdb2485084b',
+			'KundliForm'           => '2596918e2e33b4169db0cc8431798f05763989de4c429008f18aa337a55c3ba2',
+			'PanchangForm'         => 'd4e16b933bb3d12f2be00044518c4f08ee9aca3d4d8407d4455992e47c5b6854',
+			'MangalDoshaForm'      => 'b153f48a44cc531f675e27a8ee568e37de02f36fdd4bf92e060eeaad0386d5e3',
+			'KpChartForm'          => '56973ee1ed45db3683b0bf363c09bfb8580b224a8687dbd354a23a1af0ff3dcc',
+			'BodygraphForm'        => '2bea9e323da21f8ad57d2e2bb77a9132a5857599fd31d98dbb07959665aaa016',
+			'TarotYesNoForm'       => '38b3fcb453bb0b016015a650cd22aabe3854e4548c60079e1c17a15bee9a6f75',
+			'TarotCardForm'        => '2f1e60546eff66a015a56fe2a96bd74da20bf49c459693332a863c6ac244d71a',
+			'NumerologyForm'       => '81026aa21a614eea2c35c2fac8e6c2cef02490406a8f9c45fe3dcfed7ec3d1ed',
+			'LifePathForm'         => '24e0e7594a1a508dd2b7e6f93c44f4de1cce4a2670ffa006744cbc0026a88ee9',
+			'BiorhythmForm'        => '95524c8f8c610be2dfb46e6d30b8b5bb059f314a1cb53ec19c1aabbbe321f519',
+			'AngelNumberForm'      => '0551fe2d203fcbea4ecb04769ec3160c3d120a8fd3c38bf6b8d9fdabd90e0433',
+			'CrystalsByZodiacForm' => 'abb64e1786b073279485d8ff313c3fedb6bda5c62b0c04f879f1509cbd6a13e2',
 		);
 		$saved = get_option( 'roxyapi_settings', array() );
 		update_option( 'roxyapi_settings', array() );

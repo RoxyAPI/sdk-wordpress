@@ -28,6 +28,11 @@ use WP_Error;
 class FormRenderer {
 
 	/**
+	 * Object cache group counting placements in this request; never persisted.
+	 */
+	private const PLACEMENTS = 'roxyapi_placements';
+
+	/**
 	 * Render the form for the given Form class.
 	 *
 	 * @param class-string         $form_class Fully qualified Form class name.
@@ -98,13 +103,16 @@ class FormRenderer {
 		$out .= $result_html;
 
 		$action      = $rest_url !== '' ? $rest_url : self::current_url();
-		$form_dom_id = self::form_dom_id( $form_id );
+		$placement   = self::placement( $form_id );
+		$form_dom_id = self::form_dom_id( $placement );
 		$out        .= '<form class="roxyapi-form" id="' . esc_attr( $form_dom_id ) . '" method="post" action="' . esc_url( $action ) . '" novalidate>';
 		// The page post names its form for FormRouter; a REST route already
-		// knows its form from its own path.
-		$out .= $rest_url !== ''
-			? wp_nonce_field( 'wp_rest', '_wpnonce', true, false )
-			: '<input type="hidden" name="roxyapi_form" value="' . esc_attr( $form_id ) . '">' . wp_nonce_field( 'roxyapi_form_' . $form_id, '_wpnonce', true, false );
+		// knows its form from its own path. The nonce input is written here
+		// because wp_nonce_field() gives it id="_wpnonce", which every other
+		// form on the page repeats.
+		$out .= ( $rest_url !== '' ? '' : '<input type="hidden" name="roxyapi_form" value="' . esc_attr( $form_id ) . '">' )
+			. '<input type="hidden" name="_wpnonce" value="' . esc_attr( wp_create_nonce( $rest_url !== '' ? 'wp_rest' : 'roxyapi_form_' . $form_id ) ) . '">'
+			. wp_referer_field( false );
 
 		// Site-owner override of form title takes priority over the spec
 		// default. Empty setting means use the operation's spec title.
@@ -126,7 +134,7 @@ class FormRenderer {
 			$city_searches[ $location['anchor'] ] = array(
 				'scope'  => empty( $location['section'] )
 					? $form_dom_id
-					: 'roxyapi-section-' . sanitize_html_class( $form_id . '-' . $location['section'] ),
+					: 'roxyapi-section-' . sanitize_html_class( $placement . '-' . $location['section'] ),
 				'fields' => $location['fields'],
 				'id'     => (string) ( $location['id'] ?? '' ),
 			);
@@ -135,7 +143,7 @@ class FormRenderer {
 			$section_name = (string) $section['name'];
 			$section_prev = isset( $prev[ $section_name ] ) && is_array( $prev[ $section_name ] ) ? $prev[ $section_name ] : array();
 			$section_errs = isset( $errors_by_key[ $section_name ] ) && is_array( $errors_by_key[ $section_name ] ) ? $errors_by_key[ $section_name ] : array();
-			$section_id   = 'roxyapi-section-' . sanitize_html_class( $form_id . '-' . $section_name );
+			$section_id   = 'roxyapi-section-' . sanitize_html_class( $placement . '-' . $section_name );
 			$fold         = ! empty( $section['fold'] );
 			$out         .= self::open_group(
 				$section_id,
@@ -143,10 +151,10 @@ class FormRenderer {
 				$fold,
 				(bool) ( array_filter( $section_prev, static fn( $v ) => is_scalar( $v ) && (string) $v !== '' ) || $section_errs )
 			);
-			$out         .= self::render_fields( $form_id, $section['fields'] ?? array(), $section_name, $section_id, $section_prev, $section_errs, $city_searches, $fold );
+			$out         .= self::render_fields( $form_id, $placement, $section['fields'] ?? array(), $section_name, $section_id, $section_prev, $section_errs, $city_searches, $fold );
 			$out         .= $fold ? '</details>' : '</fieldset>';
 		}
-		$out .= self::render_fields( $form_id, $spec['flat_fields'] ?? array(), '', $form_dom_id, $prev, $errors_by_key, $city_searches );
+		$out .= self::render_fields( $form_id, $placement, $spec['flat_fields'] ?? array(), '', $form_dom_id, $prev, $errors_by_key, $city_searches );
 		if ( $city_searches ) {
 			wp_enqueue_script( 'roxyapi-geocode' );
 		}
@@ -157,7 +165,7 @@ class FormRenderer {
 		// Configurable label via the `consent_label` setting; falls back
 		// to a localised default. Required by browser AND server-side
 		// (FormRouter rejects on missing consent).
-		$out .= self::render_consent_field( $errors_by_key );
+		$out .= self::render_consent_field( $errors_by_key, $form_dom_id );
 
 		$override_submit = (string) ( $opts['form_submit_label'] ?? '' );
 		$submit          = $override_submit !== ''
@@ -179,6 +187,7 @@ class FormRenderer {
 	 * same posted name, and a missing city shows on the search itself.
 	 *
 	 * @param string                              $form_id       Form id.
+	 * @param string                              $placement     Form id of this placement on the page (see placement()).
 	 * @param array<int, array<string, mixed>>    $fields        Field specs.
 	 * @param string                              $section       Posted section name, or empty for flat fields.
 	 * @param string                              $group_id      DOM id of the containing group.
@@ -188,7 +197,7 @@ class FormRenderer {
 	 * @param bool                                $group_folded  Whether the containing section already folds.
 	 * @return string
 	 */
-	private static function render_fields( string $form_id, array $fields, string $section, string $group_id, array $previous, array $errors, array $city_searches, bool $group_folded = false ): string {
+	private static function render_fields( string $form_id, string $placement, array $fields, string $section, string $group_id, array $previous, array $errors, array $city_searches, bool $group_folded = false ): string {
 		$located = array();
 		foreach ( $city_searches as $search ) {
 			$located += array_flip( array_values( $search['fields'] ) );
@@ -224,7 +233,7 @@ class FormRenderer {
 			$html   = ( $search !== null ? self::render_city_search( $search['scope'], $search['fields'], $search['id'], (bool) array_intersect_key( $required, $group ), (bool) array_intersect_key( $missing, $group ) ) : '' )
 				. ( isset( $located[ $name ] )
 					? '<input type="hidden" name="' . esc_attr( $name ) . '" value="">'
-					: self::render_field( $name, $field, $value, $error, $form_id ) );
+					: self::render_field( $name, $field, $value, $error, $form_id, $placement ) );
 			if ( $group_folded || empty( $field['fold'] ) ) {
 				$shown_html .= $html;
 				continue;
@@ -246,14 +255,15 @@ class FormRenderer {
 	 * @param array<string,mixed> $field   Field spec.
 	 * @param mixed               $value   Previously-submitted value to restore.
 	 * @param string              $error   Validation error message, if any.
-	 * @param string              $form_id Form id, which a search box names to the route that answers it.
+	 * @param string              $form_id   Form id, which a search box names to the route that answers it.
+	 * @param string              $placement Form id of this placement on the page (see placement()).
 	 * @return string
 	 */
-	private static function render_field( string $name, array $field, $value, string $error, string $form_id ): string {
+	private static function render_field( string $name, array $field, $value, string $error, string $form_id, string $placement ): string {
 		$type     = (string) ( $field['type'] ?? 'text' );
 		$label    = (string) ( $field['label'] ?? $field['name'] );
 		$required = ! empty( $field['required'] );
-		$id       = 'roxyapi-field-' . sanitize_html_class( str_replace( array( '[', ']' ), array( '-', '' ), $name ) );
+		$id       = 'roxyapi-field-' . sanitize_html_class( $placement . '-' . str_replace( array( '[', ']' ), array( '-', '' ), $name ) );
 		$desc_id  = $error !== '' ? $id . '-err' : '';
 
 		$value_str = is_scalar( $value ) ? (string) $value : '';
@@ -331,7 +341,7 @@ class FormRenderer {
 				$out .= '<input type="text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value_str ) . '"'
 					. ' class="roxyapi-form-geocode-input"'
 					. ' placeholder="' . esc_attr__( 'Start typing to search', 'roxyapi' ) . '"'
-					. ' data-roxyapi-geocode="' . esc_attr( '#' . self::form_dom_id( $form_id ) ) . '"'
+					. ' data-roxyapi-geocode="' . esc_attr( '#' . self::form_dom_id( $placement ) ) . '"'
 					. ' data-roxyapi-geocode-fields="' . esc_attr( (string) wp_json_encode( array( 'value' => $name ) ) ) . '"'
 					. ' data-roxyapi-geocode-url="' . esc_url( SearchRoute::url( $form_id, $name ) ) . '"'
 					. ' data-roxyapi-geocode-response="' . esc_attr( (string) wp_json_encode( array( 'results' => 'results' ) ) ) . '"'
@@ -427,11 +437,26 @@ class FormRenderer {
 	/**
 	 * DOM id of a form, which its search boxes name as the scope they fill.
 	 *
-	 * @param string $form_id Form id.
+	 * @param string $placement Form id of this placement on the page.
 	 * @return string
 	 */
-	private static function form_dom_id( string $form_id ): string {
-		return 'roxyapi-form-' . sanitize_html_class( $form_id );
+	private static function form_dom_id( string $placement ): string {
+		return 'roxyapi-form-' . sanitize_html_class( $placement );
+	}
+
+	/**
+	 * Name one placement of a form on this page: the base for the first, then
+	 * `{base}-2`, `{base}-3`, so a form placed twice repeats no DOM id and
+	 * every label focuses its own control.
+	 *
+	 * @param string $base Form id, or the id of a hand-written control.
+	 * @return string
+	 */
+	public static function placement( string $base ): string {
+		wp_cache_add_non_persistent_groups( self::PLACEMENTS );
+		$count = (int) wp_cache_get( $base, self::PLACEMENTS ) + 1;
+		wp_cache_set( $base, $count, self::PLACEMENTS );
+		return $count === 1 ? $base : $base . '-' . $count;
 	}
 
 	/**
@@ -439,9 +464,10 @@ class FormRenderer {
 	 * `consent_label` setting if set, otherwise a localised default.
 	 *
 	 * @param array<string, mixed> $errors_by_key Validation errors keyed by field; consent error sits at `_consent`.
+	 * @param string               $form_dom_id   DOM id of the form, which prefixes the error id.
 	 * @return string
 	 */
-	private static function render_consent_field( array $errors_by_key ): string {
+	private static function render_consent_field( array $errors_by_key, string $form_dom_id ): string {
 		$opts  = \RoxyAPI\Admin\SettingsSchema::get_option();
 		$label = isset( $opts['consent_label'] ) && (string) $opts['consent_label'] !== ''
 			? (string) $opts['consent_label']
@@ -450,7 +476,7 @@ class FormRenderer {
 		$error    = isset( $errors_by_key['_consent'] ) && is_string( $errors_by_key['_consent'] )
 			? (string) $errors_by_key['_consent']
 			: '';
-		$desc_id  = $error !== '' ? 'roxyapi-consent-err' : '';
+		$desc_id  = $error !== '' ? $form_dom_id . '-consent-err' : '';
 		$err_attr = $desc_id !== '' ? ' aria-describedby="' . esc_attr( $desc_id ) . '"' : '';
 
 		$out  = '<p class="roxyapi-form-consent' . ( $error !== '' ? ' has-error' : '' ) . '">';

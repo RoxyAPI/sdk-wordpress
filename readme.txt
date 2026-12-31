@@ -295,6 +295,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.36.1 =
+* Fixed: with two forms on one page, or the same form placed twice, each label and city search works inside its own form.
+
 = 1.36.0 =
 * Improved: pages load fewer files and use less memory.
 * Fixed: colours, spacing and alignment set on a block in the editor now show on the page.
@@ -361,6 +364,9 @@ Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blo
 
 == Upgrade Notice ==
 
+= 1.36.1 =
+Forms placed together on one page each keep their own labels and city search.
+
 = 1.36.0 =
 Pages load fewer files and use less memory, and block styles set in the editor now show.
 
@@ -399,7 +405,3 @@ A written reading of the whole natal chart, horoscopes that show the sky behind 
 
 = 1.27.0 =
 Reports carry your site name and logo from the start, Pluto in its astrological orb form, and cleaner readings without a chart.
-
-= 1.26.0 =
-One symbol font for every chart, served from your own site, and the Moon sign on every day of the moon calendar.
-

@@ -197,6 +197,7 @@ class Horoscope {
 				'selected' => $selected,
 				'signs'    => Sanitize::ZODIAC_SIGNS,
 				'form_url' => FormRenderer::current_url(),
+				'field_id' => FormRenderer::placement( 'roxyapi-horoscope-sign' ),
 			)
 		);
 	}

@@ -8,6 +8,7 @@
  *   string   $selected  Currently selected sign (empty on first render)
  *   string[] $signs     List of zodiac sign slugs
  *   string   $form_url  This page, which handles the post
+ *   string   $field_id  DOM id of the sign picker, unique on the page
  *
  * @package RoxyAPI
  */
@@ -31,10 +32,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<input type="hidden" name="roxyapi_nonce" value="<?php echo esc_attr( $nonce ); ?>" />
 
 	<div class="roxyapi-form-field">
-		<label for="roxyapi-horoscope-sign">
+		<label for="<?php echo esc_attr( $field_id ); ?>">
 			<?php echo esc_html__( 'Your zodiac sign', 'roxyapi' ); ?>
 		</label>
-		<select id="roxyapi-horoscope-sign" name="sign" required>
+		<select id="<?php echo esc_attr( $field_id ); ?>" name="sign" required>
 			<option value=""><?php echo esc_html__( 'Pick a sign', 'roxyapi' ); ?></option>
 			<?php foreach ( $signs as $sign ) : ?>
 				<option value="<?php echo esc_attr( $sign ); ?>" <?php selected( $sign, $selected ); ?>>
