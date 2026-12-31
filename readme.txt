@@ -295,6 +295,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 
 == Changelog ==
 
+= 1.36.2 =
+* Fixed: readings load when WordPress runs in the browser, as in WordPress Playground.
+
 = 1.36.1 =
 * Fixed: with two forms on one page, or the same form placed twice, each label and city search works inside its own form.
 
@@ -363,6 +366,9 @@ Yes. All RoxyAPI shortcodes work inside any page builder that supports WordPress
 Older entries are in changelog.txt: https://github.com/RoxyAPI/sdk-wordpress/blob/main/changelog.txt
 
 == Upgrade Notice ==
+
+= 1.36.2 =
+Readings load in WordPress Playground, the in-browser WordPress.
 
 = 1.36.1 =
 Forms placed together on one page each keep their own labels and city search.

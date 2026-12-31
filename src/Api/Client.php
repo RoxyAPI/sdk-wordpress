@@ -91,7 +91,6 @@ class Client {
 		// value is not the same as no header at all.
 		$headers = array(
 			'X-SDK-Client' => 'roxy-sdk-wordpress/' . ROXYAPI_VERSION,
-			'X-Site-URL'   => home_url( '/' ),
 			'Accept'       => 'application/json',
 			'User-Agent'   => 'roxy-sdk-wordpress/' . ROXYAPI_VERSION . ' (+' . home_url( '/' ) . ')',
 		);

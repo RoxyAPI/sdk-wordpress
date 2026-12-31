@@ -182,7 +182,6 @@ class Test_Client_Errors extends \WP_UnitTestCase {
 		$this->assertArrayNotHasKey( 'X-API-Key', $captured_headers );
 		// The client identification headers stay attached either way.
 		$this->assertArrayHasKey( 'X-SDK-Client', $captured_headers );
-		$this->assertArrayHasKey( 'X-Site-URL', $captured_headers );
 		$this->assertArrayHasKey( 'Accept', $captured_headers );
 		$this->assertArrayHasKey( 'User-Agent', $captured_headers );
 	}
@@ -211,6 +210,35 @@ class Test_Client_Errors extends \WP_UnitTestCase {
 		$this->assertIsArray( $captured_headers );
 		$this->assertArrayHasKey( 'X-API-Key', $captured_headers );
 		$this->assertSame( $this->test_key, $captured_headers['X-API-Key'] );
+	}
+
+	public function test_every_request_header_passes_the_api_cors_allow_list(): void {
+		// The wp.org live preview runs WordPress in the browser, where each API
+		// call becomes a cross-origin fetch: a header outside the API's CORS
+		// allow list fails the preflight and
+		// every reading. Accept is safelisted; the browser drops User-Agent.
+		$allowed = array( 'content-type', 'authorization', 'x-api-key', 'x-sdk-client', 'accept', 'user-agent' );
+		$sent    = array();
+		add_filter(
+			'pre_http_request',
+			static function ( $pre, $args ) use ( &$sent ) {
+				$sent = array_merge( $sent, array_map( 'strtolower', array_keys( $args['headers'] ?? array() ) ) );
+				return array(
+					'headers'  => array(),
+					'body'     => wp_json_encode( array( 'ok' => true ) ),
+					'response' => array( 'code' => 200, 'message' => 'OK' ),
+					'cookies'  => array(),
+					'filename' => null,
+				);
+			},
+			10,
+			2
+		);
+
+		Client::get( 'astrology/horoscope/aries/daily' );
+		Client::post( 'tarot/draw', array( 'count' => 1 ) );
+		$this->assertContains( 'content-type', $sent );
+		$this->assertSame( array(), array_values( array_diff( array_unique( $sent ), $allowed ) ) );
 	}
 
 	public function test_free_tier_exhausted_429_returns_distinct_error_code(): void {

@@ -3,6 +3,9 @@
 The full release history for the RoxyAPI plugin. The most recent releases are
 also listed in readme.txt, which wordpress.org displays on the plugin page.
 
+= 1.36.2 =
+* Fixed: readings load when WordPress runs in the browser, as in WordPress Playground.
+
 = 1.36.1 =
 * Fixed: with two forms on one page, or the same form placed twice, each label and city search works inside its own form.
 
